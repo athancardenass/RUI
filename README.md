@@ -1,0 +1,130 @@
+# RÜI
+
+Website for RÜI, a stationery and lifestyle brand. Customers browse a catalog, save favorites and place orders through Instagram, Messenger or Facebook. The site has no cart, checkout or payment: every product page writes the order message for the customer, who sends it in a chat.
+
+> This is a preview build. Every product, price, photo, story line and social link is a sample. See [LAUNCH-CHECKLIST.md](LAUNCH-CHECKLIST.md) for what to replace before going live.
+
+## Quick start
+
+Requires Node.js 22.18 or newer (Node 24 recommended).
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm test           # unit tests: order messages, links, catalog data, text encoding
+npm run build      # sitemap + type check + production build into dist/
+npm run preview    # serve the production build locally
+npm run art        # regenerate the sample artwork (only while using sample art)
+```
+
+## What is in the site
+
+| Page | Path | What it does |
+| --- | --- | --- |
+| Home | `/` | An open journal: its bookmarks turn the page to each shelf. Then new pieces, collections, how ordering works, say hi |
+| Shop | `/shop`, `/shop/<category>` | Shelf tabs, a sticker-label search, a sticker-sheet sort, hide sold out, collection filter (`?collection=`) |
+| Product | `/products/<slug>` | Photos, variations (`?v=`), price, availability, order slip, wishlist, related pieces |
+| Wishlist | `/wishlist` | Saved pieces, kept in the browser, and one message to ask about all of them |
+| About | `/about` | Brand story (sample copy) |
+| Contact | `/contact` | Chat channels and answers to common questions |
+
+Search, sort and filters live in the URL, so any result can be shared as a link.
+
+## How ordering works
+
+1. The customer picks a variation on a product page. The order slip writes a message with the product name, item number, variation and a link back to that exact variation.
+2. They tap a platform:
+   - **Messenger** opens `https://m.me/<page>?text=<message>`, the link format Meta documents for prefilled messages. The message is also copied to the clipboard.
+   - **Instagram** opens `https://ig.me/m/<username>` (Meta's DM link). Instagram has no documented way to prefill a message, so the site copies it to the clipboard and tells the customer to paste it.
+   - **Facebook** opens the Page. The message is copied for the customer to paste into Message.
+3. The owner confirms stock, total, payment and delivery in the chat.
+
+Sold-out pieces turn the slip into a restock question; pre-order pieces into a pre-order message. The wishlist page sends every saved piece in one message.
+
+## Project structure
+
+```
+src/
+  config/site.ts        brand name, tagline, social accounts, contact, currency, demo mode
+  data/                 products.ts, categories.ts, collections.ts (the whole catalog)
+  types/catalog.ts      Product, Variant, Category, Collection types
+  lib/                  order messages and links, catalog search and sort, price format, clipboard
+  store/                wishlist (Zustand, saved to localStorage) and screen-reader announcements
+  hooks/                page title and meta tags, media queries
+  components/
+    layout/             header, footer, search and menu dialogs, page title, colored divider pages
+    journal/            washi tape that unrolls, stickers that are put down, hand-drawn ticks and arrow, binding rings
+    product/            product card and grid, gallery, variation picker, wishlist button
+    order/OrderSlip.tsx the order message and platform buttons
+    home/               homepage sections
+    ui/                 logo, price, availability tag, brand icons
+  pages/                one file per page
+  router.tsx            routes (pages other than Home load on demand)
+  index.css             design tokens (@theme) and shared component styles
+public/
+  images/products/      product photos (sample renders for now)
+scripts/
+  generate-art.mjs      draws the sample product renders, their die-cut stickers and the favicon
+  generate-sitemap.mjs  writes sitemap.xml and robots.txt (runs on every build)
+tests/                  node:test unit tests
+```
+
+## Editing content
+
+Everything a shop owner changes lives in data and config files. No page component needs editing.
+
+### Products
+
+Edit [src/data/products.ts](src/data/products.ts). Each product has a `slug` (its URL), an item number `sku`, `name`, `category`, optional `collection`, `price` (whole pesos), `availability` (`in-stock`, `low-stock`, `sold-out` or `preorder`), `summary`, `description`, `details`, `images`, and optional `variants`.
+
+- **Variations:** give the product a `variantLabel` (for example `Colorway`) and a `variants` list. A variant may set its own `price`, `availability`, `swatch` color and `image`.
+- **Photos:** put files in `public/images/products/<slug>/` and list them in `images`. Use JPG or WebP at about 1200 × 1500 px (4:5). The first photo is the card photo; the second shows on hover. Every photo needs `alt` text.
+- **Featured and new:** `featured: true` puts a piece first under Featured sorting; `isNew: true` adds it to the homepage "Fresh off the press" rail.
+- **Sample flag:** remove `sample: true` once a product is real.
+- After editing, run `npm test`. It checks for duplicate slugs and item numbers, missing categories, malformed variants and missing image files.
+
+### Categories and collections
+
+[src/data/categories.ts](src/data/categories.ts) and [src/data/collections.ts](src/data/collections.ts). A category's `tone` picks the palette color of its pack on the home page, its shelf page and its product pages; `coverProduct` names the product whose sticker represents it. Add a category there, then point products at its `id`. The shop tabs, menu, footer and sitemap update on their own.
+
+### Brand, social accounts and contact
+
+[src/config/site.ts](src/config/site.ts) holds the name, tagline, description, live domain, currency, social accounts, contact details, the order greeting and the announcement bar text.
+
+Social accounts accept a handle (`rui.studio`), an `@handle` or a full profile URL. While an account is empty, its buttons open the platform's home page and say the account is not connected yet.
+
+### Colors and fonts
+
+Tokens live in the `@theme` block at the top of [src/index.css](src/index.css). The five official palette colors are:
+
+| Name | Hex | Role |
+| --- | --- | --- |
+| Soft Butter Yellow | `#FFDC95` | the highlighter, About, Washi tapes |
+| Dusty Periwinkle | `#8796B6` | Contact, Keychains |
+| Sage Green | `#C1D3A7` | the main desk (home, shop), Stationery |
+| Peach Coral | `#FFB79F` | the say-hi page, Wishlist, Sticker sheets |
+| Warm Ivory | `#FFFBF2` | the journal's dot-grid paper, die-cut sticker borders, the header |
+
+Text uses ink `#22293A`, the one color outside the palette, for readable contrast; it also fills the primary sticker button and the footer. Each page lies on one desk color, set per route in `linerFor()` in [src/lib/liner.ts](src/lib/liner.ts). Fonts are Erode (headings) and Switzer (text) from Fontshare, one family per link, and Shantell Sans (handwritten notes and counts) from Google Fonts, all linked in [index.html](index.html). To change a font, update the `<link>` there and `--font-display`, `--font-hand` or `--font-sans` in `src/index.css`.
+
+### Logo
+
+The logo is a provisional text mark in [src/components/ui/Logo.tsx](src/components/ui/Logo.tsx). Put the real logo in `public/brand/` and swap the inner `<span>` for an `<img>`, as the comment there describes. Replace `public/favicon.svg` too.
+
+## Deployment
+
+The build output in `dist/` is a static single-page app.
+
+- **Vercel:** works as is; [vercel.json](vercel.json) sends every route to `index.html`.
+- **Netlify:** add a `public/_redirects` file containing `/* /index.html 200`.
+- **Other static hosts:** configure a fallback from unknown paths to `index.html`.
+
+Set `site.url` in `src/config/site.ts` and the canonical and Open Graph URLs in `index.html` to the live domain, then run `npm run build`.
+
+## Technical notes
+
+- **Stack:** Vite 8, React 19, TypeScript 7, React Router 8 (data router with lazy pages), Tailwind CSS 4, Lucide icons, Motion, Zustand.
+- **Wishlist:** Zustand `persist` under the localStorage key `rui-wishlist`. Stored data is validated on load: unknown products and duplicates are dropped. Other open tabs stay in sync.
+- **Accessibility:** skip link, visible focus on every control, native dialogs for search and menu (focus trap and Escape), radio groups for variations, ARIA tabs for collections, live announcements for wishlist changes and copied messages, reduced-motion support.
+- **SEO:** per-page titles, descriptions and canonical links, Product structured data on product pages, sitemap and robots.txt. While `demoMode` is on, pages carry `noindex`.
+- **Limitation:** this is a client-rendered app. Chat apps that build link previews (Messenger, Instagram) read only the static `index.html`, so a shared product link previews as the shop, not the product. Pre-rendering product pages would fix that if previews matter.

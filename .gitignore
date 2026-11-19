@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+
+# Design-review captures (regenerated on demand)
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/detect-*
+.hallmark/shots/
+
+# Secrets (API keys) stay local
+.env
+.env.*
+!.env.example

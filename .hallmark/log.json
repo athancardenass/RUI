@@ -1,0 +1,105 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "the open journal",
+  "theme": "custom",
+  "idea": "The shop is an open journal on a desk: pieces are stickers put down on its pages, and washi tape holds the notes.",
+  "axes": "mid/serif-warm/chromatic-green",
+  "hero": "ring-bound spread on the sage desk: Erode headline with a butter highlighter on the left page, real pieces put down over a strip of washi on the right page, bookmarks on the fore edge turn the page to each shelf",
+  "nav": "ivory header strip, plain links with a full highlighter on hover and on the current page",
+  "footer": "the back cover: ink, three link columns, highlighter links",
+  "imagery": "the product as die-cut sample stickers on dot-grid paper; CSS washi tape in the palette hexes; no scenery",
+  "photos": [],
+  "entry": "owner picked preview 5 'Journal spread' of five animated whole-page previews",
+  "fingerprint": "desk-per-page/serif-warm/hand-notes/stickers-put-down/washi-unroll/bookmark-page-turn",
+  "sections": [
+   "journal spread with bookmarks",
+   "new pieces on a washi strip",
+   "collection divider tabs",
+   "how ordering works on the desk with a taped note",
+   "statement",
+   "say hi with taped prints",
+   "back cover"
+  ],
+  "signature": "a bookmark turns the page and that shelf's pieces are put down",
+  "waived": [
+   "80",
+   "3",
+   "44c",
+   "49b",
+   "59",
+   "71",
+   "77",
+   "78"
+  ],
+  "prompt": "the owner's chosen journal direction, improved: no pill chips or boxed search, washi tape and sticker-putting animation, no repeated sections, full highlighter on text hover, bookmarks that turn the page",
+  "date": "2026-11-18"
+ },
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "the sticker sheet",
+  "theme": "custom",
+  "idea": "The whole shop is one sheet of kiss-cut stickers, and every product is a piece you peel.",
+  "axes": "mid/grotesk-heavy/chromatic-yellow",
+  "hero": "printed summer town under a periwinkle sky, letter-sticker headline top left, product stickers on the hill",
+  "nav": "ivory header card with a euro-slot hang hole",
+  "footer": "the back of the sheet: ink liner, five-ink color bar, three link columns",
+  "imagery": "the product as die-cut sample stickers; flat cel-printed scenes",
+  "photos": [],
+  "entry": "seed 9795ea33, assigned direction, impeccable decision page",
+  "fingerprint": "liner-per-page/grotesk-heavy/sticker-type/die-cut-products/header-card/ink-footer",
+  "sections": [
+   "hero sheet",
+   "shelf packs",
+   "collection sheet",
+   "desk in use",
+   "ordering backing card",
+   "new arrivals rail",
+   "statement",
+   "say hi",
+   "back of the sheet"
+  ],
+  "signature": "peeling a product sticker off the sheet",
+  "waived": [
+   "80"
+  ],
+  "prompt": "stationery and lifestyle catalog that ends every product in a ready-to-send social message, redesigned: grown-up, less decorated, Ghibli mood done without AI-looking drawings",
+  "date": "2026-11-13"
+ },
+ {
+  "shape": "Feature Stack",
+  "theme": "hum",
+  "axes": "light/serif-display/chromatic-yellow",
+  "hero": "Banner",
+  "nav": "floating pill",
+  "footer": "index columns",
+  "imagery": "generated product renders and watercolor decor",
+  "photos": [],
+  "entry": "impeccable direction a13f4755 position 5 (mail-order catalog), owner-pinned watercolor mood",
+  "fingerprint": "paper, watercolor, card-stock, order-slip",
+  "sections": [
+   "Hero",
+   "Grid",
+   "Switcher",
+   "Showcase",
+   "Pinned",
+   "Rail",
+   "Statement",
+   "Band",
+   "Footer"
+  ],
+  "signature": "the order slip that writes the chat message",
+  "waived": [
+   "80",
+   "29",
+   "65"
+  ],
+  "prompt": "RUI stationery catalog with social media ordering",
+  "date": "2026-11-11",
+  "mode": "build"
+ }
+]
