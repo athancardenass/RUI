@@ -20,9 +20,9 @@ export function BrandNote() {
   );
 }
 
-// Three different kinds of picture (in use, a charm, a tape) rather than one drawing repeated.
+// Three different kinds of picture (a sticker, a charm, a tape) rather than one drawing repeated.
 const MOSAIC = [
-  { slug: 'fruit-stand-sticker-sheet', shot: 2 },
+  { slug: 'cat-drated-sticker', shot: 0 },
   { slug: 'sleepy-moon-keychain', shot: 0 },
   { slug: 'gingham-picnic-washi-tape', shot: 0 },
 ];

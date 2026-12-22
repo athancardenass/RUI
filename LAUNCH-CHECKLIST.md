@@ -13,10 +13,12 @@ Everything below is a placeholder or sample in the preview build. Replace each i
 
 ## 2. Catalog (required)
 
-- [ ] `src/data/products.ts`: real products, names, descriptions, details and item numbers. Every entry today is sample data.
-- [ ] Real prices. All current prices are invented placeholders.
+- [x] Stickers: five real designs, with the owner's drawings, names and prices (2026-12-22).
+- [ ] Stickers: add size and material to `STICKER_DETAILS` in `src/data/products.ts`, and confirm the Star Egg name and stock.
+- [ ] `src/data/products.ts`: real products, names, descriptions, details and item numbers. Every entry marked `sample: true` is sample data.
+- [ ] Real prices. All current prices on the `sample: true` entries are invented placeholders.
 - [ ] Real availability for every product and variant.
-- [ ] Real product photos in `public/images/products/<slug>/`, with alt text. The current images are generated sample renders.
+- [ ] Real product photos in `public/images/products/<slug>/`, with alt text. The current images of the `sample: true` entries are generated sample renders.
 - [ ] Remove `sample: true` from each real product.
 - [ ] `src/data/categories.ts` and `src/data/collections.ts`: confirm names and blurbs; pick each category's cover product.
 - [ ] Run `npm test` after editing.

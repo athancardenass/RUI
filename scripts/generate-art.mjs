@@ -18,7 +18,8 @@ const write = (rel, svg) => {
   count++;
 };
 
-for (const p of products) {
+// Real art (no `sample: true`) is never overwritten, and the renderer has no entry for it.
+for (const p of products.filter((q) => q.sample)) {
   const dir = `images/products/${p.slug}`;
   const imaged = (p.variants ?? []).filter((v) => v.image);
   if (imaged.length) for (const v of imaged) write(`${dir}/main-${v.id}.svg`, productShot(p, v.id, 'main'));

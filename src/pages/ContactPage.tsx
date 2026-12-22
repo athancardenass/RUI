@@ -70,7 +70,7 @@ export default function ContactPage() {
         ...FAQ,
         {
           q: 'Are these products real?',
-          a: 'Not yet. This is a preview with sample products, prices and photos.',
+          a: 'The stickers are. The other products, their prices and photos are samples for now.',
         },
       ]
     : FAQ;

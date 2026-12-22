@@ -28,7 +28,7 @@ export default function ShopPage() {
 
   useDocumentMeta({
     title: category?.name ?? collection?.name ?? 'Shop',
-    description: category?.blurb ?? 'Browse every RÜI sticker sheet, washi tape, keychain and stationery piece, then order in a message.',
+    description: category?.blurb ?? 'Browse every RÜI sticker, washi tape, keychain and stationery piece, then order in a message.',
   });
 
   const update = (patch: Record<string, string | null>) =>
@@ -72,7 +72,7 @@ export default function ShopPage() {
     <>
       <PageBanner
         title={category ? category.name : collection ? collection.name : 'The catalog'}
-        lead={category?.blurb ?? collection?.blurb ?? 'Sticker sheets, washi tapes, keychains and paper goods. Save favorites, then order in a message.'}
+        lead={category?.blurb ?? collection?.blurb ?? 'Stickers, washi tapes, keychains and paper goods. Save favorites, then order in a message.'}
       />
 
       <div className="page pb-[var(--spacing-section)]">
@@ -120,7 +120,7 @@ export default function ShopPage() {
                   type="search"
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
-                  placeholder="Try clover, moon or gingham"
+                  placeholder="Try cat, star or gingham"
                   autoComplete="off"
                   className={draft ? 'pr-12' : ''}
                 />

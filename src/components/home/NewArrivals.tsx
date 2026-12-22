@@ -28,7 +28,7 @@ function Scrap({ product, i }: { product: Product; i: number }) {
         <Stick delay={i * 0.08} tilt={TILT[i % TILT.length]} className="relative">
           <div className={`grid aspect-square place-items-center rounded-md p-[13%] tone-${tone}`}>
             <span className="sticker size-full">
-              <img ref={img} src={product.cutout ?? first.src} alt={first.alt} width={800} height={1000} loading="lazy" decoding="async" className="size-full object-contain" />
+              <img ref={img} src={product.cutout ?? first.src} alt={first.alt} width={800} height={1000} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-contain" />
             </span>
           </div>
           <Tape print={PRINTS[i % PRINTS.length]} delay={0.3 + i * 0.08} className="absolute -top-2.5 left-1/2 h-5 w-[44%] -translate-x-1/2 -rotate-3" />

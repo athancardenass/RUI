@@ -6,12 +6,12 @@ import type { Category } from '../types/catalog.ts';
  */
 export const categories: Category[] = [
   {
-    id: 'sticker-sheets',
-    name: 'Sticker sheets',
-    singular: 'Sticker sheet',
+    id: 'stickers',
+    name: 'Stickers',
+    singular: 'Sticker',
     tone: 'peach',
-    blurb: 'Kiss-cut sheets for journals, letters and laptop lids.',
-    coverProduct: 'fruit-stand-sticker-sheet',
+    blurb: 'Hand-drawn die-cut stickers for journals, letters and laptop lids.',
+    coverProduct: 'apple-cat-sticker',
   },
   {
     id: 'washi-tapes',

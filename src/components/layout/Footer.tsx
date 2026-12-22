@@ -73,7 +73,7 @@ export function Footer() {
           <p>
             © {year} {site.name}
           </p>
-          {site.demoMode && <p>Preview site. Products, prices and chat links are samples.</p>}
+          {site.demoMode && <p>Preview site. The stickers and their prices are real; everything else is a sample.</p>}
         </div>
       </div>
     </footer>

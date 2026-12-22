@@ -35,7 +35,7 @@ A small studio's catalog where every product page ends in a ready-to-send order 
 ## Capabilities and Constraints
 
 - Pages: Home, Shop, Product Details, Wishlist, About, Contact.
-- Catalog: Sticker Sheets, Washi Tapes, Keychains, Other stationery. Must grow to more categories and products from one data file.
+- Catalog: Stickers (the brief said sticker sheets; the shop sells single die-cut stickers), Washi Tapes, Keychains, Other stationery. Must grow to more categories and products from one data file.
 - Search, category filter, sort, availability indicators, variations, related products, featured products.
 - Wishlist stored in the browser (localStorage), per device, no account.
 - Ordering links (verified against Meta docs, 2026-11-11):
@@ -43,7 +43,7 @@ A small studio's catalog where every product page ends in a ready-to-send order 
   - Instagram `https://ig.me/m/<username>` opens a DM but has no documented prefill, so the site copies the message to the clipboard first.
   - Facebook Page link has no prefill, same clipboard approach.
 - Explicitly out of scope: cart checkout, payment processing, GCash or Stripe, payment verification, automated fulfillment, order management.
-- Undecided: real product list, prices, photos, logo, fonts, social handles, contact email, shipping policy.
+- Undecided: product list and prices beyond the stickers, photos, logo, fonts, social handles, contact email, shipping policy.
 
 ## Brand Commitments
 
@@ -63,7 +63,7 @@ A small studio's catalog where every product page ends in a ready-to-send order 
 
 ## Evidence on Hand
 
-None yet. No product photos, real catalog, prices, social accounts, contact details, reviews, press or founding facts exist. All of it on the site is mock content, labeled as such, and listed in the launch checklist. Never invent testimonials, metrics, follower counts, press logos or founding details.
+Five real stickers (2026-12-22), with the owner's drawings, names and prices. Still no photos of printed pieces, sizes, materials, social accounts, contact details, reviews, press or founding facts. Everything but the stickers is mock content, labeled as such, and listed in the launch checklist. Never invent testimonials, metrics, follower counts, press logos or founding details.
 
 ## Product Principles
 

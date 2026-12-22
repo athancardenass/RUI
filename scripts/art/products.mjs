@@ -8,58 +8,6 @@ const metalGrad = `<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop 
 
 // ---------- building blocks ----------
 
-const STICKER_SETS = {
-  meadow: {
-    backing: light(C.sage, 0.5),
-    main: [M.flower(C.peach, C.butter), M.butterfly(C.periwinkle, C.peach), M.daisy(), M.clover(deep(C.sage, 0.14)), M.sprig(deep(C.sage, 0.05)), M.flower(C.butter, C.peach),
-      M.butterfly(C.peach, C.butter), M.mushroom(), M.daisy(C.peach), M.clover(deep(C.sage, 0.2), 3), M.flower(C.periwinkle, C.butter), M.leaf(deep(C.sage, 0.1))],
-    small: [M.sparkle(C.butter, 18), M.flower(C.peach, C.ivory), M.sparkle(C.periwinkle, 16), M.heart(C.peach)],
-  },
-  fruit: {
-    backing: light(C.peach, 0.55),
-    main: [M.peach(), M.cherries(), M.lemon(), M.peach(mix(C.peach, C.butter, 0.25)), M.leaf(C.sage), M.cherries(),
-      M.lemon(), M.peach(), M.heart(C.peach), M.lemon(), M.cherries(), M.peach(mix(C.peach, C.butter, 0.3))],
-    small: [M.sparkle(C.butter, 18), M.leaf(deep(C.sage, 0.1)), M.sparkle(C.ivory, 16), M.flower(C.butter, C.peach)],
-  },
-  night: {
-    backing: C.periwinkle,
-    main: [M.moon(C.butter, 40, true), M.star(C.butter, 30), M.cloud(light(C.periwinkle, 0.7), light(C.periwinkle, 0.35)), M.star(C.ivory, 28), M.moon(C.ivory, 36, false), M.sparkle(C.butter, 30),
-      M.cloud(C.ivory, light(C.periwinkle, 0.5)), M.star(C.peach, 28), M.moon(C.butter, 34, false), M.raindrop(light(C.periwinkle, 0.6)), M.star(C.butter, 26), M.sparkle(C.peach, 28)],
-    small: [M.sparkle(C.butter, 16), M.star(C.ivory, 16), M.sparkle(C.ivory, 14), M.star(C.butter, 14)],
-  },
-  post: {
-    backing: light(C.butter, 0.45),
-    main: [M.envelope(C.periwinkle), M.stamp(C.sage), M.heart(C.peach), M.envelope(C.peach), M.stamp(C.periwinkle, 70, 86, place(0, 2, 0, 0.42, M.heart(C.ivory))), M.heart(deep(C.periwinkle, 0.05)),
-      M.envelope(C.sage), M.stamp(C.peach, 70, 86, place(0, 0, 0, 0.5, M.star(C.ivory, 28))), M.heart(C.butter), M.envelope(C.butter), M.stamp(C.butter, 70, 86, place(0, 0, 0, 0.4, M.flower(C.peach, C.ivory))), M.heart(C.sage)],
-    small: [M.sparkle(C.peach, 16), M.heart(C.periwinkle), M.sparkle(C.periwinkle, 14), M.flower(C.peach, C.butter)],
-  },
-};
-
-function stickerLayer(set, seed, cells, scale = 0.62, die = 'dc') {
-  const rand = rng(seed);
-  return cells.map(([x, y, s], i) => {
-    const art = s === 'small' ? set.small[i % set.small.length] : set.main[i % set.main.length];
-    const k = s === 'small' ? 0.42 : scale * (0.9 + rand() * 0.2);
-    return `<g filter="url(#${die})">${place(x, y, (rand() * 2 - 1) * 14, k, art)}</g>`;
-  }).join('');
-}
-
-function stickerSheet(setKey, seed) {
-  const set = STICKER_SETS[setKey];
-  const cells = [];
-  [-150, 0, 150].forEach((x, c) => [-175, -40, 95, 225].forEach((y, r) => cells.push([x + (r % 2 ? 10 : -6), y + (c % 2 ? 12 : 0), 'main'])));
-  [[-80, -110], [78, -100], [-78, 160], [82, 165], [-150, 300], [150, -270]].forEach(([x, y]) => cells.push([x, y, 'small']));
-  const text = setKey === 'night' ? C.ivory : C.ink;
-  const body =
-    `<g transform="translate(400 505) rotate(-3)">` +
-    `<rect x="-235" y="-320" width="470" height="640" rx="18" fill="${set.backing}" filter="url(#sh)"/>` +
-    `<text x="-205" y="-284" font-family="Georgia, 'Times New Roman', serif" font-weight="600" font-size="24" fill="${text}" opacity=".8">RÜI</text>` +
-    `<rect x="-205" y="-272" width="150" height="2" rx="1" fill="${text}" opacity=".25"/>` +
-    stickerLayer(set, seed, cells) +
-    `</g>`;
-  return { defs: SH + fDieCut('dc', 7), body, focus: [330, 420, 1.9] };
-}
-
 function annulus(cx, cy, R, r) {
   return `M${cx - R} ${cy}a${R} ${R} 0 1 0 ${2 * R} 0a${R} ${R} 0 1 0 ${-2 * R} 0ZM${cx - r} ${cy}a${r} ${r} 0 1 1 ${2 * r} 0a${r} ${r} 0 1 1 ${-2 * r} 0Z`;
 }
@@ -235,14 +183,10 @@ function washiSet() {
 
 // ---------- registry ----------
 
-const tones = { 'sticker-sheets': C.peach, 'washi-tapes': C.butter, keychains: C.periwinkle, stationery: C.sage };
+const tones = { 'washi-tapes': C.butter, keychains: C.periwinkle, stationery: C.sage };
 const VAR = { sage: C.sage, butter: C.butter, peach: C.peach, periwinkle: C.periwinkle, ivory: C.ivory };
 
 export const RENDER = {
-  'meadow-diary-sticker-sheet': () => stickerSheet('meadow', 'meadow-diary'),
-  'fruit-stand-sticker-sheet': () => stickerSheet('fruit', 'fruit-stand'),
-  'night-sky-sticker-sheet': () => stickerSheet('night', 'night-sky'),
-  'little-post-sticker-sheet': () => stickerSheet('post', 'little-post'),
   'clover-field-washi-tape': (v = 'sage') => washi({ patternDef: P.clover('p', VAR[v]), patternId: 'p', ground: VAR[v], seed: 5 }),
   'peach-orchard-washi-tape': () => washi({ patternDef: P.peaches('p'), patternId: 'p', ground: light(C.peach, 0.2), width: 86, seed: 6 }),
   'starlight-washi-tape': (v = 'periwinkle') => washi({ patternDef: P.stars('p', VAR[v], C.butter), patternId: 'p', ground: VAR[v], seed: 7 }),
@@ -304,14 +248,10 @@ export function styledShot(product) {
   const rand = rng(product.slug + ':styled');
   const tone = tones[product.category] ?? C.sage;
   const r = RENDER[product.slug](product.variants?.[0]?.id);
-  const isSticker = product.category === 'sticker-sheets';
   const isWashi = product.category === 'washi-tapes';
   const pageDefs = P.dots('dg') + fDieCut('dc2', 6) + fShadow('sh2', 8, 12, 10, 0.18);
   let extras = '';
-  if (isSticker) {
-    const setKey = { 'meadow-diary-sticker-sheet': 'meadow', 'fruit-stand-sticker-sheet': 'fruit', 'night-sky-sticker-sheet': 'night', 'little-post-sticker-sheet': 'post' }[product.slug];
-    extras = stickerLayer(STICKER_SETS[setKey], product.slug, [[170, 360, 'main'], [290, 520, 'main'], [190, 690, 'main'], [560, 330, 'main'], [610, 600, 'main'], [500, 760, 'main'], [320, 330, 'small'], [640, 460, 'small']], 0.78, 'dc2');
-  } else if (isWashi) {
+  if (isWashi) {
     const fill = r.defs.includes('id="p"') ? 'url(#p)' : 'url(#f1)';
     extras = [[90, 250, -8], [430, 690, 6]].map(([x, y, a]) => `<g transform="translate(${x} ${y}) rotate(${a})" filter="url(#sh2)"><path d="${tornEnd(270, 58, rand)}" fill="${fill}" opacity=".95"/></g>`).join('') +
       `<g filter="url(#dc2)">${place(250, 520, -10, 0.7, M.flower(C.peach, C.butter))}${place(560, 470, 8, 0.6, M.butterfly(C.periwinkle, C.peach))}</g>`;
@@ -323,7 +263,7 @@ export function styledShot(product) {
     `<rect x="372" y="218" width="56" height="560" fill="url(#gutter)"/>` +
     `</g>`;
   const gutter = `<linearGradient id="gutter" x1="0" x2="1"><stop offset="0" stop-color="${C.ink}" stop-opacity="0"/><stop offset=".5" stop-color="${C.ink}" stop-opacity=".14"/><stop offset="1" stop-color="${C.ink}" stop-opacity="0"/></linearGradient>`;
-  const item = isSticker || isWashi ? '' : `<g transform="translate(480 560) rotate(6) scale(0.56) translate(-400 -520)">${r.body}</g>`;
+  const item = isWashi ? '' : `<g transform="translate(480 560) rotate(6) scale(0.56) translate(-400 -520)">${r.body}</g>`;
   const bg = `<rect width="${W}" height="${H}" fill="${tone}"/>`;
   return doc(W, H, gutter + pageDefs + r.defs, bg + spread + extras + item);
 }

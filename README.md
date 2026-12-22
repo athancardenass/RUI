@@ -2,7 +2,7 @@
 
 Website for RÜI, a stationery and lifestyle brand. Customers browse a catalog, save favorites and place orders through Instagram, Messenger or Facebook. The site has no cart, checkout or payment: every product page writes the order message for the customer, who sends it in a chat.
 
-> This is a preview build. Every product, price, photo, story line and social link is a sample. See [LAUNCH-CHECKLIST.md](LAUNCH-CHECKLIST.md) for what to replace before going live.
+> This is a preview build. The five stickers are real; every other product, price, photo, story line and social link is a sample. See [LAUNCH-CHECKLIST.md](LAUNCH-CHECKLIST.md) for what to replace before going live.
 
 ## Quick start
 
@@ -62,7 +62,7 @@ src/
   router.tsx            routes (pages other than Home load on demand)
   index.css             design tokens (@theme) and shared component styles
 public/
-  images/products/      product photos (sample renders for now)
+  images/products/      product art (the stickers are real art, the rest are sample renders)
 scripts/
   generate-art.mjs      draws the sample product renders, their die-cut stickers and the favicon
   generate-sitemap.mjs  writes sitemap.xml and robots.txt (runs on every build)
@@ -102,7 +102,7 @@ Tokens live in the `@theme` block at the top of [src/index.css](src/index.css). 
 | Soft Butter Yellow | `#FFDC95` | the highlighter, About, Washi tapes |
 | Dusty Periwinkle | `#8796B6` | Contact, Keychains |
 | Sage Green | `#C1D3A7` | the main desk (home, shop), Stationery |
-| Peach Coral | `#FFB79F` | the say-hi page, Wishlist, Sticker sheets |
+| Peach Coral | `#FFB79F` | the say-hi page, Wishlist, Stickers |
 | Warm Ivory | `#FFFBF2` | the journal's dot-grid paper, die-cut sticker borders, the header |
 
 Text uses ink `#22293A`, the one color outside the palette, for readable contrast; it also fills the primary sticker button and the footer. Each page lies on one desk color, set per route in `linerFor()` in [src/lib/liner.ts](src/lib/liner.ts). Fonts are Erode (headings) and Switzer (text) from Fontshare, one family per link, and Shantell Sans (handwritten notes and counts) from Google Fonts, all linked in [index.html](index.html). To change a font, update the `<link>` there and `--font-display`, `--font-hand` or `--font-sans` in `src/index.css`.

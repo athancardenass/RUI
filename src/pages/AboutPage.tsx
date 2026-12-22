@@ -34,7 +34,7 @@ export default function AboutPage() {
           </div>
         </div>
         <StickerSheet
-          slugs={['fruit-stand-sticker-sheet', 'pressed-petals-washi-set', 'cloud-puff-keychain', 'star-chart-bookmarks', 'pen-pal-letter-set', 'meadow-butterfly-keychain']}
+          slugs={['flower-frog-sticker', 'pressed-petals-washi-set', 'cloud-puff-keychain', 'star-chart-bookmarks', 'pen-pal-letter-set', 'meadow-butterfly-keychain']}
           label="Small things from the shop"
           className="lg:col-span-7"
         />

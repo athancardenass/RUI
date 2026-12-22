@@ -8,7 +8,7 @@ import { Footer } from './Footer.tsx';
 import { Announcer } from '../ui/Announcer.tsx';
 
 function NoticeBar() {
-  const text = site.demoMode ? 'Preview catalog: sample products, prices and chat links.' : site.announcement;
+  const text = site.demoMode ? 'Preview: the stickers are real, the rest are samples.' : site.announcement;
   if (!text) return null;
   return <p className="bg-butter px-4 py-2 text-center text-sm font-semibold">{text}</p>;
 }

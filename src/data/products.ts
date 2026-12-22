@@ -1,8 +1,9 @@
-import type { Product, ProductImage } from '../types/catalog.ts';
+import type { Product, ProductDetail, ProductImage } from '../types/catalog.ts';
 
 /**
- * RÜI product catalog. SAMPLE DATA: every product, price, size and image here is a
- * placeholder until the owner replaces it (see LAUNCH-CHECKLIST.md).
+ * RÜI product catalog. The stickers are real: the owner's drawings, names and prices.
+ * Entries with `sample: true` are placeholders until the owner replaces them (see
+ * LAUNCH-CHECKLIST.md).
  *
  * To add a product: copy an entry, give it a unique `slug` and `sku`, point `category`
  * at an id in categories.ts, and list its photos. Real photos go in
@@ -10,133 +11,104 @@ import type { Product, ProductImage } from '../types/catalog.ts';
  * Remove `sample: true` once the entry is real.
  */
 
-const shot = (slug: string, file: string, alt: string): ProductImage => ({
-  src: `/images/products/${slug}/${file}.svg`,
+const shot = (slug: string, file: string, alt: string, ext = 'svg'): ProductImage => ({
+  src: `/images/products/${slug}/${file}.${ext}`,
   alt,
 });
-const cutout = (slug: string) => `/images/products/${slug}/cutout.svg`;
+const cutout = (slug: string, ext = 'svg') => `/images/products/${slug}/cutout.${ext}`;
+
+/** Shared by every die-cut sticker, so the bundle price is edited once. */
+const STICKER_DETAILS: ProductDetail[] = [
+  { label: 'Comes as', value: 'One die-cut sticker' },
+  { label: 'Bundle', value: '2 for ₱45, 3 for ₱65' },
+];
 
 export const products: Product[] = [
   {
-    slug: 'meadow-diary-sticker-sheet',
-    sku: '001',
-    name: 'Meadow Diary sticker sheet',
-    category: 'sticker-sheets',
-    collection: 'meadow-walk',
-    price: 95,
+    slug: 'apple-cat-sticker',
+    sku: '021',
+    name: 'Apple Cat sticker',
+    category: 'stickers',
+    price: 25,
     availability: 'in-stock',
-    summary: 'Wildflowers, clover and butterflies for your journal pages.',
+    summary: 'A wide-eyed black cat, right where the apple core should be.',
     description:
-      'A kiss-cut sheet of little meadow things: wildflowers, clover leaves, daisies and a few butterflies. Peel them onto planner spreads, letters and gift tags.',
-    details: [
-      { label: 'Size', value: 'A6, 105 × 148 mm' },
-      { label: 'Material', value: 'Matte paper or holographic vinyl' },
-      { label: 'Cut', value: 'Kiss-cut, easy peel' },
-    ],
-    variantLabel: 'Finish',
-    variants: [
-      { id: 'matte', name: 'Matte paper' },
-      { id: 'holo', name: 'Holographic vinyl', price: 120 },
-    ],
-    images: [
-      shot('meadow-diary-sticker-sheet', 'main', 'Meadow Diary sticker sheet with wildflower, clover and butterfly stickers'),
-      shot('meadow-diary-sticker-sheet', 'detail', 'Close-up of the butterfly and daisy stickers'),
-      shot('meadow-diary-sticker-sheet', 'styled', 'Meadow stickers placed on an open journal spread'),
-    ],
-    cutout: cutout('meadow-diary-sticker-sheet'),
+      'A black cat with big amber eyes, sitting inside a halved red apple. It has one green leaf on top and a little swirl on its forehead.',
+    details: STICKER_DETAILS,
+    images: [shot('apple-cat-sticker', 'main', 'Apple Cat sticker: a black cat with amber eyes inside a halved red apple', 'webp')],
+    cutout: cutout('apple-cat-sticker', 'webp'),
     featured: true,
-    addedAt: '2026-09-12',
-    tags: ['flowers', 'butterfly', 'clover', 'daisy', 'journal', 'planner', 'spring'],
-    sample: true,
+    addedAt: '2026-12-22',
+    tags: ['cat', 'black cat', 'apple', 'fruit', 'leaf'],
   },
   {
-    slug: 'fruit-stand-sticker-sheet',
-    sku: '002',
-    name: 'Fruit Stand sticker sheet',
-    category: 'sticker-sheets',
-    collection: 'fruit-stand',
-    price: 95,
-    availability: 'in-stock',
-    summary: 'Peaches, cherries and lemon slices for sweet little pages.',
-    description:
-      'A sheet of fruit stickers: ripe peaches, cherry pairs and lemon wheels. Made for grocery-list doodles, recipe cards and envelope seals.',
-    details: [
-      { label: 'Size', value: 'A6, 105 × 148 mm' },
-      { label: 'Material', value: 'Matte paper or holographic vinyl' },
-      { label: 'Cut', value: 'Kiss-cut, easy peel' },
-    ],
-    variantLabel: 'Finish',
-    variants: [
-      { id: 'matte', name: 'Matte paper' },
-      { id: 'holo', name: 'Holographic vinyl', price: 120 },
-    ],
-    images: [
-      shot('fruit-stand-sticker-sheet', 'main', 'Fruit Stand sticker sheet with peach, cherry and lemon stickers'),
-      shot('fruit-stand-sticker-sheet', 'detail', 'Close-up of the peach and cherry stickers'),
-      shot('fruit-stand-sticker-sheet', 'styled', 'Fruit stickers placed on an open journal spread'),
-    ],
-    cutout: cutout('fruit-stand-sticker-sheet'),
-    featured: true,
-    addedAt: '2026-09-20',
-    tags: ['fruit', 'peach', 'cherry', 'lemon', 'recipe', 'summer'],
-    sample: true,
-  },
-  {
-    slug: 'night-sky-sticker-sheet',
-    sku: '003',
-    name: 'Night Sky sticker sheet',
-    category: 'sticker-sheets',
-    collection: 'night-sky',
-    price: 95,
-    availability: 'sold-out',
-    summary: 'Crescent moons, stars and drowsy clouds for late-night pages.',
-    description:
-      'Moons, scattered stars and a few sleepy clouds. Good for dream logs, sleep trackers and the corner of a bedtime letter.',
-    details: [
-      { label: 'Size', value: 'A6, 105 × 148 mm' },
-      { label: 'Material', value: 'Matte paper or holographic vinyl' },
-      { label: 'Cut', value: 'Kiss-cut, easy peel' },
-    ],
-    variantLabel: 'Finish',
-    variants: [
-      { id: 'matte', name: 'Matte paper' },
-      { id: 'holo', name: 'Holographic vinyl', price: 120 },
-    ],
-    images: [
-      shot('night-sky-sticker-sheet', 'main', 'Night Sky sticker sheet with moon, star and cloud stickers'),
-      shot('night-sky-sticker-sheet', 'detail', 'Close-up of the crescent moon and star stickers'),
-      shot('night-sky-sticker-sheet', 'styled', 'Night sky stickers placed on an open journal spread'),
-    ],
-    cutout: cutout('night-sky-sticker-sheet'),
-    addedAt: '2026-08-30',
-    tags: ['moon', 'stars', 'clouds', 'night', 'dream', 'sleep'],
-    sample: true,
-  },
-  {
-    slug: 'little-post-sticker-sheet',
-    sku: '004',
-    name: 'Little Post sticker sheet',
-    category: 'sticker-sheets',
-    price: 85,
+    slug: 'cat-drated-sticker',
+    sku: '022',
+    name: 'Cat-drated sticker',
+    category: 'stickers',
+    price: 25,
     availability: 'low-stock',
-    summary: 'Tiny envelopes, stamps and hearts for happy mail.',
+    summary: 'A calico cat with one thing to say: stay hydrated.',
     description:
-      'Everything a letter needs to feel special: mini envelopes, scalloped stamps and small hearts. Seal an envelope, decorate a parcel or start a pen pal page.',
-    details: [
-      { label: 'Size', value: 'A6, 105 × 148 mm' },
-      { label: 'Material', value: 'Matte paper' },
-      { label: 'Cut', value: 'Kiss-cut, easy peel' },
-    ],
-    images: [
-      shot('little-post-sticker-sheet', 'main', 'Little Post sticker sheet with envelope, stamp and heart stickers'),
-      shot('little-post-sticker-sheet', 'detail', 'Close-up of the stamp and envelope stickers'),
-      shot('little-post-sticker-sheet', 'styled', 'Letter stickers placed on an open journal spread'),
-    ],
-    cutout: cutout('little-post-sticker-sheet'),
+      'A long calico cat, lying flat and giving you a look until you finish your water. Put it where you will see it: a laptop lid, a planner or the edge of a monitor.',
+    details: STICKER_DETAILS,
+    images: [shot('cat-drated-sticker', 'main', 'Cat-drated sticker: a calico cat lying down, with a speech bubble that says stay hydrated', 'webp')],
+    cutout: cutout('cat-drated-sticker', 'webp'),
+    featured: true,
+    addedAt: '2026-12-22',
+    tags: ['cat', 'calico', 'water', 'stay hydrated', 'reminder'],
+  },
+  {
+    slug: 'flower-frog-sticker',
+    sku: '023',
+    name: 'Flower Frog sticker',
+    category: 'stickers',
+    price: 25,
+    availability: 'low-stock',
+    summary: 'A blushing green frog in the middle of a pink flower.',
+    description:
+      'A round little frog with pink cheeks and a flower in full bloom all around it. Good company for garden notes and rainy-day pages.',
+    details: STICKER_DETAILS,
+    images: [shot('flower-frog-sticker', 'main', 'Flower Frog sticker: a green frog with pink cheeks in the center of a pink flower', 'webp')],
+    cutout: cutout('flower-frog-sticker', 'webp'),
+    featured: true,
+    addedAt: '2026-12-22',
+    tags: ['frog', 'flower', 'pink', 'green', 'garden'],
+  },
+  {
+    slug: 'ducky-sticker',
+    sku: '024',
+    name: 'Ducky sticker',
+    category: 'stickers',
+    price: 25,
+    availability: 'low-stock',
+    summary: 'A white duck, flat on its face and fast asleep.',
+    description:
+      'It lay down for a minute and never got up. For rest days, slow mornings and anyone who needs a nap.',
+    details: STICKER_DETAILS,
+    images: [shot('ducky-sticker', 'main', 'Ducky sticker: a white duck asleep face down with its tail in the air', 'webp')],
+    cutout: cutout('ducky-sticker', 'webp'),
+    featured: true,
+    addedAt: '2026-12-22',
+    tags: ['duck', 'sleep', 'nap', 'tired', 'yellow'],
+  },
+  {
+    slug: 'star-egg-sticker',
+    sku: '025',
+    name: 'Star Egg sticker',
+    category: 'stickers',
+    price: 25,
+    availability: 'in-stock',
+    summary: 'A fried egg with a smiling star for a yolk.',
+    description:
+      'Sunny side up, with crisp brown edges and a sprinkle of spring onion. For breakfast lists, food diaries and recipe cards.',
+    details: STICKER_DETAILS,
+    images: [shot('star-egg-sticker', 'main', 'Star Egg sticker: a fried egg with a smiling star-shaped yolk and spring onion', 'webp')],
+    cutout: cutout('star-egg-sticker', 'webp'),
+    featured: true,
     isNew: true,
-    addedAt: '2026-10-28',
-    tags: ['letter', 'envelope', 'stamp', 'heart', 'mail', 'pen pal'],
-    sample: true,
+    addedAt: '2026-12-22',
+    tags: ['egg', 'star', 'breakfast', 'food', 'yolk'],
   },
   {
     slug: 'clover-field-washi-tape',

@@ -10,7 +10,7 @@ export const site = {
   asciiName: 'RUI',
   tagline: 'Little paper things for dreamy days.',
   description:
-    'RÜI is a stationery and lifestyle shop: sticker sheets, washi tapes, keychains and paper goods. Browse the catalog, save favorites and order in a message.',
+    'RÜI is a stationery and lifestyle shop: stickers, washi tapes, keychains and paper goods. Browse the catalog, save favorites and order in a message.',
 
   /** PLACEHOLDER: the live domain, no trailing slash. Used in the sitemap and canonical links. */
   url: 'https://rui-shop.example',

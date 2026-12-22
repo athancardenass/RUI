@@ -288,7 +288,7 @@ RÜI's catalog is an open journal lying on a desk. The desk is one flat color in
 
 The home page opens on a ring-bound spread. The words sit on the left page. On the right page a strip of washi unrolls and real pieces are put down one by one, and bookmarks in the shelf colors turn that page forward or back to a shelf. Each part after it has one job: a scrapbook page of new pieces, divider tabs for the collections, a taped example order note beside the ordering steps, a statement on the desk, a peach divider page to say hi with taped prints, and the ink back cover.
 
-The look is handmade, papery and calm, and the products stay the mass of every page. All art is original and drawn in code from the six colors: there is no scenery, no stock photography and no image-model art. Motion is something done to paper: a stamp pressed, tape unrolled, a sticker put down or peeled, a page turned, a highlighter stroke, a pen line drawn. The kiss-cut sticker sheet that came before is retired as the page metaphor, with its header hang hole, peg-wall packs and Clash Grotesk; its die-cut stickers live on as the pieces put down in the journal.
+The look is handmade, papery and calm, and the products stay the mass of every page. The five stickers are the owner's own drawings; every other product is a sample render drawn in code from the six colors. There is no scenery, no stock photography and no image-model art. Motion is something done to paper: a stamp pressed, tape unrolled, a sticker put down or peeled, a page turned, a highlighter stroke, a pen line drawn. The kiss-cut sticker sheet that came before is retired as the page metaphor, with its header hang hole, peg-wall packs and Clash Grotesk; its die-cut stickers live on as the pieces put down in the journal.
 
 **Key Characteristics:**
 - One flat desk color per page in an exact owner hex, set by route.
@@ -311,7 +311,7 @@ Five owner hexes as the desk and the paper, and one ink for type and action; eve
 
 ### Tertiary
 - **Sage Green** (#C1D3A7): The default desk: home, the shop, the Stationery & more shelf and its products. Also the divider page that closes About, the in-stock tag, the Meadow walk collection and the checked washi print.
-- **Peach Coral** (#FFB79F): The wishlist desk and the Sticker sheets shelf. Also the Say hi divider page, the Fruit stand collection, the wishlist count badge, the striped and candy washi prints and the second dot of the logo's umlaut.
+- **Peach Coral** (#FFB79F): The wishlist desk and the Stickers shelf. Also the Say hi divider page, the Fruit stand collection, the wishlist count badge, the striped and candy washi prints and the second dot of the logo's umlaut.
 - **Dusty Periwinkle** (#8796B6): The Contact desk and the Keychains shelf. Also the Night sky collection, the pre-order tag, the dotted washi print, the reply bubble in the example order note and the first dot of the logo's umlaut.
 
 ### Neutral
@@ -420,7 +420,7 @@ Washi strips have torn, zigzag ends and are never rounded. Pieces sit off straig
 Dashed lines are cuts: the picker label's kiss-cut outline, the option stickers, the outline where an empty page's sticker would go, sample and sold-out marks, the fold in the order note, dividers drawn on a journal page, and the kiss-cut sticker outlines. Solid hairlines are printed rules, on the desk, on divider pages and on stock.
 
 ### Named Rules
-**The Ivory Die-Cut Rule.** Whatever is a sticker wears an ivory die-cut edge: product cutouts (the border is in the art); the primary button, the search label, the chosen option sticker, coins, list thumbnails and the current gallery thumbnail (3px); tags, inked chips, dots, the wishlist badge, the logo's umlaut dots, tabs on the desk, bookmarks and the chosen bookmark's ring (2px); and taped prints (5px). Paper and stock are ivory already and need no edge.
+**The Ivory Die-Cut Rule.** Whatever is a sticker wears an ivory die-cut edge: product cutouts (the border is in the art; the owner's stickers keep the white or yellow border they were drawn with); the primary button, the search label, the chosen option sticker, coins, list thumbnails and the current gallery thumbnail (3px); tags, inked chips, dots, the wishlist badge, the logo's umlaut dots, tabs on the desk, bookmarks and the chosen bookmark's ring (2px); and taped prints (5px). Paper and stock are ivory already and need no edge.
 
 ## Components
 
@@ -476,7 +476,7 @@ Label stickers for availability and samples.
 The home hero: a ring-bound spread lying open on the desk.
 - **Pages:** the left page holds the headline (its last two words highlighted), one lead sentence, the two sticker buttons and, from 1280px, the hand note Peel a piece to open it with a pen arrow that draws itself toward the right page.
 - **Binding:** from 1024px seven ink rings cross the spine through punched holes; below 1024px nine rings come over the top edge of the pad. Each hole is filled with the desk color on the hole shadow, so the desk shows through.
-- **Right page:** a strip of washi unrolls across it and the pieces are put down one by one: five pieces from across the shop on the first page, or a shelf's first four in a loose row under its name, its count in the hand and a Shop button. The washi takes a print in the shelf's color. Pieces arrive from 36px above at 1.16 times and 2.4 times their tilt (600ms, 120ms apart).
+- **Right page:** a strip of washi unrolls across it and the pieces are put down one by one: the five real stickers, placed by hand, on the first page and on the Stickers page, or another shelf's first four in a loose row. A shelf's page carries its name, its count in the hand and a Shop button. The washi takes a print in the shelf's color. Pieces arrive from 36px above at 1.16 times and 2.4 times their tilt (600ms, 120ms apart).
 - **Bookmarks:** one per page in the shelf colors, Everything first in ivory. Down the fore edge they are lettered down the tab, and the open one is pulled out 10px. Hanging from the bottom edge they sit tucked 7px up under it, and the open one drops into view with a 2px ivory edge. As divider tabs the open one is the page's own paper. Every bookmark is a tab: arrows, Home and End turn the page, and the one chosen is stamped.
 - **Page turn:** from 1024px the right page turns around the spine (rotateY to -100 degrees, 950ms); below 1024px the pad's page flips over its top edge (rotateX to 100 degrees, 800ms). Both ease in and out (cubic-bezier(0.65, 0, 0.35, 1)), so the page lifts, travels and lands, and a turning page darkens toward its free edge with ink up to 30%. Forward, the open page turns away over the next one; back, the earlier page turns back over the open one. Only the open page can be used; the pages it covers are inert. Under reduced motion the page simply changes.
 
@@ -490,7 +490,7 @@ The parts every page borrows from the journal.
 
 ### Product Sticker
 The product as a die-cut sticker, put down on the page or the desk with no card or frame.
-- A 4:5 cell holds the cutout: the sample render die-cut with an ivory border on a transparent ground, resting on the die-cut shadow. It is put down as it scrolls into view and peels on hover or focus.
+- A 4:5 cell holds the cutout: the product's art die-cut on a transparent ground (the owner's stickers carry their own white or yellow border; a sample render gets an ivory one), resting on the die-cut shadow. It is put down as it scrolls into view and peels on hover or focus.
 - The 44px Ivory wishlist heart sits top right on the sticker shadow (butter on hover; the heart pops to 1.28 times when saved, 360ms). An availability tag sits top left.
 - 12px under the sticker: the name in Erode 600 with the highlighter and the price in tabular Switzer 600, side by side from 1280px, then 16px swatch dots for its colorways. The whole card is one link.
 - On the product page the shots sit straight on the desk in the shelf's own color, with no frame. Thumbnails are 64px to 80px with 14px corners; the current one takes the sticker shadow and a 3px ivory edge. A new shot cross-fades in (350ms).
@@ -503,7 +503,7 @@ The note taped to the desk that writes the customer's message for them.
 - On the home page a static example note, tilted -1 degree and taped at the top, marks its option in butter at the first step, lights Messenger in butter at the second and shows a periwinkle reply bubble at the third, as the ordering steps scroll by. Below 1024px it shows its finished state.
 
 ### Imagery
-**The Product Is the Picture Rule.** The only pictures are the products, drawn in code by the project's art script from the six colors: a main render on its shelf's exact color, a zoomed detail, a styled shot and a die-cut cutout with an ivory border. There is no scenery, no stock photography and no image-model art. Every render stays labeled as a sample until the owner's own photographs replace it.
+**The Product Is the Picture Rule.** The only pictures are the products. The stickers are the owner's own drawings: a main picture on the shelf's exact color and a die-cut cutout. Every other product is drawn in code by the project's art script from the six colors: a main render on its shelf's exact color, a zoomed detail, a styled shot and a die-cut cutout with an ivory border. There is no scenery, no stock photography and no image-model art. Every sample render stays labeled as a sample until the owner's own photographs replace it.
 
 ## Do's and Don'ts
 
@@ -523,7 +523,7 @@ The note taped to the desk that writes the customer's message for them.
 
 ### Don't:
 - **Don't** add a hue, pure white, black or gray, or edit an owner hex; mix tints from the palette and ink in oklab instead.
-- **Don't** add scenery, stock photographs or image-model art; the products, drawn as labeled sample renders, are the imagery.
+- **Don't** add scenery, stock photographs or image-model art; the products are the imagery: the owner's own sticker drawings, and the other products as labeled sample renders drawn in code.
 - **Don't** use a pill chip or a plain boxed search field.
 - **Don't** use a native dropdown for sorting or for choosing a shelf.
 - **Don't** answer a text hover with an underline or a color change alone.

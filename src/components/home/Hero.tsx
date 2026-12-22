@@ -24,15 +24,25 @@ interface Placed {
   tilt: number;
 }
 
-// The first page: one or two pieces from every shelf, placed by hand.
-const FRONT = [
-  { slug: 'meadow-diary-sticker-sheet', box: 'left-[-2%] top-[3%] w-[52%]', tilt: -5 },
-  { slug: 'meadow-walk-notebook', box: 'left-[56%] top-[-8%] w-[44%]', tilt: 6 },
-  { slug: 'clover-field-washi-tape', box: 'left-[50%] top-[47%] w-[50%]', tilt: -4 },
-  { slug: 'sleepy-moon-keychain', box: 'left-[29%] top-[50%] w-[31%]', tilt: 9 },
-  { slug: 'little-peach-keychain', box: 'left-[38%] top-[-2%] w-[26%]', tilt: -9 },
-];
-// A shelf's page: its first four pieces in a loose row.
+// The first page and the stickers' own page: the shop's stickers, placed by hand. The two long ones go down
+// first, so the empty corners of their cutouts lie under the others and never take their clicks.
+const PLACED: Record<string, { slug: string; box: string; tilt: number }[]> = {
+  all: [
+    { slug: 'cat-drated-sticker', box: 'left-[-2%] top-[29%] w-[58%]', tilt: -4 },
+    { slug: 'ducky-sticker', box: 'left-[49%] top-[38%] w-[50%]', tilt: 3 },
+    { slug: 'flower-frog-sticker', box: 'left-[-4%] top-[-8%] w-[48%]', tilt: -6 },
+    { slug: 'apple-cat-sticker', box: 'left-[55%] top-[-7%] w-[46%]', tilt: 7 },
+    { slug: 'star-egg-sticker', box: 'left-[33%] top-[22%] w-[35%]', tilt: -8 },
+  ],
+  stickers: [
+    { slug: 'cat-drated-sticker', box: 'left-[1%] top-[22%] w-[50%]', tilt: -3 },
+    { slug: 'ducky-sticker', box: 'left-[51%] top-[23%] w-[46%]', tilt: 4 },
+    { slug: 'apple-cat-sticker', box: 'left-[-5%] top-[-11%] w-[36%]', tilt: -6 },
+    { slug: 'flower-frog-sticker', box: 'left-[30%] top-[-15%] w-[34%]', tilt: 5 },
+    { slug: 'star-egg-sticker', box: 'left-[67%] top-[-7%] w-[30%]', tilt: 8 },
+  ],
+};
+// Any other shelf's page: its first four pieces in a loose row.
 const ROW = [
   { box: 'left-[-4%] top-[2%] w-[33%]', tilt: -5 },
   { box: 'left-[21%] top-[20%] w-[33%]', tilt: 4 },
@@ -45,11 +55,11 @@ const PRINT: Record<Tone, TapePrint> = { peach: 'stripes', butter: 'candy', peri
 const MARKS: { id: string; name: string; tone: Tone }[] = [{ id: 'all', name: 'Everything', tone: 'ivory' }, ...categories.map(({ id, name, tone }) => ({ id, name, tone }))];
 const at = (page: string) => MARKS.findIndex((mk) => mk.id === page);
 // Beside the sketchpad the tabs are short, so all five fit down its edge; each page's heading names the shelf in full.
-const SHORT: Record<string, string> = { all: 'All', 'sticker-sheets': 'Stickers', 'washi-tapes': 'Washi', keychains: 'Keychains', stationery: 'Stationery' };
+const SHORT: Record<string, string> = { all: 'All', 'washi-tapes': 'Washi', keychains: 'Keychains', stationery: 'Stationery' };
 
 function piecesFor(page: string): Placed[] {
-  if (page === 'all') {
-    return FRONT.flatMap(({ slug, box, tilt }) => {
+  if (PLACED[page]) {
+    return PLACED[page].flatMap(({ slug, box, tilt }) => {
       const product = getProduct(slug);
       return product ? [{ product, box, tilt }] : [];
     });
@@ -65,8 +75,9 @@ function Piece({ placed, i, start, settled, lifted, reduce, eager }: { placed: P
   const ref = useRef<HTMLImageElement>(null);
   const { product, box, tilt } = placed;
   return (
-    <li className={`absolute ${box}`}>
+    <li className={`pointer-events-none absolute grid aspect-[4/5] items-center ${box}`}>
       <m.div
+        className="pointer-events-auto"
         initial={reduce ? false : { opacity: 0, y: -36, scale: 1.16, rotate: tilt * 2.4 }}
         animate={lifted ? { opacity: 1, y: -12, scale: 1.05, rotate: tilt - 4 } : { opacity: 1, y: 0, scale: 1, rotate: tilt }}
         transition={{ duration: 0.6, ease: EASE, delay: settled ? 0 : start + i * 0.12 }}
@@ -185,12 +196,6 @@ function Leaf({ sheet, top, flow, wide, reduce, running, held, onToggle, onDone 
             <Piece key={placed.product.slug} placed={placed} i={i} start={start} settled={settled} lifted={lift === i} reduce={reduce} eager={id === 0} />
           ))}
         </ul>
-        {!shelf && (
-          <>
-            <Tape now print="candy" delay={start + 0.55} className="absolute left-[12%] top-[10.5%] h-[6%] w-[22%] -rotate-[11deg]" />
-            <Tape now print="check" delay={start + 0.8} className="absolute left-[70%] top-[-0.5%] h-[6%] w-[20%] rotate-[10deg]" />
-          </>
-        )}
       </div>
       {shelf && (
         <Link to={`/shop/${shelf.id}`} viewTransition className="btn relative z-10 mt-[5%] self-start">

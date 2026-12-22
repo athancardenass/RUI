@@ -59,7 +59,7 @@ test('sorting', () => {
   assert.deepEqual(asc, [...asc].sort((a, b) => a - b));
   const newest = sortProducts(products, 'newest');
   assert.ok(newest[0].addedAt >= newest[newest.length - 1].addedAt);
-  const featured = sortProducts(products, 'featured');
+  const featured = sortProducts([{ ...products[0], availability: 'sold-out' }, ...products.slice(1)], 'featured');
   assert.equal(featured[featured.length - 1].availability, 'sold-out');
 });
 
@@ -68,7 +68,7 @@ test('variantFor honours the request, else picks the first orderable variant', (
   assert.ok(nb);
   assert.equal(variantFor(nb, 'plain')?.id, 'plain');
   assert.equal(variantFor(nb, 'nope')?.id, 'dot-grid');
-  assert.equal(variantFor(getProduct('little-post-sticker-sheet')!, 'x'), undefined);
+  assert.equal(variantFor(getProduct('apple-cat-sticker')!, 'x'), undefined);
 });
 
 test('related products exclude the product itself', () => {
