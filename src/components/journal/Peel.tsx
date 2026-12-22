@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { boundsOf, edgeOf, ellipseEdge, foldAt, outlineOf, type Bounds, type Pt } from '../../lib/peel.ts';
 
@@ -150,8 +150,9 @@ export function Peel({ src, alt = '', eager = false, tilt = 0, corner = [0.7, -0
     [artRef],
   );
 
-  // The engine: springs, pointer handling and one draw per frame.
-  useEffect(() => {
+  // The engine: springs, pointer handling and one draw per frame. It starts before the first paint, so a picture
+  // that is already read lies there from the first frame of a page change (WebKit paints before plain effects run).
+  useLayoutEffect(() => {
     const el = root.current;
     const bd = body.current;
     const pc = art.current;
@@ -456,7 +457,7 @@ export function Peel({ src, alt = '', eager = false, tilt = 0, corner = [0.7, -0
   useEffect(() => hands.current?.home(), [home]);
 
   // Once its picture is read: shown at once, or put down when it scrolls into view.
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = root.current;
     if (!meas || !el) return;
     if (!wants) {
