@@ -2,7 +2,7 @@ import type { Availability } from '../../types/catalog.ts';
 
 export const AVAILABILITY_LABEL: Record<Availability, string> = {
   'in-stock': 'In stock',
-  'low-stock': 'Only a few left',
+  'low-stock': 'Few left',
   'sold-out': 'Sold out',
   preorder: 'Pre-order',
 };

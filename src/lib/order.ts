@@ -1,6 +1,6 @@
 // Order messages and social links. Pure functions: no config or DOM access, so they are easy to test.
 
-export type OrderIntent = 'order' | 'preorder' | 'restock' | 'wishlist';
+export type OrderIntent = 'order' | 'preorder' | 'restock';
 export type Platform = 'messenger' | 'instagram' | 'facebook';
 
 export interface OrderLine {
@@ -26,30 +26,21 @@ export interface PlatformLink {
   prefilled: boolean;
 }
 
-const INTRO: Record<OrderIntent, string> = {
-  order: 'I’d like to order:',
-  preorder: 'I’d like to pre-order:',
-  restock: 'I’m hoping this comes back in stock:',
-  wishlist: 'I’d like to ask about these from my wishlist:',
-};
-
-const OUTRO: Record<OrderIntent, [string, string]> = {
-  order: ['Is it available?', 'Are they available?'],
-  preorder: ['When will it be ready?', 'When will they be ready?'],
-  restock: ['Will it be restocked?', 'Will they be restocked?'],
-  wishlist: ['Is it available?', 'Are they available?'],
+/** What the customer asks, for one piece and for several. */
+const ASK: Record<OrderIntent, [string, string]> = {
+  order: ['Can I order this, please?', 'Can I order these, please?'],
+  preorder: ['Can I pre-order this, please?', 'Can I pre-order these, please?'],
+  restock: ['Will this be back in stock?', 'Will these be back in stock?'],
 };
 
 export function buildOrderMessage(lines: OrderLine[], intent: OrderIntent, greeting: string): string {
   const many = lines.length > 1;
-  const items = lines
-    .map((l, i) =>
-      [`${many ? `${i + 1}. ` : ''}${l.name} (No. ${l.sku})`, l.option ? `${l.option.label}: ${l.option.value}` : '', l.url]
-        .filter(Boolean)
-        .join('\n'),
-    )
-    .join('\n\n');
-  return `${greeting} ${INTRO[intent]}\n\n${items}\n\n${OUTRO[intent][many ? 1 : 0]} Thank you!`;
+  const items = lines.map((l, i) =>
+    [`${many ? `${i + 1}. ` : ''}${l.name} (No. ${l.sku})`, l.option ? `${l.option.label}: ${l.option.value}` : '', l.url]
+      .filter(Boolean)
+      .join('\n'),
+  );
+  return [`${greeting} ${ASK[intent][many ? 1 : 0]}`, ...items].join('\n');
 }
 
 /**

@@ -8,7 +8,7 @@ import { Footer } from './Footer.tsx';
 import { Announcer } from '../ui/Announcer.tsx';
 
 function NoticeBar() {
-  const text = site.demoMode ? 'Preview: the stickers are real, the rest are samples.' : site.announcement;
+  const text = site.demoMode ? 'Preview: only the stickers are real.' : site.announcement;
   if (!text) return null;
   return <p className="bg-butter px-4 py-2 text-center text-sm font-semibold">{text}</p>;
 }
@@ -71,7 +71,7 @@ export function RootLayout() {
       <NoticeBar />
       <RouteProgress />
       <Header />
-      <main id="main" tabIndex={-1} className="focus:outline-none">
+      <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         <Outlet />
       </main>
       <Footer />

@@ -15,10 +15,10 @@ export function VariantPicker({ product, selected, onSelect }: Props) {
 
   return (
     <fieldset>
-      <legend className="font-semibold">
-        {label}: <span className="font-normal text-ink-2">{selected.name}</span>
+      <legend className="sr-only">
+        {label}: {selected.name}
       </legend>
-      <div className="mt-3 flex flex-wrap gap-2.5">
+      <div className="flex flex-wrap gap-2.5">
         {variants.map((v) => {
           const checked = v.id === selected.id;
           const soldOut = availabilityOf(product, v) === 'sold-out';

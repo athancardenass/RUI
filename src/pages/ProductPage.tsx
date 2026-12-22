@@ -1,8 +1,9 @@
-import { useMemo, type ReactNode } from 'react';
+import { useMemo } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
+import { ChevronLeft } from 'lucide-react';
 import type { Product } from '../types/catalog.ts';
 import { site } from '../config/site.ts';
-import { availabilityOf, galleryFor, getCategory, getCollection, getProduct, priceOf, relatedProducts, variantFor } from '../lib/catalog.ts';
+import { availabilityOf, galleryFor, getCategory, getProduct, priceOf, relatedProducts, shortName, variantFor } from '../lib/catalog.ts';
 import { productUrl, type OrderIntent, type OrderLine } from '../lib/order.ts';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.ts';
 import { ProductGallery } from '../components/product/ProductGallery.tsx';
@@ -46,7 +47,6 @@ function ProductView({ product, variantId, onVariant }: { product: Product; vari
   const availability = availabilityOf(product, variant);
   const images = galleryFor(product, variant);
   const category = getCategory(product.category);
-  const collection = getCollection(product.collection);
   const related = relatedProducts(product, 4);
   const intent: OrderIntent = availability === 'sold-out' ? 'restock' : availability === 'preorder' ? 'preorder' : 'order';
 
@@ -67,7 +67,7 @@ function ProductView({ product, variantId, onVariant }: { product: Product; vari
     '@type': 'Product',
     name: product.name,
     sku: product.sku,
-    description: product.description,
+    description: product.summary,
     image: images.map((i) => `${site.url}${i.src}`),
     category: category?.name,
     brand: { '@type': 'Brand', name: site.name },
@@ -80,73 +80,54 @@ function ProductView({ product, variantId, onVariant }: { product: Product; vari
     },
   };
 
-  const facts: { label: string; value: ReactNode }[] = [
-    ...product.details,
-    { label: 'Item no.', value: product.sku },
-    ...(collection ? [{ label: 'Collection', value: <Link to={`/shop?collection=${collection.id}`} viewTransition className="text-link -my-2.5 inline-flex min-h-11 items-center">{collection.name}</Link> }] : []),
-  ];
-
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
-      <div className="page pb-[var(--spacing-section)] pt-6">
-        <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-x-2 text-[0.9375rem] text-ink-2">
-            <li>
-              <Link to="/shop" viewTransition className="text-link inline-flex min-h-11 items-center">
-                Shop
-              </Link>
-            </li>
-            {category && (
-              <>
-                <li aria-hidden="true">/</li>
-                <li>
-                  <Link to={`/shop/${category.id}`} viewTransition className="text-link inline-flex min-h-11 items-center">
-                    {category.name}
-                  </Link>
-                </li>
-              </>
-            )}
-            <li aria-hidden="true">/</li>
-            <li aria-current="page" className="text-ink">
-              {product.name}
-            </li>
-          </ol>
-        </nav>
+      <div className="page pb-[var(--spacing-section)] pt-2">
+        <Link
+          to={category ? `/shop/${category.id}` : '/shop'}
+          viewTransition
+          aria-label={`Back to ${category?.name ?? 'Shop'}`}
+          className="text-link -ml-1 inline-flex min-h-11 items-center gap-1 no-underline"
+        >
+          <ChevronLeft size={20} aria-hidden="true" />
+          {category?.name ?? 'Shop'}
+        </Link>
 
-        <div className="mt-6 grid gap-10 md:grid-cols-12 md:gap-8 lg:gap-12">
+        <div className="mt-3 grid gap-8 md:mt-5 md:grid-cols-12 md:gap-8 lg:gap-12">
           <div className="md:col-span-6 lg:col-span-7">
             <ProductGallery images={images} name={product.name} />
           </div>
           <div className="md:col-span-6 lg:col-span-5">
-            <h1 className="font-display text-[clamp(2.125rem,1.6vw+1.25rem,3.25rem)] leading-[1.04]">{product.name}</h1>
-            <div className="mt-4 flex flex-wrap items-center gap-3">
+            <div className="flex items-start justify-between gap-3">
+              <h1 className="font-display text-[clamp(2.125rem,1.6vw+1.25rem,3.25rem)] leading-[1.04]">{shortName(product)}</h1>
+              <WishlistButton product={product} className="shrink-0" />
+            </div>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
               <Price product={product} variant={variant} className="text-2xl font-semibold" />
               <AvailabilityTag availability={availability} />
-              {site.demoMode && product.sample && <span className="tag tone-ivory border border-dashed border-ink-2">Sample product</span>}
+              {site.demoMode && product.sample && <span className="tag tone-ivory border border-dashed border-ink-2">Sample</span>}
             </div>
-            <p className="mt-5 max-w-[52ch] text-lead">{product.description}</p>
+            <p className="mt-4 max-w-[52ch] text-lead">{product.summary}</p>
+            {/* The details as one line of handwriting: the values only, the labels are for screen readers. */}
+            <dl className="mt-3 flex flex-wrap font-hand text-xl [&>div+div]:before:mx-2 [&>div+div]:before:content-['·']">
+              {product.details.map((d) => (
+                <div key={d.label} className="flex">
+                  <dt className="sr-only">{d.label}</dt>
+                  <dd>{d.value}</dd>
+                </div>
+              ))}
+            </dl>
 
             {variant && (
-              <div className="mt-6">
+              <div className="mt-5">
                 <VariantPicker product={product} selected={variant} onSelect={onVariant} />
               </div>
             )}
 
-            <div className="mt-7">
+            <div className="mt-6">
               <OrderSlip lines={lines} intent={intent} />
             </div>
-
-            <WishlistButton product={product} look="full" className="mt-6 w-full sm:w-auto" />
-
-            <dl className="mt-10 divide-y divide-cut border-y border-cut">
-              {facts.map((f) => (
-                <div key={f.label} className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-4 py-3">
-                  <dt className="text-ink-2">{f.label}</dt>
-                  <dd>{f.value}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </div>
       </div>
@@ -154,9 +135,9 @@ function ProductView({ product, variantId, onVariant }: { product: Product; vari
       {related.length > 0 && (
         <section aria-labelledby="related-title" className="page pb-[var(--spacing-section)]">
           <h2 id="related-title" className="font-display text-section">
-            On the same page
+            More
           </h2>
-          <ProductGrid products={related} className="mt-12" />
+          <ProductGrid products={related} className="mt-8" />
         </section>
       )}
     </>

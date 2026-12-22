@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { categories, collections, getProduct, products, queryCatalog, relatedProducts, sortProducts, variantFor } from '../src/lib/catalog.ts';
+import { categories, collections, getProduct, products, queryCatalog, relatedProducts, shortName, sortProducts, variantFor } from '../src/lib/catalog.ts';
 
 const publicDir = join(import.meta.dirname, '..', 'public');
 
@@ -76,4 +76,15 @@ test('related products exclude the product itself', () => {
     const r = relatedProducts(p, 4);
     assert.ok(r.length <= 4 && !r.some((x) => x.slug === p.slug));
   }
+});
+
+test('short names are non-empty, unique and the start of the full name', () => {
+  const shorts = products.map((p) => shortName(p));
+  assert.equal(new Set(shorts).size, products.length);
+  products.forEach((p, i) => assert.ok(shorts[i].length > 0 && p.name.startsWith(shorts[i]), p.slug));
+  const short = (slug: string) => shortName(getProduct(slug)!);
+  assert.equal(short('apple-cat-sticker'), 'Apple Cat');
+  assert.equal(short('clover-field-washi-tape'), 'Clover Field');
+  assert.equal(short('pressed-petals-washi-set'), 'Pressed Petals');
+  assert.equal(short('sleepy-moon-keychain'), 'Sleepy Moon');
 });

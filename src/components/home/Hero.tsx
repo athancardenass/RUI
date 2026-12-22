@@ -52,10 +52,8 @@ const ROW = [
 // The strip of washi on a shelf's page takes a print in that shelf's color.
 const PRINT: Record<Tone, TapePrint> = { peach: 'stripes', butter: 'candy', periwinkle: 'dots', sage: 'check', ivory: 'dots' };
 // The bookmarks, in page order: the first page, then one per shelf.
-const MARKS: { id: string; name: string; tone: Tone }[] = [{ id: 'all', name: 'Everything', tone: 'ivory' }, ...categories.map(({ id, name, tone }) => ({ id, name, tone }))];
+const MARKS: { id: string; name: string; tone: Tone }[] = [{ id: 'all', name: 'All', tone: 'ivory' }, ...categories.map(({ id, name, tone }) => ({ id, name, tone }))];
 const at = (page: string) => MARKS.findIndex((mk) => mk.id === page);
-// Beside the sketchpad the tabs are short, so all five fit down its edge; each page's heading names the shelf in full.
-const SHORT: Record<string, string> = { all: 'All', 'washi-tapes': 'Washi', keychains: 'Keychains', stationery: 'Stationery' };
 
 function piecesFor(page: string): Placed[] {
   if (PLACED[page]) {
@@ -182,11 +180,7 @@ function Leaf({ sheet, top, flow, wide, reduce, running, held, onToggle, onDone 
       )}
       {shelf && (
         <div className="relative z-10">
-          <p className="flex flex-wrap items-baseline gap-x-4">
-            <span className="font-display text-[clamp(1.75rem,2vw+1rem,2.75rem)] font-semibold leading-[1.1]">{shelf.name}</span>
-            <span className="num font-hand text-xl">{count} pieces</span>
-          </p>
-          <p className="mt-2 max-w-[36ch] text-ink-2 max-sm:hidden">{shelf.blurb}</p>
+          <p className="font-display text-[clamp(1.75rem,2vw+1rem,2.75rem)] font-semibold leading-[1.1]">{shelf.name}</p>
         </div>
       )}
       <div className={`relative w-full max-lg:mx-auto max-lg:max-w-[30rem] ${shelf ? 'mt-[3%] aspect-[10/5.6]' : 'aspect-[10/9]'}`}>
@@ -198,8 +192,8 @@ function Leaf({ sheet, top, flow, wide, reduce, running, held, onToggle, onDone 
         </ul>
       </div>
       {shelf && (
-        <Link to={`/shop/${shelf.id}`} viewTransition className="btn relative z-10 mt-[5%] self-start">
-          Shop {shelf.name.toLowerCase()}
+        <Link to={`/shop/${shelf.id}`} viewTransition aria-label={`See all ${count} ${shelf.name.toLowerCase()}`} className="btn num relative z-10 mt-[5%] self-start">
+          See all {count}
         </Link>
       )}
       <LoopToggle held={held} onToggle={onToggle} className="absolute bottom-3 right-3 z-10" />
@@ -288,7 +282,7 @@ export function Hero() {
           onKeyDown={(e) => onKey(e, i)}
           className={`book-tab tone-${mark.tone}`}
         >
-          {wide ? mark.name : (SHORT[mark.id] ?? mark.name)}
+          {mark.name}
         </button>
       ))}
     </div>
@@ -300,17 +294,13 @@ export function Hero() {
       <h1 id="hero-title" className="max-w-[14ch] text-display tracking-[-0.02em]">
         {words.slice(0, -2).join(' ')} <span className="swipe swipe-draw whitespace-nowrap">{words.slice(-2).join(' ')}</span>
       </h1>
-      <p className="mt-5 max-w-[30ch] text-lead sm:mt-6">Pick your favorites, then send us a message to order.</p>
       <div className="mt-7 flex flex-wrap gap-3 sm:mt-9 sm:gap-4">
         <Link to="/shop" viewTransition className="btn btn-primary">
-          Shop the catalog
+          Shop
         </Link>
-        <a href="#how-to-order" className="btn max-sm:hidden">
-          How ordering works
-        </a>
       </div>
       <p aria-hidden="true" className="mt-10 hidden items-center gap-3 whitespace-nowrap font-hand text-2xl xl:flex">
-        Peel a piece to open it
+        Peel one!
         <Arrow delay={wide ? 2 : 1.4} />
       </p>
     </div>

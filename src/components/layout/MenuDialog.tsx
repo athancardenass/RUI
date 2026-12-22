@@ -25,7 +25,7 @@ export function MenuDialog({ open, onClose, returnFocus }: Props) {
         <ul className="mt-10 space-y-1">
           <li>
             <NavLink to="/shop" end viewTransition onClick={onClose} className={link}>
-              <span className="swipe">Shop everything</span>
+              <span className="swipe">Shop</span>
             </NavLink>
           </li>
           {categories.map((c) => (

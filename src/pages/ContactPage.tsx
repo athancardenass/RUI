@@ -1,29 +1,18 @@
-import { Link } from 'react-router';
-import { Plus } from 'lucide-react';
+import { ShoppingBag, Truck, Wallet, type LucideIcon } from 'lucide-react';
 import { site } from '../config/site.ts';
 import { normalizeHandle, orderLinks, profileLinks, type Platform } from '../lib/order.ts';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.ts';
 import { PageBanner } from '../components/layout/PageBanner.tsx';
 import { PLATFORM_ICON, PLATFORM_NAME } from '../components/ui/BrandIcons.tsx';
-import { Tape } from '../components/journal/Tape.tsx';
+import { Stick } from '../components/journal/Stick.tsx';
+import { Tape, type TapePrint } from '../components/journal/Tape.tsx';
+import type { Tone } from '../types/catalog.ts';
 
-const FAQ = [
-  {
-    q: 'How do I order?',
-    a: 'Open any product, choose a variation and tap Messenger, Instagram or Facebook. Your order message is written for you. Send it and we take it from there in the chat.',
-  },
-  {
-    q: 'How do I pay?',
-    a: 'Payment is arranged in the chat once your order is confirmed. This website never asks for card numbers or any payment details.',
-  },
-  {
-    q: 'Do you deliver?',
-    a: 'Delivery options and rates are confirmed in the chat, based on where you are.',
-  },
-  {
-    q: 'Is my wishlist saved?',
-    a: 'It is saved in this browser on this device. There is no account, so it will not appear on another phone or computer.',
-  },
+// Three short notes, each a scrap of colored paper taped down at its own tilt.
+const NOTES: { icon: LucideIcon; title: string; line: string; tone: Exclude<Tone, 'ivory'>; tilt: number; print: TapePrint }[] = [
+  { icon: ShoppingBag, title: 'Order', line: 'Pick a piece, then message us.', tone: 'butter', tilt: -2, print: 'candy' },
+  { icon: Wallet, title: 'Pay', line: 'In the chat, never on this site.', tone: 'sage', tilt: 1.5, print: 'dots' },
+  { icon: Truck, title: 'Delivery', line: 'We’ll sort it out in the chat.', tone: 'peach', tilt: -1, print: 'check' },
 ];
 
 export default function ContactPage() {
@@ -38,69 +27,33 @@ export default function ContactPage() {
     return value ? (p === 'instagram' ? `@${value}` : value) : '';
   };
 
-  const channels: {
-    key: Platform;
-    href: string;
-    action: string;
-    note: string;
-    primary?: boolean;
-  }[] = [
-    {
-      key: 'messenger',
-      href: hello.messenger.href,
-      action: 'Message us',
-      note: 'Best for orders. Your first message can be filled in for you.',
-      primary: true,
-    },
-    {
-      key: 'instagram',
-      href: profiles.instagram.href,
-      action: 'Open Instagram',
-      note: 'Send a DM, or follow along for new pieces.',
-    },
-    {
-      key: 'facebook',
-      href: profiles.facebook.href,
-      action: 'Visit our Page',
-      note: 'Message the Page, or leave a comment.',
-    },
+  const channels: { key: Platform; href: string; primary?: boolean }[] = [
+    { key: 'messenger', href: hello.messenger.href, primary: true },
+    { key: 'instagram', href: profiles.instagram.href },
+    { key: 'facebook', href: profiles.facebook.href },
   ];
-  const faq = site.demoMode
-    ? [
-        ...FAQ,
-        {
-          q: 'Are these products real?',
-          a: 'The stickers are. The other products, their prices and photos are samples for now.',
-        },
-      ]
-    : FAQ;
 
   return (
     <>
-      <PageBanner title="Say hello" lead="The quickest way to reach us is a message. Pick the app you already use." />
+      <PageBanner title="Say hi" />
 
       <section aria-label="Message us" className="page">
-        <ul className="divide-y divide-cut border-y border-cut">
+        <ul className="grid gap-5 sm:grid-cols-3 sm:gap-6">
           {channels.map((c) => {
             const Icon = PLATFORM_ICON[c.key];
             return (
-              <li key={c.key} className="grid gap-4 py-7 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:gap-8">
-                <span aria-hidden="true" className="grid size-14 place-items-center rounded-full bg-ivory shadow-sticker ring-[3px] ring-ivory">
-                  <Icon width={26} height={26} />
-                </span>
-                <div>
-                  <h2 className="font-display text-title">{PLATFORM_NAME[c.key]}</h2>
-                  {handle(c.key) && <p className="mt-1 font-semibold">{handle(c.key)}</p>}
-                  <p className="mt-1 text-ink-2">{c.note}</p>
-                </div>
-                <a href={c.href} target="_blank" rel="noopener noreferrer" className={`btn justify-self-start ${c.primary ? 'btn-primary' : ''}`}>
-                  {c.action}
-                  <span className="sr-only"> on {PLATFORM_NAME[c.key]} (opens in a new tab)</span>
+              <li key={c.key}>
+                <a href={c.href} target="_blank" rel="noopener noreferrer" className={`btn w-full flex-col gap-2 py-8 sm:min-h-48 ${c.primary ? 'btn-primary' : ''}`}>
+                  <Icon width={34} height={34} />
+                  <span className="font-display text-[1.625rem] leading-tight">{PLATFORM_NAME[c.key]}</span>
+                  {handle(c.key) && <span className="text-base font-normal">{handle(c.key)}</span>}
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
             );
           })}
         </ul>
+        {site.demoMode && <p className="mt-6 text-sm text-ink-2">Preview: the chats aren’t connected yet.</p>}
         {(site.contact.email || site.contact.location || site.contact.replyTime) && (
           <dl className="mt-8 grid gap-4 sm:grid-cols-3">
             {site.contact.email && (
@@ -127,40 +80,29 @@ export default function ContactPage() {
             )}
           </dl>
         )}
-        {site.demoMode && <p className="mt-6 max-w-[70ch] text-sm text-ink-2">Preview: the shop’s accounts are not connected yet, so these buttons open each app’s home page.</p>}
       </section>
 
-      {/* The answers are a page of the journal, taped to the desk. */}
-      <section aria-labelledby="faq-title" className="page py-[var(--spacing-section)]">
-        <div className="paper pages relative grid gap-x-10 gap-y-6 px-[clamp(1.25rem,5.2vw,4.75rem)] py-[clamp(2.5rem,5vw,4.5rem)] lg:grid-cols-12">
-        <Tape print="candy" className="absolute -top-3.5 left-[9%] h-7 w-32 -rotate-3" />
-        <h2 id="faq-title" className="text-section lg:col-span-4">
-          Notes in the margin
+      {/* The notes are a page of the journal, taped to the desk. */}
+      <section aria-labelledby="good-title" className="page py-[var(--spacing-section)]">
+        <h2 id="good-title" className="sr-only">
+          Good to know
         </h2>
-        <div className="lg:col-span-8">
-          <div className="divide-y divide-dashed divide-cut border-y border-dashed border-cut">
-            {faq.map((f) => (
-              <details key={f.q} className="group">
-                <summary className="flex min-h-16 list-none items-center justify-between gap-6 py-4 font-display text-[1.375rem] marker:hidden [&::-webkit-details-marker]:hidden">
-                  {f.q}
-                  <span
-                    aria-hidden="true"
-                    className="grid size-9 shrink-0 place-items-center rounded-full bg-butter shadow-sticker ring-[3px] ring-ivory transition-transform duration-300 group-open:rotate-45"
-                  >
-                    <Plus size={18} />
-                  </span>
-                </summary>
-                <p className="max-w-[60ch] pb-6 text-ink-2">{f.a}</p>
-              </details>
+        <div className="paper pages relative px-[clamp(1.25rem,4vw,3.5rem)] py-[clamp(2rem,4vw,3.5rem)]">
+          <Tape print="stripes" className="absolute -top-3.5 left-[calc(34%-4rem)] h-7 w-32 -rotate-3 max-sm:hidden" />
+          <ul className="grid gap-8 sm:grid-cols-3 sm:gap-[clamp(1.25rem,3vw,2.5rem)]">
+            {NOTES.map(({ icon: Icon, title, line, tone, tilt, print }, i) => (
+              <li key={title}>
+                <Stick delay={i * 0.08} tilt={tilt} className="relative">
+                  <div className={`flex flex-col justify-center gap-3 rounded-md p-7 sm:aspect-square tone-${tone}`}>
+                    <Icon size={44} strokeWidth={1.75} aria-hidden="true" />
+                    <h3 className="mt-2 font-display text-[clamp(1.75rem,1.2vw+1.25rem,2.25rem)] leading-tight">{title}</h3>
+                    <p className="max-w-[18ch] text-lg">{line}</p>
+                  </div>
+                  <Tape print={print} delay={0.3 + i * 0.08} className="absolute -top-2.5 left-1/2 h-5 w-[44%] -translate-x-1/2 -rotate-3" />
+                </Stick>
+              </li>
             ))}
-          </div>
-          <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <p className="font-display text-title">Rather browse first?</p>
-            <Link to="/shop" viewTransition className="btn btn-primary">
-              Browse the catalog
-            </Link>
-          </div>
-        </div>
+          </ul>
         </div>
       </section>
     </>

@@ -10,6 +10,9 @@ export const getProduct = (slug: string | undefined) => (slug ? bySlug.get(slug)
 export const getCategory = (id: string | undefined) => categories.find((c) => c.id === id);
 export const getCollection = (id: string | undefined) => collections.find((c) => c.id === id);
 
+/** The name without its kind ("Apple Cat sticker" becomes "Apple Cat"), for places where the picture says the kind. */
+export const shortName = (p: Product) => p.name.replace(/ (sticker|washi (tape|set)|(acrylic )?keychain)$/, '');
+
 export const isOrderable = (a: Availability) => a !== 'sold-out';
 export const availabilityOf = (p: Product, v?: ProductVariant) => v?.availability ?? p.availability;
 export const priceOf = (p: Product, v?: ProductVariant) => v?.price ?? p.price;
@@ -68,9 +71,9 @@ const order = new Map(products.map((p, i) => [p.slug, i]));
 export const SORTS: { key: SortKey; label: string }[] = [
   { key: 'featured', label: 'Featured' },
   { key: 'newest', label: 'Newest' },
-  { key: 'price-asc', label: 'Price, low to high' },
-  { key: 'price-desc', label: 'Price, high to low' },
-  { key: 'name', label: 'Name, A to Z' },
+  { key: 'price-asc', label: 'Lowest price' },
+  { key: 'price-desc', label: 'Highest price' },
+  { key: 'name', label: 'A to Z' },
 ];
 export const isSortKey = (s: string | null): s is SortKey => SORTS.some((o) => o.key === s);
 

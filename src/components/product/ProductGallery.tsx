@@ -15,7 +15,7 @@ export function ProductGallery({ images, name }: { images: ProductImage[]; name:
     // The shots are printed on the liner's own color, so the lead photo sits on the sheet with no frame;
     // from lg the thumbnails stand beside it so the whole gallery fits the first screen.
     <div className="md:sticky md:top-28 lg:flex lg:items-center lg:justify-center lg:gap-6">
-      <div className="relative aspect-[4/5] w-full max-w-full lg:h-[min(calc(100svh-15rem),56rem)] lg:w-auto lg:min-w-0">
+      <div className="relative aspect-square w-full md:aspect-[4/5] max-w-full lg:h-[min(calc(100svh-15rem),56rem)] lg:w-auto lg:min-w-0">
         <AnimatePresence initial={false}>
           <m.img
             key={current.src}
@@ -34,7 +34,7 @@ export function ProductGallery({ images, name }: { images: ProductImage[]; name:
         </AnimatePresence>
       </div>
       {images.length > 1 && (
-        <ul className="mt-5 flex flex-wrap justify-center gap-3 sm:gap-4 lg:order-first lg:mt-0 lg:flex-col" aria-label={`${name} photos`}>
+        <ul className="mt-3 flex flex-wrap justify-center gap-3 sm:mt-5 sm:gap-4 lg:order-first lg:mt-0 lg:flex-col" aria-label={`${name} photos`}>
           {images.map((img, i) => (
             <li key={img.src}>
               <button
@@ -42,7 +42,7 @@ export function ProductGallery({ images, name }: { images: ProductImage[]; name:
                 onClick={() => setIndex(i)}
                 aria-label={`Show photo ${i + 1} of ${images.length}`}
                 aria-current={i === index ? 'true' : undefined}
-                className={`block size-16 overflow-hidden rounded-input transition-[box-shadow] duration-200 sm:size-20 ${
+                className={`block size-12 overflow-hidden rounded-input transition-[box-shadow] duration-200 sm:size-20 ${
                   i === index ? 'shadow-sticker ring-[3px] ring-ivory' : 'hover:ring-[3px] hover:ring-ivory/70'
                 }`}
               >

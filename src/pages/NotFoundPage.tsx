@@ -8,14 +8,14 @@ export default function NotFoundPage() {
   useDocumentMeta({ title: 'Page not found' });
   return (
     <>
-      <PageBanner title="This page drifted away" lead="The link may be old, or the piece moved shelves." />
+      <PageBanner title="This page peeled off" />
       <div className="page pb-[var(--spacing-section)]">
-        <EmptyPage title="A piece is missing here" text="Try the catalog, or start again from the first page." mark={<SearchX size={30} aria-hidden="true" />}>
+        <EmptyPage mark={<SearchX size={30} aria-hidden="true" />}>
           <Link to="/shop" viewTransition className="btn btn-primary">
-            Browse the catalog
+            Shop
           </Link>
           <Link to="/" viewTransition className="btn">
-            Go to the home page
+            Home
           </Link>
         </EmptyPage>
       </div>

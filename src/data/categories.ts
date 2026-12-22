@@ -15,7 +15,7 @@ export const categories: Category[] = [
   },
   {
     id: 'washi-tapes',
-    name: 'Washi tapes',
+    name: 'Washi',
     singular: 'Washi tape',
     tone: 'butter',
     blurb: 'Tearable paper tape in soft, layered prints.',
@@ -31,7 +31,7 @@ export const categories: Category[] = [
   },
   {
     id: 'stationery',
-    name: 'Stationery & more',
+    name: 'Stationery',
     singular: 'Stationery',
     tone: 'sage',
     blurb: 'Notebooks, memo pads, bookmarks, pens and pouches.',

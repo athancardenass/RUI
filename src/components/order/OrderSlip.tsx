@@ -10,28 +10,24 @@ import { Tape } from '../journal/Tape.tsx';
 interface Props {
   lines: OrderLine[];
   intent: OrderIntent;
-  heading?: string;
 }
 
 const PLATFORMS: Platform[] = ['messenger', 'instagram', 'facebook'];
 
+const NO_COPY = 'Couldn’t copy. Select the message and copy it.';
+
 function statusFor(link: PlatformLink, copied: boolean): string {
-  const name = PLATFORM_NAME[link.platform];
-  if (!copied) return `${name} is opening. We couldn’t copy the message automatically, so select it above and copy it.`;
-  if (!link.connected) return `Message copied. RÜI’s ${name} isn’t connected yet, so ${name} opens on its home page.`;
-  if (link.prefilled) return 'Opening Messenger with your message filled in. It is on your clipboard too.';
-  if (link.platform === 'facebook') return 'Message copied. On RÜI’s Facebook Page, tap Message, paste it and send.';
-  return `Message copied. Paste it into the ${name} chat and send.`;
+  if (!copied) return NO_COPY;
+  if (!link.connected) return `Copied. Our ${PLATFORM_NAME[link.platform]} isn’t connected yet.`;
+  if (link.prefilled) return 'Opening Messenger. It’s filled in.';
+  if (link.platform === 'facebook') return 'Copied. On our Page, tap Message and paste.';
+  return 'Copied. Paste it in the chat.';
 }
 
-// Unconnected accounts are explained once, in the small print, not under every button.
-function captionFor(link: PlatformLink): string {
-  if (!link.connected) return '';
-  return link.prefilled ? 'Message filled in for you' : 'Paste the copied message';
-}
+const TITLE: Record<OrderIntent, string> = { order: 'Order', preorder: 'Pre-order', restock: 'Ask for a restock' };
 
 /** The order note, taped to the desk: the chat apps, the message in the hand, and the small print. */
-export function OrderSlip({ lines, intent, heading }: Props) {
+export function OrderSlip({ lines, intent }: Props) {
   const id = useId();
   const message = useMemo(() => buildOrderMessage(lines, intent, site.orderGreeting), [lines, intent]);
   const links = useMemo(() => orderLinks(site.social, message), [message]);
@@ -39,14 +35,8 @@ export function OrderSlip({ lines, intent, heading }: Props) {
   const options = new Set(lines.flatMap((l) => (l.option ? [`${l.option.label}: ${l.option.value}`] : [])));
   const offline = PLATFORMS.some((p) => !links[p].connected);
 
-  const title = heading ?? (intent === 'restock' ? 'Ask about a restock' : intent === 'preorder' ? 'Pre-order in a message' : 'Order in a message');
-  const intro =
-    intent === 'wishlist'
-      ? 'Send your whole list in one message. We reply with what is available.'
-      : 'Pick a chat app. Your message is written for you, so you only need to send it.';
-
   async function copyOnly() {
-    setStatus((await copyText(message)) ? 'Message copied.' : 'We couldn’t copy it automatically. Select the message above and copy it.');
+    setStatus((await copyText(message)) ? 'Copied.' : NO_COPY);
   }
 
   return (
@@ -54,17 +44,16 @@ export function OrderSlip({ lines, intent, heading }: Props) {
       <div className="stock @container relative px-5 py-6 sm:px-7 sm:py-7">
         <Tape print="candy" className="absolute -top-3 left-8 h-6 w-24 -rotate-3" />
         <h2 id={`${id}-title`} className="font-display text-[1.75rem] leading-tight">
-          {title}
+          {TITLE[intent]}
         </h2>
-        <p className="mt-2 max-w-[46ch] text-[0.9375rem] text-ink-2">{intro}</p>
 
         {/* Sized by the slip's own width: Messenger full width, the other two side by side when they fit. */}
-        <ul className="mt-6 grid gap-x-3 gap-y-4 @min-[20rem]:grid-cols-2">
+        <ul className="mt-5 grid gap-3 @min-[20rem]:grid-cols-2">
           {PLATFORMS.map((p) => {
             const link = links[p];
             const Icon = PLATFORM_ICON[p];
             return (
-              <li key={p} className={`flex flex-col gap-2 ${p === 'messenger' ? '@min-[20rem]:col-span-2' : ''}`}>
+              <li key={p} className={p === 'messenger' ? '@min-[20rem]:col-span-2' : ''}>
                 <a
                   href={link.href}
                   target="_blank"
@@ -76,21 +65,19 @@ export function OrderSlip({ lines, intent, heading }: Props) {
                   {PLATFORM_NAME[p]}
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
-                {captionFor(link) && <span className="text-center text-[0.8125rem] text-ink-2">{captionFor(link)}</span>}
               </li>
             );
           })}
         </ul>
 
         {/* The fold in the note. */}
-        <div aria-hidden="true" className="my-6 border-t-2 border-dashed border-rule" />
+        <div aria-hidden="true" className="my-5 border-t-2 border-dashed border-rule" />
 
         <figure>
-          <figcaption className="text-sm font-semibold text-ink-2">Your message</figcaption>
           <div
             tabIndex={0}
             aria-label="Order message"
-            className="ruled mt-2 max-h-[15.75rem] overflow-auto px-1 font-hand text-[1.125rem] whitespace-pre-wrap break-words"
+            className="ruled max-h-[15.75rem] overflow-auto px-1 font-hand text-[1.125rem] whitespace-pre-wrap break-words"
           >
             {message.split('\n').map((line, i) =>
               options.has(line) ? (
@@ -119,22 +106,19 @@ export function OrderSlip({ lines, intent, heading }: Props) {
           </div>
         </figure>
 
-
-        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <button type="button" onClick={copyOnly} className="text-link inline-flex min-h-11 items-center gap-2 bg-transparent">
+        <div className="mt-3 flex items-center gap-x-4">
+          <button type="button" onClick={copyOnly} aria-label="Copy message" className="text-link inline-flex min-h-11 shrink-0 items-center gap-2 bg-transparent">
             <Copy size={18} aria-hidden="true" />
-            Copy message
+            Copy
           </button>
+          <p role="status" aria-live="polite" className="min-w-0 text-sm font-semibold">
+            {status}
+          </p>
         </div>
-        <p role="status" aria-live="polite" className="min-h-6 text-sm font-semibold">
-          {status}
-        </p>
 
-        <div className="mt-4 space-y-2 border-t border-rule pt-4 text-sm text-ink-2">
-          {site.demoMode && offline && (
-            <p>Preview: RÜI’s chat accounts aren’t connected yet, so these buttons open each app’s home page. Your message is still copied.</p>
-          )}
-          <p>No payment happens on this site. We confirm stock, the total and delivery with you in the chat.</p>
+        <div className="mt-3 space-y-1 border-t border-rule pt-3 text-sm text-ink-2">
+          <p>You pay in the chat, never here.</p>
+          {site.demoMode && offline && <p>Preview: the chats aren’t connected yet.</p>}
         </div>
       </div>
     </section>

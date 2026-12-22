@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { Link } from 'react-router';
 import type { Product } from '../../types/catalog.ts';
-import { getCategory, products } from '../../lib/catalog.ts';
+import { getCategory, products, shortName } from '../../lib/catalog.ts';
 import { claimPhotoTransition } from '../../lib/viewTransition.ts';
 import { Price } from '../ui/Price.tsx';
 import { AVAILABILITY_LABEL } from '../ui/AvailabilityTag.tsx';
@@ -34,22 +34,25 @@ function Scrap({ product, i }: { product: Product; i: number }) {
           <Tape print={PRINTS[i % PRINTS.length]} delay={0.3 + i * 0.08} className="absolute -top-2.5 left-1/2 h-5 w-[44%] -translate-x-1/2 -rotate-3" />
         </Stick>
         <div className="mt-4 flex items-start justify-between gap-2">
-          <h3 className="min-w-0 font-sans text-[0.9375rem] leading-snug sm:text-base">
-            <Link
-              to={`/products/${product.slug}`}
-              viewTransition
-              onClick={() => claimPhotoTransition(img.current)}
-              className="swipe no-underline after:absolute after:inset-0 after:z-[1] after:rounded-md"
-            >
-              {product.name}
-            </Link>
-          </h3>
+          <div className="min-w-0">
+            <h3 className="font-sans text-[0.9375rem] leading-snug sm:text-base">
+              <Link
+                to={`/products/${product.slug}`}
+                viewTransition
+                onClick={() => claimPhotoTransition(img.current)}
+                aria-label={product.name}
+                className="swipe no-underline after:absolute after:inset-0 after:z-[1] after:rounded-md"
+              >
+                {shortName(product)}
+              </Link>
+            </h3>
+            <p className="font-semibold">
+              <Price product={product} />
+            </p>
+            {product.availability !== 'in-stock' && <p className="mt-0.5 font-hand text-ink-2">{AVAILABILITY_LABEL[product.availability]}</p>}
+          </div>
           <WishlistButton product={product} className="relative z-[2] -mr-1 -mt-1.5 shrink-0" />
         </div>
-        <p className="font-semibold">
-          <Price product={product} />
-        </p>
-        {product.availability !== 'in-stock' && <p className="mt-0.5 font-hand text-ink-2">{AVAILABILITY_LABEL[product.availability]}</p>}
       </article>
     </li>
   );
@@ -64,18 +67,16 @@ export function NewArrivals() {
     <section aria-labelledby="new-title" className="page py-[var(--spacing-section)]">
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
         <h2 id="new-title" className="text-section">
-          Fresh off the press
+          New
         </h2>
-        <Link to="/shop?sort=newest" viewTransition className="text-link text-lg">
-          See all, newest first
+        <Link to="/shop?sort=newest" viewTransition aria-label="See all, newest first" className="text-link text-lg">
+          See all
         </Link>
       </div>
       <div className="paper pages relative mt-10 px-[clamp(1.25rem,4vw,3.5rem)] pb-[clamp(2.25rem,4vw,3.5rem)] pt-[clamp(1.75rem,3vw,2.5rem)]">
-        <Tape print="stripes" className="absolute -top-3.5 right-[10%] h-7 w-32 rotate-2" />
-        <p aria-hidden="true" className="font-hand text-xl">
-          Just printed
-        </p>
-        <ul aria-label="New pieces" className="mt-7 grid grid-cols-2 gap-x-[clamp(1.25rem,3vw,2.5rem)] gap-y-12 sm:grid-cols-3 lg:grid-cols-5">
+        {/* Between two scraps at every width, so it never lies on their own tape. */}
+        <Tape print="stripes" className="absolute -top-3.5 left-[calc(50%-4rem)] h-7 w-32 rotate-2 sm:left-[calc(66%-4rem)] lg:left-[calc(79%-4rem)]" />
+        <ul aria-label="New pieces" className="grid grid-cols-2 gap-x-[clamp(1.25rem,3vw,2.5rem)] gap-y-12 sm:grid-cols-3 lg:grid-cols-5">
           {items.map((p, i) => (
             <Scrap key={p.slug} product={p} i={i} />
           ))}

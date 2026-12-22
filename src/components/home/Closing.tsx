@@ -1,4 +1,3 @@
-import { Link } from 'react-router';
 import { site } from '../../config/site.ts';
 import { orderLinks, profileLinks } from '../../lib/order.ts';
 import { products } from '../../lib/catalog.ts';
@@ -6,19 +5,6 @@ import { Band } from '../layout/Band.tsx';
 import { PLATFORM_ICON, PLATFORM_NAME } from '../ui/BrandIcons.tsx';
 import { Stick } from '../journal/Stick.tsx';
 import { Tape, type TapePrint } from '../journal/Tape.tsx';
-
-export function BrandNote() {
-  return (
-    <section aria-labelledby="note-title" className="page relative py-[var(--spacing-section-l)]">
-      <h2 id="note-title" className="max-w-[22ch] text-[clamp(2.25rem,3.4vw+1rem,4.25rem)] leading-[1.08]">
-        {site.name} makes small paper goods for slow mornings, long letters and pages worth keeping.
-      </h2>
-      <Link to="/about" viewTransition className="text-link mt-8 inline-flex min-h-11 items-center text-lg">
-        Read our story
-      </Link>
-    </section>
-  );
-}
 
 // Three different kinds of picture (a sticker, a charm, a tape) rather than one drawing repeated.
 const MOSAIC = [

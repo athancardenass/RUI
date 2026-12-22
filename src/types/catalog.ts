@@ -40,7 +40,6 @@ export interface Product {
   availability: Availability;
   /** One short line for cards and search previews. */
   summary: string;
-  description: string;
   details: ProductDetail[];
   /** Name of the choice, e.g. "Colorway" or "Finish". */
   variantLabel?: string;
@@ -73,7 +72,6 @@ export interface Collection {
   id: string;
   name: string;
   tone: Exclude<Tone, 'ivory'>;
-  blurb: string;
 }
 
 export type SortKey = 'featured' | 'newest' | 'price-asc' | 'price-desc' | 'name';

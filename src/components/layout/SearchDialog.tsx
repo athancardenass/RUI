@@ -5,7 +5,7 @@ import { Sheet } from './Sheet.tsx';
 import { queryCatalog } from '../../lib/catalog.ts';
 import { Price } from '../ui/Price.tsx';
 
-const SUGGESTIONS = ['washi', 'moon', 'peach', 'keychain', 'notebook'];
+const SUGGESTIONS = ['cat', 'moon', 'washi', 'peach', 'notebook'];
 
 interface Props {
   open: boolean;
@@ -36,7 +36,7 @@ export function SearchDialog({ open, onClose, returnFocus }: Props) {
         }}
       >
         <label htmlFor={`${id}-q`} className="font-display text-[1.75rem] leading-tight">
-          Search the catalog
+          Search
         </label>
         <div className="label-field mt-4">
           <Search size={20} aria-hidden="true" />
@@ -47,14 +47,14 @@ export function SearchDialog({ open, onClose, returnFocus }: Props) {
             autoComplete="off"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Try washi, moon or peach"
+            placeholder="Cat, moon, peach"
             aria-describedby={`${id}-count`}
           />
         </div>
       </form>
 
-      <p id={`${id}-count`} role="status" className="num mt-4 text-sm text-ink-2">
-        {term ? (matches.length ? `${matches.length} ${matches.length === 1 ? 'match' : 'matches'}` : `No matches for “${term}”.`) : 'Popular searches'}
+      <p id={`${id}-count`} role="status" className={`num text-sm text-ink-2 ${term ? 'mt-4' : ''}`}>
+        {term ? (matches.length ? `${matches.length} ${matches.length === 1 ? 'match' : 'matches'}` : `No matches for “${term}”.`) : <span className="sr-only">Popular searches</span>}
       </p>
 
       {term && matches.length > 0 && (

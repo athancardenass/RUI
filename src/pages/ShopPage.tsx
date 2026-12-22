@@ -10,7 +10,7 @@ import { ProductGrid } from '../components/product/ProductCard.tsx';
 import { StickerPicker } from '../components/ui/StickerPicker.tsx';
 import NotFoundPage from './NotFoundPage.tsx';
 
-const SUGGESTIONS = ['washi', 'moon', 'peach', 'notebook'];
+const SUGGESTIONS = ['cat', 'moon', 'washi', 'notebook'];
 
 export default function ShopPage() {
   const id = useId();
@@ -70,10 +70,7 @@ export default function ShopPage() {
 
   return (
     <>
-      <PageBanner
-        title={category ? category.name : collection ? collection.name : 'The catalog'}
-        lead={category?.blurb ?? collection?.blurb ?? 'Stickers, washi tapes, keychains and paper goods. Save favorites, then order in a message.'}
-      />
+      <PageBanner title={category ? category.name : collection ? collection.name : 'Shop'} />
 
       <div className="page pb-[var(--spacing-section)]">
         {/* The shelves; NavLink's aria-current opens the one you are on. The waiting tabs and ribbons tuck
@@ -88,7 +85,7 @@ export default function ShopPage() {
                 className={md ? 'folder-tab' : 'ribbon ribbon-ink'}
                 style={md ? { ['--tab' as string]: 'color-mix(in oklab, var(--color-ivory) 70%, var(--liner))' } : undefined}
               >
-                Everything
+                All
               </NavLink>
             </li>
             {categories.map((c) => (
@@ -106,21 +103,21 @@ export default function ShopPage() {
           </ul>
         </nav>
 
-        {/* The shelf's page: a sticker label to search, a sticker sheet to sort, a box to tick, then the pieces. */}
+        {/* The shelf's page: one row with a sticker label to search, a sticker sheet to sort and a box to tick, then the pieces. */}
         <div className={`paper pages relative z-[1] px-[clamp(1rem,4vw,3.5rem)] pb-[clamp(2rem,4vw,3.5rem)] pt-[clamp(1.5rem,3vw,2.5rem)] ${md ? '' : '-mt-3.5'}`}>
-          <div className="grid gap-x-10 gap-y-5 md:grid-cols-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1fr)_14rem_auto] lg:items-end">
-            <div className="md:col-span-2 lg:col-span-1">
-              <label htmlFor={`${id}-q`} className="text-sm font-semibold">
-                Search {category ? category.name.toLowerCase() : 'the catalog'}
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 md:grid-cols-[minmax(0,1fr)_12rem_auto] md:gap-x-6">
+            <div className="col-span-2 md:col-span-1">
+              <label htmlFor={`${id}-q`} className="sr-only">
+                Search
               </label>
-              <div className="label-field mt-2">
+              <div className="label-field">
                 <Search size={20} aria-hidden="true" />
                 <input
                   id={`${id}-q`}
                   type="search"
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
-                  placeholder="Try cat, star or gingham"
+                  placeholder="Search"
                   autoComplete="off"
                   className={draft ? 'pr-12' : ''}
                 />
@@ -139,33 +136,33 @@ export default function ShopPage() {
                 )}
               </div>
             </div>
-            <StickerPicker label="Sort by" options={SORTS} value={sort} onChange={(k) => update({ sort: k === 'featured' ? null : k })} />
+            <StickerPicker label="Sort" options={SORTS} value={sort} onChange={(k) => update({ sort: k === 'featured' ? null : k })} />
             {/* A box ticked by hand: the mark draws itself when the box is checked. */}
-            <label className="inline-flex min-h-[3.25rem] cursor-pointer items-center gap-3 self-end rounded-lg font-semibold has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-4 has-[input:focus-visible]:outline-ink">
+            <label className="inline-flex min-h-[3.25rem] cursor-pointer items-center gap-3 rounded-lg font-semibold has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-4 has-[input:focus-visible]:outline-ink">
               <input type="checkbox" checked={inStock} onChange={(e) => update({ stock: e.target.checked ? '1' : null })} className="sr-only" />
               <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" className="shrink-0">
                 <rect x="2.5" y="2.5" width="23" height="23" rx="6" stroke="currentColor" strokeWidth="2" />
                 <path className="tick-mark" pathLength={1} d="M7.5 14.5l4.5 4.5 8.5-10" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-              Hide sold out
+              In stock
             </label>
           </div>
 
-          <div className="mt-5 flex min-h-11 flex-wrap items-center gap-3">
-            <p role="status" className="num font-hand text-xl">
-              {results.length} {results.length === 1 ? 'piece' : 'pieces'}
-              {q && ` for “${q}”`}
+          {/* The count is always in the page for screen readers; it shows only while something is filtered. */}
+          <div className={filtered ? 'mt-5 flex min-h-11 flex-wrap items-center gap-3' : ''}>
+            <p role="status" className={filtered ? 'num font-hand text-xl' : 'sr-only'}>
+              {results.length} found
             </p>
             {collection && (
-              <button type="button" onClick={() => update({ collection: null })} aria-label={`Collection: ${collection.name}, remove filter`} className="chip pr-3">
+              <button type="button" onClick={() => update({ collection: null })} aria-label={`${collection.name}, remove filter`} className="chip pr-3">
                 <span aria-hidden="true" className={`size-3.5 rounded-full ring-2 ring-ivory tone-${collection.tone}`} />
-                Collection: {collection.name}
+                {collection.name}
                 <X size={16} aria-hidden="true" />
               </button>
             )}
             {filtered && (
-              <button type="button" onClick={clearAll} className="text-link min-h-11 text-sm">
-                Clear filters
+              <button type="button" onClick={clearAll} aria-label="Clear filters" className="text-link min-h-11 text-sm">
+                Clear
               </button>
             )}
           </div>
@@ -177,9 +174,8 @@ export default function ShopPage() {
             </>
           ) : (
             <div className="mt-6 max-w-xl border-t border-dashed border-cut pt-8">
-              <h2 className="text-title">{q ? `Nothing matches “${q}”` : 'Nothing matches these filters'}</h2>
-              <p className="mt-3 text-ink-2">Try one of these, or clear the filters to see everything.</p>
-              <ul className="mt-6 flex flex-wrap gap-2.5" aria-label="Suggested searches">
+              <h2 className="text-title">{q ? `Nothing for “${q}”` : 'Nothing here'}</h2>
+              <ul className="mt-5 flex flex-wrap gap-2.5" aria-label="Suggested searches">
                 {SUGGESTIONS.map((s) => (
                   <li key={s}>
                     <button
@@ -195,8 +191,8 @@ export default function ShopPage() {
                   </li>
                 ))}
               </ul>
-              <button type="button" onClick={clearAll} className="btn btn-primary mt-8">
-                Clear filters
+              <button type="button" onClick={clearAll} aria-label="Clear filters" className="btn btn-primary mt-6">
+                Clear
               </button>
             </div>
           )}

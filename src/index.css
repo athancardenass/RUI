@@ -163,6 +163,12 @@
     caret-color: var(--color-ink);
     font-synthesis: none;
   }
+  /* On a short page the back cover still lies at the bottom of the screen. */
+  #root {
+    display: flex;
+    min-height: 100svh;
+    flex-direction: column;
+  }
   h1,
   h2,
   h3 {
@@ -173,6 +179,10 @@
     text-wrap: balance;
     overflow-wrap: break-word;
     min-width: 0;
+  }
+  /* Product names: balancing leaves an empty last line under a highlighted link (Chrome). */
+  h3 {
+    text-wrap: pretty;
   }
   p {
     text-wrap: pretty;

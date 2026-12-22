@@ -7,12 +7,10 @@ import { useAnnouncer } from '../../store/announcer.ts';
 
 interface Props {
   product: Product;
-  /** `icon` sits on a product photo; `full` is a labelled button. */
-  look?: 'icon' | 'full';
   className?: string;
 }
 
-export function WishlistButton({ product, look = 'icon', className = '' }: Props) {
+export function WishlistButton({ product, className = '' }: Props) {
   const saved = useWishlist((s) => s.slugs.includes(product.slug));
   const toggle = useWishlist((s) => s.toggle);
   const announce = useAnnouncer((s) => s.announce);
@@ -35,15 +33,6 @@ export function WishlistButton({ product, look = 'icon', className = '' }: Props
       <Heart size={20} strokeWidth={2} fill={saved ? 'currentColor' : 'none'} className={saved ? 'text-ink' : ''} />
     </m.span>
   );
-
-  if (look === 'full') {
-    return (
-      <button type="button" aria-pressed={saved} onClick={onClick} className={`btn ${className}`}>
-        {heart}
-        {saved ? 'Saved to wishlist' : 'Save to wishlist'}
-      </button>
-    );
-  }
 
   return (
     <button

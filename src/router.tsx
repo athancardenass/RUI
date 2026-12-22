@@ -14,16 +14,13 @@ function RouteError() {
     <main className="page grid min-h-svh place-items-center py-20 text-center">
       <div>
         <p className="font-display text-[2rem]">RÜI</p>
-        <h1 className="mt-6 font-display text-page">{missing ? 'This page drifted away' : 'Something went wrong'}</h1>
-        <p className="mx-auto mt-4 max-w-[40ch] text-lead text-ink-2">
-          {missing ? 'The link may be old.' : 'A part of the page did not load. Reloading usually fixes it.'}
-        </p>
+        <h1 className="mt-6 font-display text-page">{missing ? 'This page peeled off' : 'Something went wrong'}</h1>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <button type="button" className="btn btn-primary" onClick={() => window.location.reload()}>
-            Reload the page
+            Reload
           </button>
           <Link to="/" className="btn">
-            Go to the home page
+            Home
           </Link>
         </div>
       </div>

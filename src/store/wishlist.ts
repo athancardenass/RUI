@@ -8,7 +8,6 @@ interface WishlistState {
   /** Product slugs, most recently saved first. */
   slugs: string[];
   toggle: (slug: string) => boolean;
-  remove: (slug: string) => void;
 }
 
 export const useWishlist = create<WishlistState>()(
@@ -20,7 +19,6 @@ export const useWishlist = create<WishlistState>()(
         set((s) => ({ slugs: saved ? [slug, ...s.slugs] : s.slugs.filter((x) => x !== slug) }));
         return saved;
       },
-      remove: (slug) => set((s) => ({ slugs: s.slugs.filter((x) => x !== slug) })),
     }),
     {
       name: KEY,

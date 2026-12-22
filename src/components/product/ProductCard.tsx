@@ -4,6 +4,7 @@ import type { Product } from '../../types/catalog.ts';
 import { Price } from '../ui/Price.tsx';
 import { AvailabilityTag } from '../ui/AvailabilityTag.tsx';
 import { WishlistButton } from './WishlistButton.tsx';
+import { shortName } from '../../lib/catalog.ts';
 import { claimPhotoTransition } from '../../lib/viewTransition.ts';
 import { Stick } from '../journal/Stick.tsx';
 
@@ -25,8 +26,9 @@ export function ProductCard({ product, eager = false, order = 0, className = '' 
 
   return (
     <article className={`peel group relative ${className}`}>
-      <div className="relative aspect-[4/5]">
-        <Stick delay={order * 0.07} className="absolute inset-0">
+      <div className="relative aspect-square">
+        {/* The owner's cutouts are cropped tight and fill the cell; the sample renders carry their own margin, so they are set larger. */}
+        <Stick delay={order * 0.07} className="absolute inset-[6%]">
           <span className="sticker size-full">
             <img
               ref={imgRef}
@@ -36,7 +38,7 @@ export function ProductCard({ product, eager = false, order = 0, className = '' 
               height={1000}
               loading={eager ? 'eager' : 'lazy'}
               decoding="async"
-              className="size-full object-contain"
+              className={`size-full object-contain ${product.sample ? 'scale-[1.3]' : ''}`}
             />
           </span>
         </Stick>
@@ -49,9 +51,10 @@ export function ProductCard({ product, eager = false, order = 0, className = '' 
             to={href}
             viewTransition
             onClick={() => claimPhotoTransition(imgRef.current)}
+            aria-label={product.name}
             className="swipe no-underline after:absolute after:inset-0 after:z-[1] after:rounded-card"
           >
-            {product.name}
+            {shortName(product)}
           </Link>
         </h3>
         <p className="shrink-0 font-semibold xl:pt-0.5">

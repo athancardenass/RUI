@@ -11,7 +11,7 @@ const PRINT: Record<Tone, TapePrint> = { sage: 'stripes', butter: 'dots', peach:
 export function PageBanner({ title, lead, children }: { title: string; lead?: ReactNode; children?: ReactNode }) {
   const { pathname } = useLocation();
   return (
-    <section aria-labelledby="page-title" className="page pb-12 pt-12 sm:pb-16 sm:pt-16">
+    <section aria-labelledby="page-title" className="page pb-7 pt-9 sm:pb-9 sm:pt-12">
       <h1 id="page-title" className="max-w-[16ch] font-display text-page">
         {title}
       </h1>

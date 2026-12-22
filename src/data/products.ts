@@ -19,8 +19,7 @@ const cutout = (slug: string, ext = 'svg') => `/images/products/${slug}/cutout.$
 
 /** Shared by every die-cut sticker, so the bundle price is edited once. */
 const STICKER_DETAILS: ProductDetail[] = [
-  { label: 'Comes as', value: 'One die-cut sticker' },
-  { label: 'Bundle', value: '2 for ₱45, 3 for ₱65' },
+  { label: 'Bundle', value: '2 for ₱45 · 3 for ₱65' },
 ];
 
 export const products: Product[] = [
@@ -32,8 +31,6 @@ export const products: Product[] = [
     price: 25,
     availability: 'in-stock',
     summary: 'A wide-eyed black cat, right where the apple core should be.',
-    description:
-      'A black cat with big amber eyes, sitting inside a halved red apple. It has one green leaf on top and a little swirl on its forehead.',
     details: STICKER_DETAILS,
     images: [shot('apple-cat-sticker', 'main', 'Apple Cat sticker: a black cat with amber eyes inside a halved red apple', 'webp')],
     cutout: cutout('apple-cat-sticker', 'webp'),
@@ -49,8 +46,6 @@ export const products: Product[] = [
     price: 25,
     availability: 'low-stock',
     summary: 'A calico cat with one thing to say: stay hydrated.',
-    description:
-      'A long calico cat, lying flat and giving you a look until you finish your water. Put it where you will see it: a laptop lid, a planner or the edge of a monitor.',
     details: STICKER_DETAILS,
     images: [shot('cat-drated-sticker', 'main', 'Cat-drated sticker: a calico cat lying down, with a speech bubble that says stay hydrated', 'webp')],
     cutout: cutout('cat-drated-sticker', 'webp'),
@@ -66,8 +61,6 @@ export const products: Product[] = [
     price: 25,
     availability: 'low-stock',
     summary: 'A blushing green frog in the middle of a pink flower.',
-    description:
-      'A round little frog with pink cheeks and a flower in full bloom all around it. Good company for garden notes and rainy-day pages.',
     details: STICKER_DETAILS,
     images: [shot('flower-frog-sticker', 'main', 'Flower Frog sticker: a green frog with pink cheeks in the center of a pink flower', 'webp')],
     cutout: cutout('flower-frog-sticker', 'webp'),
@@ -83,8 +76,6 @@ export const products: Product[] = [
     price: 25,
     availability: 'low-stock',
     summary: 'A white duck, flat on its face and fast asleep.',
-    description:
-      'It lay down for a minute and never got up. For rest days, slow mornings and anyone who needs a nap.',
     details: STICKER_DETAILS,
     images: [shot('ducky-sticker', 'main', 'Ducky sticker: a white duck asleep face down with its tail in the air', 'webp')],
     cutout: cutout('ducky-sticker', 'webp'),
@@ -100,8 +91,6 @@ export const products: Product[] = [
     price: 25,
     availability: 'in-stock',
     summary: 'A fried egg with a smiling star for a yolk.',
-    description:
-      'Sunny side up, with crisp brown edges and a sprinkle of spring onion. For breakfast lists, food diaries and recipe cards.',
     details: STICKER_DETAILS,
     images: [shot('star-egg-sticker', 'main', 'Star Egg sticker: a fried egg with a smiling star-shaped yolk and spring onion', 'webp')],
     cutout: cutout('star-egg-sticker', 'webp'),
@@ -119,8 +108,6 @@ export const products: Product[] = [
     price: 120,
     availability: 'in-stock',
     summary: 'Tiny clovers on a soft ground, in sage or butter.',
-    description:
-      'A light paper tape scattered with four-leaf luck. It tears clean by hand, lifts without fuss and layers nicely over other tapes.',
     details: [
       { label: 'Width', value: '15 mm' },
       { label: 'Length', value: '10 m' },
@@ -151,8 +138,6 @@ export const products: Product[] = [
     price: 130,
     availability: 'in-stock',
     summary: 'Round peaches and leaves, rolled up for scrapbook borders.',
-    description:
-      'Plump peaches tumble along a wide strip with little sage leaves between them. Wide enough for borders, labels and wrapping small gifts.',
     details: [
       { label: 'Width', value: '20 mm' },
       { label: 'Length', value: '10 m' },
@@ -177,8 +162,6 @@ export const products: Product[] = [
     price: 130,
     availability: 'in-stock',
     summary: 'Butter-yellow stars on periwinkle or ivory.',
-    description:
-      'A scatter of small stars that looks lovely on dark pages and light ones. Use it for dates, tabs and sky-themed spreads.',
     details: [
       { label: 'Width', value: '15 mm' },
       { label: 'Length', value: '10 m' },
@@ -208,8 +191,6 @@ export const products: Product[] = [
     price: 110,
     availability: 'in-stock',
     summary: 'A classic check in four soft colorways.',
-    description:
-      'The tablecloth check, in tape form. Mix the four colorways to build planner grids, frame photos or wrap pencils.',
     details: [
       { label: 'Width', value: '15 mm' },
       { label: 'Length', value: '10 m' },
@@ -241,8 +222,6 @@ export const products: Product[] = [
     price: 320,
     availability: 'preorder',
     summary: 'Three floral rolls that layer like a pressed bouquet.',
-    description:
-      'One wide floral, one fine sprig and one solid sage to tie them together. Pre-order to reserve a set and we will confirm timing in chat.',
     details: [
       { label: 'Rolls', value: '3, in 15, 10 and 5 mm' },
       { label: 'Length', value: '7 m each' },
@@ -268,8 +247,6 @@ export const products: Product[] = [
     price: 180,
     availability: 'in-stock',
     summary: 'A drowsy crescent moon with a star on a short chain.',
-    description:
-      'A double-sided acrylic charm of a crescent moon asleep beside its star. It catches the light on a bag zip or a set of keys.',
     details: [
       { label: 'Size', value: '5 cm tall' },
       { label: 'Material', value: 'Acrylic charm, metal ring' },
@@ -300,8 +277,6 @@ export const products: Product[] = [
     price: 180,
     availability: 'low-stock',
     summary: 'A round peach charm with two sage leaves.',
-    description:
-      'A soft peach with a blush cheek and two leaves at the top. Small enough for a pencil case, bright enough to find your keys.',
     details: [
       { label: 'Size', value: '4.5 cm tall' },
       { label: 'Material', value: 'Acrylic charm, metal ring' },
@@ -326,8 +301,6 @@ export const products: Product[] = [
     price: 190,
     availability: 'in-stock',
     summary: 'A butterfly charm with periwinkle or peach wings.',
-    description:
-      'Wings mid-flutter, printed on clear acrylic so the light shows through. Pick periwinkle for a calm one or peach for a warm one.',
     details: [
       { label: 'Size', value: '5 cm wide' },
       { label: 'Material', value: 'Acrylic charm, metal ring' },
@@ -358,8 +331,6 @@ export const products: Product[] = [
     price: 160,
     availability: 'in-stock',
     summary: 'A fluffy cloud charm with one tiny raindrop.',
-    description:
-      'A puffy cloud with a single raindrop hanging below it. For people who like rainy afternoons and a good book.',
     details: [
       { label: 'Size', value: '4.5 cm wide' },
       { label: 'Material', value: 'Acrylic charm, metal ring' },
@@ -384,8 +355,6 @@ export const products: Product[] = [
     price: 260,
     availability: 'in-stock',
     summary: 'A pocket notebook with a wildflower cover and 96 pages.',
-    description:
-      'A small notebook that opens flat, with a meadow print cover and an elastic band to keep it shut. Choose dot grid, lined or plain pages.',
     details: [
       { label: 'Size', value: 'A6, 105 × 148 mm' },
       { label: 'Pages', value: '96, 100 gsm' },
@@ -417,8 +386,6 @@ export const products: Product[] = [
     price: 110,
     availability: 'in-stock',
     summary: 'A thick pad of tear-off notes with a fruit border.',
-    description:
-      'Lists look better with a little fruit around them. A pad of tear-off notes for groceries, reminders and quick letters.',
     details: [
       { label: 'Size', value: '90 × 90 mm' },
       { label: 'Sheets', value: '100' },
@@ -443,8 +410,6 @@ export const products: Product[] = [
     price: 90,
     availability: 'in-stock',
     summary: 'Three bookmarks with stars, moons and soft tassels.',
-    description:
-      'A set of three bookmarks printed with little constellations and moon phases, each finished with a soft tassel.',
     details: [
       { label: 'Pieces', value: '3' },
       { label: 'Size', value: '5 × 15 cm' },
@@ -468,8 +433,6 @@ export const products: Product[] = [
     price: 95,
     availability: 'in-stock',
     summary: 'Sun-shaped sticky notes in butter or peach.',
-    description:
-      'Die-cut sticky notes shaped like a little sun. Stick one on a page, a mirror or a friend’s laptop.',
     details: [
       { label: 'Sheets', value: '50' },
       { label: 'Size', value: '7.5 cm across' },
@@ -498,8 +461,6 @@ export const products: Product[] = [
     price: 150,
     availability: 'in-stock',
     summary: 'Letter sheets and envelopes with a painted flower border.',
-    description:
-      'Everything for a slow letter: lined sheets with a flower border and matching envelopes. Add a Little Post sticker to seal it.',
     details: [
       { label: 'Contents', value: '8 sheets, 4 envelopes' },
       { label: 'Sheet size', value: 'A5' },
@@ -524,8 +485,6 @@ export const products: Product[] = [
     price: 65,
     availability: 'in-stock',
     summary: 'A smooth 0.5 mm gel pen with a clover on the clip.',
-    description:
-      'Smooth gel ink and a little clover on the clip. Writes in soft periwinkle, sage or peach.',
     details: [
       { label: 'Tip', value: '0.5 mm' },
       { label: 'Ink', value: 'Gel' },
@@ -556,8 +515,6 @@ export const products: Product[] = [
     price: 280,
     availability: 'in-stock',
     summary: 'A zip pouch printed with wildflowers, in sage or butter.',
-    description:
-      'A soft zip pouch with room for pens, tapes and a small notebook. The meadow print matches the Meadow Walk notebook.',
     details: [
       { label: 'Size', value: '20 × 10 cm' },
       { label: 'Material', value: 'Canvas outer, cotton lining' },

@@ -8,21 +8,21 @@ test('single order message carries greeting, name, item number, variation and li
   const msg = buildOrderMessage([line], 'order', 'Hi RÜI!');
   assert.equal(
     msg,
-    'Hi RÜI! I’d like to order:\n\nClover Field washi tape (No. 005)\nColorway: Sage\nhttps://rui.test/products/clover-field-washi-tape?v=sage\n\nIs it available? Thank you!',
+    'Hi RÜI! Can I order this, please?\nClover Field washi tape (No. 005)\nColorway: Sage\nhttps://rui.test/products/clover-field-washi-tape?v=sage',
   );
 });
 
-test('wishlist message numbers items and speaks in the plural', () => {
-  const msg = buildOrderMessage([{ ...line, option: undefined }, { name: 'Cloud Puff keychain', sku: '013', url: 'https://rui.test/products/cloud-puff-keychain' }], 'wishlist', 'Hi!');
-  assert.match(msg, /^Hi! I’d like to ask about these from my wishlist:/);
-  assert.match(msg, /\n1\. Clover Field washi tape \(No\. 005\)\n/);
-  assert.match(msg, /\n2\. Cloud Puff keychain \(No\. 013\)\n/);
-  assert.match(msg, /Are they available\? Thank you!$/);
+test('several pieces keep their numbers and the question speaks in the plural', () => {
+  const msg = buildOrderMessage([{ ...line, option: undefined }, { name: 'Cloud Puff keychain', sku: '013', url: 'https://rui.test/products/cloud-puff-keychain' }], 'order', 'Hi!');
+  assert.match(msg, /^Hi! Can I order these, please\?\n1\. Clover Field washi tape \(No\. 005\)\n/);
+  assert.match(msg, /\n2\. Cloud Puff keychain \(No\. 013\)\nhttps:\/\/rui\.test\/products\/cloud-puff-keychain$/);
+  assert.ok(!msg.includes('\n\n'), 'no blank lines');
 });
 
 test('restock and pre-order intents change the wording', () => {
-  assert.match(buildOrderMessage([line], 'restock', 'Hi'), /comes back in stock[\s\S]*Will it be restocked\?/);
-  assert.match(buildOrderMessage([line], 'preorder', 'Hi'), /pre-order[\s\S]*When will it be ready\?/);
+  assert.match(buildOrderMessage([line], 'restock', 'Hi'), /^Hi Will this be back in stock\?\n/);
+  assert.match(buildOrderMessage([line], 'preorder', 'Hi'), /^Hi Can I pre-order this, please\?\n/);
+  assert.match(buildOrderMessage([line, line], 'preorder', 'Hi'), /^Hi Can I pre-order these, please\?\n/);
 });
 
 test('normalizeHandle accepts what an owner might paste', () => {

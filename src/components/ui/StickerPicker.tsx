@@ -14,7 +14,7 @@ interface Props<K extends string> {
 }
 
 /**
- * A choice as a sticker sheet. The label shows the current choice, with a folded corner to peel;
+ * A choice as a sticker sheet. The label (for screen readers) names the choice; the sticker shows the current one, with a folded corner to peel;
  * opening it lays a small sheet of kiss-cut option stickers under it, and the one picked is stamped
  * onto the label. A button and a listbox: arrows, Home and End move, Enter or Space picks, Escape or
  * Tab closes.
@@ -76,7 +76,7 @@ export function StickerPicker<K extends string>({ label, options, value, onChang
         if (open && !e.currentTarget.contains(e.relatedTarget as Node | null)) close(false);
       }}
     >
-      <span id={`${id}-label`} className="text-sm font-semibold">
+      <span id={`${id}-label`} className="sr-only">
         {label}
       </span>
       <button
@@ -92,7 +92,7 @@ export function StickerPicker<K extends string>({ label, options, value, onChang
           e.preventDefault();
           setOpen(true);
         }}
-        className="sort-label mt-2"
+        className="sort-label"
       >
         <Icon size={18} aria-hidden="true" className="shrink-0" />
         {/* The picked sticker is stamped onto the label: pressed down, a small tilt, then it settles. */}
