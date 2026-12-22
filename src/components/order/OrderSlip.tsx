@@ -1,4 +1,4 @@
-import { Fragment, useId, useMemo, useState } from 'react';
+import { Fragment, useEffect, useId, useMemo, useState } from 'react';
 import { AnimatePresence, m } from 'motion/react';
 import { Copy } from 'lucide-react';
 import { site } from '../../config/site.ts';
@@ -35,8 +35,19 @@ export function OrderSlip({ lines, intent }: Props) {
   const options = new Set(lines.flatMap((l) => (l.option ? [`${l.option.label}: ${l.option.value}`] : [])));
   const offline = PLATFORMS.some((p) => !links[p].connected);
 
-  async function copyOnly() {
-    setStatus((await copyText(message)) ? 'Copied.' : NO_COPY);
+  // The stamp lands on the note when the message is copied, and lifts when the message changes or after a while.
+  const [stamp, setStamp] = useState(0);
+  useEffect(() => setStamp(0), [message]);
+  useEffect(() => {
+    if (!stamp) return;
+    const t = window.setTimeout(() => setStamp(0), 3200);
+    return () => window.clearTimeout(t);
+  }, [stamp]);
+
+  async function copy(link?: PlatformLink) {
+    const ok = await copyText(message);
+    setStatus(link ? statusFor(link, ok) : ok ? 'Copied.' : NO_COPY);
+    if (ok) setStamp((n) => n + 1);
   }
 
   return (
@@ -58,7 +69,7 @@ export function OrderSlip({ lines, intent }: Props) {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={async () => setStatus(statusFor(link, await copyText(message)))}
+                  onClick={() => void copy(link)}
                   className={`btn w-full ${p === 'messenger' ? 'btn-primary' : ''}`}
                 >
                   <Icon />
@@ -73,11 +84,11 @@ export function OrderSlip({ lines, intent }: Props) {
         {/* The fold in the note. */}
         <div aria-hidden="true" className="my-5 border-t-2 border-dashed border-rule" />
 
-        <figure>
+        <figure className="relative">
           <div
             tabIndex={0}
             aria-label="Order message"
-            className="ruled max-h-[15.75rem] overflow-auto px-1 font-hand text-[1.125rem] whitespace-pre-wrap break-words"
+            className="ruled max-h-[15.75rem] overflow-auto px-1 pb-7 font-hand text-[1.125rem] whitespace-pre-wrap break-words"
           >
             {message.split('\n').map((line, i) =>
               options.has(line) ? (
@@ -104,15 +115,25 @@ export function OrderSlip({ lines, intent }: Props) {
               ),
             )}
           </div>
+          {/* Hangs off the note's last rule, over the blank line kept for it, so it covers no line of the message. */}
+          {stamp > 0 && (
+            <span key={stamp} aria-hidden="true" className="stamp-ink pointer-events-none absolute -bottom-3 right-3 px-3 py-1.5">
+              Copied
+            </span>
+          )}
         </figure>
 
         <div className="mt-3 flex items-center gap-x-4">
-          <button type="button" onClick={copyOnly} aria-label="Copy message" className="text-link inline-flex min-h-11 shrink-0 items-center gap-2 bg-transparent">
+          <button type="button" onClick={() => void copy()} aria-label="Copy message" className="text-link inline-flex min-h-11 shrink-0 items-center gap-2 bg-transparent">
             <Copy size={18} aria-hidden="true" />
             Copy
           </button>
-          <p role="status" aria-live="polite" className="min-w-0 text-sm font-semibold">
+          {/* Said once to a screen reader; sighted readers have the stamp for "Copied". */}
+          <p role="status" aria-live="polite" className="sr-only">
             {status}
+          </p>
+          <p aria-hidden="true" className="min-w-0 text-sm font-semibold">
+            {status.replace(/^Copied\.\s*/, '')}
           </p>
         </div>
 

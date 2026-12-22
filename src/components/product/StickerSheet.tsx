@@ -3,11 +3,11 @@ import { Link } from 'react-router';
 import type { Product } from '../../types/catalog.ts';
 import { getProduct } from '../../lib/catalog.ts';
 import { claimPhotoTransition } from '../../lib/viewTransition.ts';
-import { Stick } from '../journal/Stick.tsx';
+import { Peel } from '../journal/Peel.tsx';
 import { Tape } from '../journal/Tape.tsx';
 
 // A hand-placed sheet: stickers sit on one grid, each a degree or two off straight.
-const TILTS = ['-rotate-2', 'rotate-1', '-rotate-1', 'rotate-2', 'rotate-1'];
+const TILTS = [-2, 1, -1, 2, 1];
 // Five pieces on a six-column grid: three small ones, then the two long ones. On a phone the small ones
 // pair up, the third sits centered under them and each long one takes a row.
 const CELLS = [
@@ -18,22 +18,18 @@ const CELLS = [
   'col-span-6 sm:col-span-3',
 ];
 
-function Piece({ product, order, className }: { product: Product; order: number; className: string }) {
-  const ref = useRef<HTMLImageElement>(null);
+function Piece({ product, order, tilt, className }: { product: Product; order: number; tilt: number; className: string }) {
+  const art = useRef<HTMLSpanElement>(null);
   return (
     <li className={`grid place-items-center ${className}`}>
-      <Stick delay={order * 0.08} className="w-full">
-        <Link to={`/products/${product.slug}`} viewTransition onClick={() => claimPhotoTransition(ref.current)} aria-label={product.name} className="peel block w-full rounded-card">
-          <span className="sticker">
-            <img ref={ref} src={product.cutout ?? product.images[0].src} alt="" width={800} height={1000} loading="lazy" decoding="async" className="w-full" />
-          </span>
-        </Link>
-      </Stick>
+      <Link to={`/products/${product.slug}`} viewTransition draggable={false} onClick={() => claimPhotoTransition(art.current, product)} aria-label={product.name} className="peel block w-full rounded-card">
+        <Peel src={product.cutout ?? product.images[0].src} snug loose arrive={order * 0.08} tilt={tilt} artRef={art} className="w-full" />
+      </Link>
     </li>
   );
 }
 
-/** A journal page carrying the owner's five stickers as die-cut pieces, each one put down as it scrolls into view. */
+/** A journal page carrying the owner's five stickers as die-cut pieces, each one put down as it scrolls into view and loose: pull one off and press it down somewhere else on the desk. */
 export function StickerSheet({ slugs, label, className = '' }: { slugs: string[]; label: string; className?: string }) {
   const items = slugs.map((s) => getProduct(s)).filter((p): p is Product => Boolean(p));
   return (
@@ -41,7 +37,7 @@ export function StickerSheet({ slugs, label, className = '' }: { slugs: string[]
       <Tape print="candy" className="absolute -top-3 right-[12%] h-6 w-28 rotate-2" />
       <ul aria-label={label} className="grid grid-cols-6 gap-x-[clamp(1rem,4vw,3.5rem)] gap-y-[clamp(1.25rem,3.5vw,3rem)]">
         {items.map((p, i) => (
-          <Piece key={p.slug} product={p} order={i} className={`${TILTS[i % TILTS.length]} ${CELLS[i % CELLS.length]}`} />
+          <Piece key={p.slug} product={p} order={i} tilt={TILTS[i % TILTS.length]} className={CELLS[i % CELLS.length]} />
         ))}
       </ul>
     </div>

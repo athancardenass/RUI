@@ -12,7 +12,7 @@ export default function AboutPage() {
         {site.demoMode && <p className="tag tone-ivory mt-6 border border-dashed border-ink-2">Sample story</p>}
       </PageBanner>
 
-      <section aria-label="Our stickers" className="page pb-[var(--spacing-section)] pt-4">
+      <section aria-label="Our stickers" data-desk className="page pb-[var(--spacing-section)] pt-4">
         <StickerSheet slugs={['flower-frog-sticker', 'star-egg-sticker', 'apple-cat-sticker', 'cat-drated-sticker', 'ducky-sticker']} label="The owner’s five stickers" />
         <div className="mt-8 flex flex-wrap gap-3">
           <Link to="/shop" viewTransition className="btn btn-primary">

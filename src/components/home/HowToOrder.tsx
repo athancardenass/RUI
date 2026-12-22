@@ -1,110 +1,215 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router';
-import { AnimatePresence, m, useInView } from 'motion/react';
-import { getProduct } from '../../lib/catalog.ts';
-import { useMediaQuery } from '../../hooks/useMediaQuery.ts';
-import { PLATFORM_ICON, PLATFORM_NAME } from '../ui/BrandIcons.tsx';
+import { useReducedMotion } from 'motion/react';
 import { site } from '../../config/site.ts';
-import { Tape } from '../journal/Tape.tsx';
+import { getProduct } from '../../lib/catalog.ts';
+import { orderLinks, profileLinks } from '../../lib/order.ts';
+import { Band } from '../layout/Band.tsx';
+import { Price } from '../ui/Price.tsx';
+import { PLATFORM_ICON, PLATFORM_NAME } from '../ui/BrandIcons.tsx';
+import { Peel } from '../journal/Peel.tsx';
+import { Stick } from '../journal/Stick.tsx';
+import { Tape, type TapePrint } from '../journal/Tape.tsx';
 import { TickBox } from '../journal/Scribble.tsx';
 
-const STEPS = [
-  { title: 'Pick your favorites', text: 'Choose a colorway or finish. Your order note writes itself.' },
-  { title: 'Send it in a chat', text: 'Messenger fills it in. Instagram and Facebook get a copy to paste.' },
-  { title: 'We confirm in the chat', text: 'We reply with stock, total and delivery. Payment never happens here.' },
-];
+// Each picture is put down like a print in a journal: its own tilt, its own strip of tape.
+const TILT = [-3, 2, -2];
+const TAPE: TapePrint[] = ['dots', 'candy', 'stripes'];
+const CAPTION = ['Pick one', 'Message us', 'We reply'];
+const BUBBLE = 'absolute bg-ivory shadow-sticker';
+const POP = { duration: 420, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' } as const;
+const wait = (ms: number, timers: number[]) => new Promise<void>((done) => timers.push(window.setTimeout(done, ms)));
 
-function Step({ index, title, text, onActive }: { index: number; title: string; text: string; onActive: (i: number) => void }) {
-  const ref = useRef<HTMLLIElement>(null);
-  const inView = useInView(ref, { amount: 0.6 });
-  useEffect(() => {
-    if (inView) onActive(index);
-  }, [inView, index, onActive]);
-  return (
-    <li ref={ref} className="flex gap-5 py-5">
-      <TickBox delay={0.15} className="mt-0.5 shrink-0" />
-      <div>
-        <h3 className="text-title">{title}</h3>
-        <p className="mt-2 max-w-[36ch]">{text}</p>
-      </div>
-    </li>
-  );
-}
+const centerOf = (el: HTMLElement) => {
+  const r = el.getBoundingClientRect();
+  return [r.left + r.width / 2, r.top + r.height / 2, r.width] as const;
+};
 
-/** An example order note, taped to the page. Not interactive: the real one lives on each product page. */
-function DemoSlip({ step }: { step: number }) {
-  const p = getProduct('clover-field-washi-tape');
-  if (!p) return null;
-  return (
-    <figure className="stock relative mx-auto max-w-[27rem] -rotate-1 p-6 sm:p-8">
-      <Tape print="dots" className="absolute -top-3 left-1/2 h-6 w-28 -translate-x-1/2 -rotate-2" />
-      <figcaption className="font-hand text-lg">Example order note</figcaption>
-      <div className="mt-4 flex items-center gap-4">
-        <img src={p.images[0].src} alt="" width={80} height={100} loading="lazy" className="h-[100px] w-20 rounded-xl object-cover" />
-        <p className="font-display text-[1.375rem] leading-tight">{p.name}</p>
-      </div>
-      <div aria-hidden="true" className="my-5 border-t-2 border-rule" />
-      <p className="ruled font-hand text-[1.125rem]">
-        {site.orderGreeting} I’d like to order:
-        <br />
-        {p.name} (No. {p.sku})
-        <br />
-        <mark className={`-mx-1 rounded-md px-1 text-ink transition-colors duration-500 ${step === 0 ? 'bg-butter' : 'bg-transparent'}`}>Colorway: Sage</mark>
-      </p>
-      <ul className="mt-6 flex flex-wrap gap-1.5" aria-label="Chat apps">
-        {(['messenger', 'instagram', 'facebook'] as const).map((k) => {
-          const Icon = PLATFORM_ICON[k];
-          const lit = step >= 1 && k === 'messenger';
-          return (
-            <li key={k} className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[0.8125rem] font-semibold ring-1 ring-inset transition-colors duration-500 ${lit ? 'bg-butter ring-butter' : 'ring-rule'}`}>
-              <Icon width={16} height={16} />
-              {PLATFORM_NAME[k]}
-            </li>
-          );
-        })}
-      </ul>
-      <AnimatePresence initial={false}>
-        {step >= 2 && (
-          <m.p
-            initial={{ opacity: 0, scale: 1.12, rotate: -3 }}
-            animate={{ opacity: 1, scale: [1.12, 0.95, 1], rotate: [-3, 1, 0] }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
-            className="ml-auto mt-6 max-w-[88%] rounded-2xl rounded-br-md bg-periwinkle px-4 py-3 text-[0.9375rem]"
-          >
-            Thank you! It’s ready to go. Here’s your total.
-          </m.p>
-        )}
-      </AnimatePresence>
-    </figure>
-  );
-}
-
+/**
+ * How to order, as one story told by a sticker. A small sheet holds the pieces and the duck's empty outline;
+ * the duck's corner comes up, it leaves its outline behind, flies over in an arc and is pressed into the
+ * message, the message pops up, then the reply pops up and its box is ticked. It plays once, when most of the
+ * row is in view. The duck lives in the message card: to start, it is moved onto its outline (both are
+ * measured once, then it animates back to zero), so the finished state is plain layout and nothing depends on
+ * the animation. Under reduced motion the finished state is simply there.
+ */
 export function HowToOrder() {
-  const [step, setStep] = useState(0);
-  const wide = useMediaQuery('(min-width: 64rem)');
+  const reduce = useReducedMotion() ?? false;
+  const duck = getProduct('ducky-sticker');
+  const row = useRef<HTMLOListElement>(null);
+  const outline = useRef<HTMLSpanElement>(null);
+  const flyer = useRef<HTMLSpanElement>(null);
+  const message = useRef<HTMLSpanElement>(null);
+  const reply = useRef<HTMLSpanElement>(null);
+  // 0: the sheet only, 1: the message is up, 2: the reply is up, 3: its box is ticked.
+  const [step, setStep] = useState(reduce ? 3 : 0);
+  const [lifted, setLifted] = useState(false);
+  const [started, setStarted] = useState(reduce);
+
+  useEffect(() => {
+    const list = row.current;
+    const ghost = outline.current;
+    const fly = flyer.current;
+    const msg = message.current;
+    const rep = reply.current;
+    if (reduce || !list || !ghost || !fly || !msg || !rep) return;
+    const timers: number[] = [];
+    const anims: Animation[] = [];
+    let live = true;
+
+    async function play() {
+      // The prints are put down first.
+      await wait(900, timers);
+      if (!live || !ghost || !fly || !msg || !rep) return;
+      // Measure the outline and the duck's place once; the first guess is corrected once for the tilt of the cards.
+      const [gx, gy, gw] = centerOf(ghost);
+      const [dx0, dy0, dw] = centerOf(fly);
+      let dx = gx - dx0;
+      let dy = gy - dy0;
+      const s0 = gw / dw;
+      fly.style.translate = `${dx}px ${dy}px`;
+      fly.style.scale = String(s0);
+      const [cx, cy] = centerOf(fly);
+      dx += gx - cx;
+      dy += gy - cy;
+      fly.style.translate = `${dx}px ${dy}px`;
+      setStarted(true);
+      setLifted(true);
+      anims.push(fly.animate({ opacity: [0, 1] }, { duration: 140, fill: 'backwards' }));
+      await wait(500, timers);
+      if (!live) return;
+
+      // Off the sheet, over in an arc, pressed into the message as it pops up.
+      fly.classList.add('peel-flying');
+      anims.push(msg.animate({ scale: [0.6, 1.05, 1], opacity: [0, 1, 1] }, POP));
+      setStep(1);
+      const flight = fly.animate(
+        [
+          { translate: `${dx}px ${dy}px`, scale: s0, rotate: '0deg' },
+          { translate: `${dx * 0.5}px ${dy * 0.5 - 70}px`, scale: 1.3, rotate: '8deg', offset: 0.5 },
+          { translate: '0px 0px', scale: 1.12, rotate: '0deg' },
+        ],
+        { duration: 700, easing: 'cubic-bezier(0.45, 0, 0.25, 1)', fill: 'forwards' },
+      );
+      anims.push(flight);
+      await wait(700, timers);
+      if (!live) return;
+      fly.style.translate = '';
+      fly.style.scale = '';
+      flight.cancel();
+      fly.classList.remove('peel-flying');
+      setLifted(false);
+      anims.push(fly.animate({ scale: [1.12, 0.97, 1] }, { duration: 300, easing: 'ease-out' }));
+      anims.push(msg.animate({ scale: [1, 0.97, 1] }, { duration: 260, easing: 'ease-out' }));
+
+      // The reply, and its box ticked.
+      await wait(620, timers);
+      if (!live) return;
+      anims.push(rep.animate({ scale: [0.5, 1.06, 1], rotate: ['-4deg', '1deg', '0deg'], opacity: [0, 1, 1] }, POP));
+      setStep(2);
+      await wait(260, timers);
+      if (live) setStep(3);
+    }
+
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        void play();
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(list);
+    return () => {
+      live = false;
+      io.disconnect();
+      timers.forEach(window.clearTimeout);
+      anims.forEach((a) => a.cancel());
+    };
+  }, [reduce]);
+
+  const hello = orderLinks(site.social, `${site.orderGreeting} I have a question.`);
+  const profiles = profileLinks(site.social);
+  const buttons = [
+    { key: 'messenger' as const, href: hello.messenger.href, primary: true },
+    { key: 'instagram' as const, href: profiles.instagram.href, primary: false },
+    { key: 'facebook' as const, href: profiles.facebook.href, primary: false },
+  ];
+  const sheet = ['flower-frog-sticker', 'apple-cat-sticker', 'star-egg-sticker'].map((slug) => getProduct(slug)?.cutout);
+  const duckArt = duck?.cutout;
+
+  const pictures = [
+    // Pick one: a small sheet of stickers, and the duck's empty outline.
+    <span key="sheet" className="paper absolute inset-[9%] rotate-[1.5deg] rounded-xl shadow-sticker">
+      {[
+        { at: 'left-[6%] top-[6%] w-[42%]', tilt: -6 },
+        { at: 'left-[54%] top-[4%] w-[39%]', tilt: 7 },
+        { at: 'left-[57%] top-[58%] w-[37%]', tilt: -5 },
+      ].map(({ at, tilt }, i) =>
+        sheet[i] ? (
+          <span key={i} className={`absolute ${at}`}>
+            <Peel src={sheet[i]} snug tilt={tilt} className="w-full" />
+          </span>
+        ) : null,
+      )}
+      {duckArt && <span ref={outline} className="peel-ghost left-[3%] top-[58%] block aspect-[1000/558] w-[56%]" style={{ ['--art' as string]: `url("${duckArt}")` }} />}
+    </span>,
+    // Message us: what the customer writes, with the duck stuck in it.
+    <>
+      <span ref={message} className={`${BUBBLE} left-[8%] right-[8%] top-[12%] bottom-[14%] rounded-[14px_14px_4px_14px] p-[9%_10%] ${step >= 1 ? '' : 'opacity-0'}`}>
+        <span className="block font-hand text-[clamp(0.8125rem,1.9vw,1.75rem)] leading-none">{site.orderGreeting}</span>
+      </span>
+      {duckArt && (
+        <span ref={flyer} className={`absolute bottom-[20%] right-[14%] w-[52%] ${started ? '' : 'opacity-0'}`}>
+          <Peel src={duckArt} snug tilt={3} corner={[-0.9, -0.4]} lifted={lifted} className="w-full" />
+        </span>
+      )}
+    </>,
+    // We reply: the shop's answer, a ticked box and the price.
+    <span ref={reply} className={`${BUBBLE} left-[8%] right-[10%] top-[26%] bottom-[28%] flex origin-bottom-left items-center justify-center gap-[9%] rounded-[14px_14px_14px_4px] ${step >= 2 ? '' : 'opacity-0'}`}>
+      <TickBox when={step >= 3} className="h-auto w-[34%]" />
+      {duck && (
+        <span className="font-hand text-[clamp(0.8125rem,1.9vw,1.75rem)] leading-none">
+          <Price product={duck} />
+        </span>
+      )}
+    </span>,
+  ];
+  const tones = ['butter', 'periwinkle', 'sage'];
 
   return (
-    <section id="how-to-order" aria-labelledby="how-title" className="page grid scroll-mt-24 gap-12 pb-[var(--spacing-section)] lg:grid-cols-12">
-      <div className="lg:col-span-6">
-        <div className="lg:sticky lg:top-28 lg:py-10">
-          {/* Below the large breakpoint the panels do not pin, so the note shows its finished state. */}
-          <DemoSlip step={wide ? step : 2} />
-        </div>
-      </div>
-      <div className="order-first lg:order-none lg:col-span-5 lg:col-start-8">
-        <h2 id="how-title" className="text-section">
-          How ordering works
+    <Band tone="peach" id="how-to-order" aria-labelledby="order-title" className="mb-[var(--spacing-section)] scroll-mt-24 py-[var(--spacing-section)]">
+      <div className="grid gap-x-[clamp(2rem,5vw,5rem)] gap-y-9 px-4 sm:px-[clamp(1.25rem,4vw,4rem)] lg:grid-cols-12">
+        <h2 id="order-title" className="text-section lg:col-span-4 lg:row-start-1 lg:self-end">
+          How to order
         </h2>
-        <ol className="mt-5">
-          {STEPS.map((s, i) => (
-            <Step key={s.title} index={i} title={s.title} text={s.text} onActive={setStep} />
+        <ol ref={row} className="grid grid-cols-3 gap-[clamp(0.875rem,2.4vw,2.125rem)] lg:col-span-8 lg:col-start-5 lg:row-span-2 lg:row-start-1">
+          {CAPTION.map((caption, i) => (
+            <li key={caption} className="min-w-0">
+              <div aria-hidden="true" className="pt-3">
+                <Stick delay={i * 0.12} tilt={TILT[i]} className="relative">
+                  <div className={`relative aspect-square rounded-lg shadow-sticker ring-[5px] ring-ivory tone-${tones[i]}`}>{pictures[i]}</div>
+                  <Tape print={TAPE[i]} delay={0.45 + i * 0.12} className="absolute -top-3 left-1/2 h-5 w-[44%] -translate-x-1/2 -rotate-3" />
+                </Stick>
+              </div>
+              <p className="mt-4 whitespace-nowrap text-center font-hand text-[clamp(0.8125rem,1.8vw,1.625rem)] leading-tight">{caption}</p>
+            </li>
           ))}
         </ol>
-        <Link to="/shop" viewTransition className="btn btn-primary mt-6">
-          Start with the catalog
-        </Link>
+        <ul className="grid gap-3 sm:grid-cols-3 lg:col-span-4 lg:row-start-2 lg:max-w-[19rem] lg:grid-cols-1 lg:self-start">
+          {buttons.map(({ key, href, primary }) => {
+            const Icon = PLATFORM_ICON[key];
+            return (
+              <li key={key}>
+                <a href={href} target="_blank" rel="noopener noreferrer" className={`btn w-full ${primary ? 'btn-primary' : ''}`}>
+                  <Icon />
+                  {PLATFORM_NAME[key]}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
       </div>
-    </section>
+    </Band>
   );
 }

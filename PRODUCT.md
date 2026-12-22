@@ -58,6 +58,7 @@ A small studio's catalog where every product page ends in a ready-to-send order 
 - Character: playful but sophisticated, creative, welcoming, product-first. Owner feedback (2026-11-13): the first build read as too soft or childish, too decorated and too generic.
 - Illustration: a Ghibli-inspired mood, in original art only. The first build's procedural watercolor drawings read as AI-made to the owner; art must look made, not generated. Hand-painted work by an illustrator would beat anything drawn in code. The owner turned down code-drawn scenery, stock photos and generated images, so the products carry the pages.
 - Look (2026-11-14): the owner picked "Journal spread" from five previews: an open journal on a desk, pieces put down as stickers, washi tape that unrolls, bookmarks that turn the page. Follow-ups the owner asked for: no pill chips or boxed search bar, a full highlighter on text hover, no repeated sections.
+- Words and motion (2026-12-22): the owner found the site too wordy and asked for better UI, UX and animation. Few words on every page; the stickers behave like stickers.
 - Experience reference: withlovecoral.com, for feel only. Nothing is copied from it.
 - Logo and typefaces are provisional until the owner supplies real ones.
 

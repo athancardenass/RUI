@@ -1,8 +1,8 @@
 /* Hallmark · shape: the open journal · genre: playful · theme: custom · redesign: full · job: buy · idea: "The shop is an open journal on a desk: pieces are stickers put down on its pages, and washi tape holds the notes." · vibe: "handmade, papery, calm, product-first"
- * paper: the desk, sage #C1D3A7 with butter, peach and periwinkle by shelf, under ivory dot-grid pages · accent: ink #22293A type and the primary sticker, a butter highlighter · display: Erode · hand: Shantell Sans · body: Switzer · hero: a ring-bound spread, the ink headline on the left page and real pieces put down over a strip of washi on the right, bookmarks on the fore edge · nav: an ivory header strip · footer: the back cover, ink with three link columns · imagery: the product only, sample renders as die-cut stickers · signature: a bookmark turns the page and that shelf's pieces are put down
+ * paper: the desk, sage #C1D3A7 with butter, peach and periwinkle by shelf, under ivory dot-grid pages · accent: ink #22293A type and the primary sticker, a butter highlighter · display: Erode · hand: Shantell Sans · body: Switzer · hero: a ring-bound spread, the ink headline on the left page with a duck sticker asleep on it, four real stickers put down over a strip of washi on the right, bookmarks on the fore edge · nav: an ivory header strip · footer: the back cover, ink, one row · imagery: the product only, the owner's five stickers and sample renders as die-cuts · signature: a sticker peels, comes off and sticks where it is let go; a bookmark turns the page
  * axes: mid/serif-warm/chromatic-green · posture: full-palette (field: the desk color of each page; stock: ivory paper; ink: type, the primary sticker and the back cover; signal: butter) · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E5 S5 R4 V5 · weakest: R, the journal's parts could repeat down the page, so each one has a single job: the book's pages hold the shelves, the desk holds the new pieces on a strip of washi, a divider page holds the ordering steps */
-/* Hallmark · waive 80 · RÜI has no product photography yet and the owner turned down scenery, stock photos and generated art · the product renders are labeled samples shown as die-cut stickers put down on journal pages */
+/* Hallmark · pre-emit critique: P4 H4 E5 S5 R4 V5 · weakest: R, the journal's parts could repeat down the page, so each one has a single job: the book's pages hold the shelves, a scrapbook page holds the new pieces, a divider page shows how to order in three pictures */
+/* Hallmark · waive 80 · RÜI has no product photography yet and the owner turned down scenery, stock photos and generated art · the five stickers are the owner's drawings, the other products are labeled sample renders, all shown as die-cut stickers put down on journal pages */
 /* Hallmark · waive 3 · the order note's chat links are buttons with brand marks in a two-column grid · Messenger, Instagram and Facebook each open a chat with the message copied, so they stay real controls, not tiles */
 /* Hallmark · waive 44c · custom run, inner pages open with a title on the desk · the home hero fills its screen with the open journal; inner pages go from their title straight to their shelf, product or story */
 /* Hallmark · waive 49b · product names wrap to two lines at most at 320px · each name is the product's real name, kept whole above its price */
@@ -12,7 +12,7 @@
 /* Hallmark · waive 78 · Contact's chat app names and the empty wishlist title render at title size · those are item and state titles, and each section head on those pages stays at section size */
 /* Hallmark · answered F4 · the ivory sticker is the secondary button beside one ink primary per group, the journal's own control pair */
 /* Hallmark · dropped scene-desk.svg, #inuse-title, #cat-title, sky.svg, cloud-1.svg, cloud-2.svg, cloud-3.svg, cloud-empty.svg, meadow.svg, moon.svg, butterfly-periwinkle.svg, sprig-peach.svg, sprig-sage.svg, wash-peach.svg, wash-butter.svg, wash-periwinkle.svg, wash-sage.svg, #nf-title · the journal's first spread now shows the pieces in use, so the drawn desk scene and its section went; the shelves moved from their own section onto the book's bookmarks, as the owner asked; the watercolor drawings were retired earlier as AI-made */
-/* Hallmark · dismissed 28a · the flagged lazy images all sit below the fold (the new pieces, collection swatches, the order note thumb, say-hi prints, gallery thumbnails, the About page); the first spread's pieces and the lead product image load eagerly with fetchpriority high */
+/* Hallmark · dismissed 28a · the flagged lazy images all sit below the fold (the new pieces, collection swatches, the ordering cards, gallery thumbnails, the About page); the first spread's pieces and the lead product image load eagerly with fetchpriority high */
 @import 'tailwindcss';
 
 /* ------------------------------------------------------------------
@@ -51,7 +51,6 @@
   --text-lead--line-height: 1.5;
 
   --spacing-section: clamp(4rem, 7vw, 7rem);
-  --spacing-section-l: clamp(5rem, 9vw, 9rem);
   --spacing-gutter: clamp(1rem, 4vw, 4rem);
 
   --radius-page: 28px;
@@ -106,9 +105,11 @@
   --z-raised: 10;
   --z-sticky-nav: 300;
   --z-modal: 400;
-  /* Drop shadows that follow a sticker's die-cut edge: resting, peeling, and the letter stickers. */
+  /* Drop shadows that follow a sticker's die-cut edge: resting, and carried in the hand. */
   --filter-sticker: drop-shadow(0 1px 1px rgb(34 41 58 / 0.16)) drop-shadow(0 6px 7px rgb(34 41 58 / 0.18));
-  --filter-peel: drop-shadow(0 2px 2px rgb(34 41 58 / 0.12)) drop-shadow(0 18px 16px rgb(34 41 58 / 0.26));
+  --filter-peel: drop-shadow(0 2px 2px rgb(34 41 58 / 0.12)) drop-shadow(0 22px 18px rgb(34 41 58 / 0.3));
+  /* The peeled corner's own shade on the front. */
+  --filter-flap: drop-shadow(0 2px 3px rgb(34 41 58 / 0.38));
   /* Washi tape lies almost flat: a hairline of shadow along its torn edge. */
   --filter-tape: drop-shadow(0 1px 1px rgb(34 41 58 / 0.2));
   /* The wash that lightens a colored tab under the pointer. */
@@ -644,23 +645,152 @@
     stroke-dashoffset: 0;
   }
 
-
-  /* Product stickers: the die-cut art rests on the liner and lifts like a corner being peeled. */
+  /* Product stickers (Peel): the die-cut art rests on the page and a corner comes up under the pointer, on
+     focus and on a press; a loose one is pulled off and pressed down elsewhere. The cell is a square (or as
+     tall as the art), the picture inside is sized so the art fills it, and every frame is drawn from script. */
+  .peel-cell {
+    position: relative;
+    display: block;
+  }
+  .peel-cell img {
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+  /* A sticker that can be pulled keeps vertical swipes for the page and takes sideways pulls itself. */
+  .peel-loose {
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .peel-loose:active {
+    cursor: grabbing;
+  }
   .sticker {
     display: block;
     filter: var(--filter-sticker);
+    transition: filter var(--dur-long) var(--ease-out);
+  }
+  /* It is shown once its picture is loaded and read, so nothing is put down before it is there. */
+  .peel-body {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+  [data-show] > .peel-body {
+    opacity: 1;
     transition:
-      transform var(--dur-long) var(--ease-out),
+      opacity 140ms linear,
       filter var(--dur-long) var(--ease-out);
   }
-  .peel:hover .sticker,
-  .peel:focus-within .sticker {
-    transform: translateY(-6px) rotate(-2deg);
+  .peel-body[data-up] {
+    filter: var(--filter-peel);
+    transition-duration: 140ms, var(--dur-short);
+  }
+  /* A loose sticker takes the pointer with its own shape only: not with the empty corners of its box, nor with the
+     place it left. */
+  .peel-loose,
+  a:has(> .peel-loose) {
+    pointer-events: none;
+  }
+  /* A little larger than the picture, because the outline runs through the middle of the edge. */
+  .peel-hit {
+    position: absolute;
+    inset: -2%;
+    pointer-events: auto;
+  }
+  .peel-pic {
+    position: absolute;
+    pointer-events: none;
+  }
+  .peel-pic > img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+  }
+  /* The peeled part: the back of the paper, in the shape of the art. It shows only while a corner is up. */
+  .peel-shade {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+    filter: var(--filter-flap);
+  }
+  .peel-flap {
+    --paper-crease: color-mix(in oklab, var(--color-ivory) 78%, var(--color-ink));
+    --paper-near: color-mix(in oklab, var(--color-ivory) 92%, var(--color-ink));
+    --paper-roll: var(--color-ivory);
+    --paper-far: color-mix(in oklab, var(--color-ivory) 97%, var(--color-ink));
+    --paper-tip: color-mix(in oklab, var(--color-ivory) 86%, var(--color-ink));
+    position: absolute;
+    inset: 0;
+    transform-origin: 0 0;
+    -webkit-mask: var(--art) 0 0 / 100% 100% no-repeat;
+    mask: var(--art) 0 0 / 100% 100% no-repeat;
+  }
+
+  /* What a pulled-off sticker leaves on the page: its outline in the cut color, and its name and price in the hand. */
+  .peel-under {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-short) linear;
+  }
+  [data-away] > .peel-under {
+    opacity: 1;
+  }
+  .peel-ghost {
+    position: absolute;
+    background: var(--cut);
+    opacity: 0.32;
+    -webkit-mask: var(--art) 0 0 / 100% 100% no-repeat;
+    mask: var(--art) 0 0 / 100% 100% no-repeat;
+  }
+  .peel-note {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    padding: 6%;
+    font-family: var(--font-hand);
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    line-height: 1.25;
+    text-align: center;
+    color: var(--ink-2);
+  }
+
+  /* A sticker carried through the air, as the duck is in the ordering story. */
+  .peel-flying .sticker {
     filter: var(--filter-peel);
   }
-  .peel:active .sticker {
-    transform: translateY(-1px) rotate(-0.5deg);
-    transition-duration: var(--dur-micro);
+
+  /* The sleeping duck breathes: its bottom edge stays put. */
+  .breathe {
+    transform-origin: 50% 100%;
+    animation: breathe 3.4s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    50% {
+      scale: 1 1.03;
+    }
+  }
+
+  /* A rubber stamp lands on the note: an ink outline, a little off straight. It uses the stamp keyframes. */
+  .stamp-ink {
+    transform: rotate(-8deg);
+    border: 3px solid var(--color-ink);
+    border-radius: 0.625rem;
+    box-shadow: inset 0 0 0 1px var(--color-ink);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1;
+    animation: stamp 380ms var(--ease-out) both;
   }
 
   /* Label stickers: availability and sample marks, with an ivory die-cut edge. */
@@ -898,14 +1028,36 @@
   }
 }
 
-/* Page changes cross-fade; a peeled product sticker grows into the product page. */
+/* A page change turns the page: the old one swings away over its left edge, the new one lies ready under it.
+   Back to a page that lies before the open one, that page swings in over it. The header is its own layer and
+   stays put; a tapped sticker grows into its place above both. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 260ms;
-  animation-timing-function: var(--ease-out);
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+  transform-origin: 0 50%;
+  animation: page-away 520ms var(--ease-in-out) both;
+}
+[data-back]::view-transition-old(root) {
+  animation: none;
+}
+[data-back]::view-transition-new(root) {
+  z-index: 2;
+  transform-origin: 0 50%;
+  animation: page-away 520ms var(--ease-in-out) reverse both;
+}
+@keyframes page-away {
+  to {
+    transform: perspective(160vw) rotateY(-96deg);
+    filter: brightness(0.9);
+  }
 }
 ::view-transition-group(product-photo) {
-  animation-duration: 420ms;
+  z-index: 2;
+  animation-duration: 520ms;
   animation-timing-function: var(--ease-out);
 }
 @media (prefers-reduced-motion: reduce) {

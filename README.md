@@ -21,12 +21,12 @@ npm run art        # regenerate the sample artwork (only while using sample art)
 
 | Page | Path | What it does |
 | --- | --- | --- |
-| Home | `/` | An open journal: its bookmarks turn the page to each shelf. Then new pieces, collections, how ordering works, say hi |
-| Shop | `/shop`, `/shop/<category>` | Shelf tabs, a sticker-label search, a sticker-sheet sort, hide sold out, collection filter (`?collection=`) |
+| Home | `/` | An open journal: its stickers can be pulled off and stuck anywhere, its bookmarks turn the page to each shelf. Then new pieces, collections and how to order |
+| Shop | `/shop`, `/shop/<category>` | Shelf tabs, a sticker-label search, a sticker-sheet sort, in stock only, collection filter (`?collection=`) |
 | Product | `/products/<slug>` | Photos, variations (`?v=`), price, availability, order slip, wishlist, related pieces |
-| Wishlist | `/wishlist` | Saved pieces, kept in the browser, and one message to ask about all of them |
-| About | `/about` | Brand story (sample copy) |
-| Contact | `/contact` | Chat channels and answers to common questions |
+| Wishlist | `/wishlist` | Saved pieces, kept in the browser, and one message to order all of them |
+| About | `/about` | The five stickers and one line about the shop (sample copy) |
+| Contact | `/contact` | The three chat apps and three short notes: order, pay, delivery |
 
 Search, sort and filters live in the URL, so any result can be shared as a link.
 
@@ -48,12 +48,12 @@ src/
   config/site.ts        brand name, tagline, social accounts, contact, currency, demo mode
   data/                 products.ts, categories.ts, collections.ts (the whole catalog)
   types/catalog.ts      Product, Variant, Category, Collection types
-  lib/                  order messages and links, catalog search and sort, price format, clipboard
+  lib/                  order messages and links, catalog search and sort, price format, clipboard, the fold of a peeling sticker
   store/                wishlist (Zustand, saved to localStorage) and screen-reader announcements
   hooks/                page title and meta tags, media queries
   components/
     layout/             header, footer, search and menu dialogs, page title, colored divider pages
-    journal/            washi tape that unrolls, stickers that are put down, hand-drawn ticks and arrow, binding rings
+    journal/            stickers that peel, washi tape that unrolls, hand-drawn tick and arrow, binding rings
     product/            product card and grid, gallery, variation picker, wishlist button
     order/OrderSlip.tsx the order message and platform buttons
     home/               homepage sections
@@ -75,11 +75,13 @@ Everything a shop owner changes lives in data and config files. No page componen
 
 ### Products
 
-Edit [src/data/products.ts](src/data/products.ts). Each product has a `slug` (its URL), an item number `sku`, `name`, `category`, optional `collection`, `price` (whole pesos), `availability` (`in-stock`, `low-stock`, `sold-out` or `preorder`), `summary`, `description`, `details`, `images`, and optional `variants`.
+Edit [src/data/products.ts](src/data/products.ts). Each product has a `slug` (its URL), an item number `sku`, `name`, `category`, optional `collection`, `price` (whole pesos), `availability` (`in-stock`, `low-stock`, `sold-out` or `preorder`), `summary` (one line, shown on the product page), `details`, `images`, an optional `cutout`, and optional `variants`.
 
 - **Variations:** give the product a `variantLabel` (for example `Colorway`) and a `variants` list. A variant may set its own `price`, `availability`, `swatch` color and `image`.
-- **Photos:** put files in `public/images/products/<slug>/` and list them in `images`. Use JPG or WebP at about 1200 × 1500 px (4:5). The first photo is the card photo; the second shows on hover. Every photo needs `alt` text.
-- **Featured and new:** `featured: true` puts a piece first under Featured sorting; `isNew: true` adds it to the homepage "Fresh off the press" rail.
+- **Photos:** put files in `public/images/products/<slug>/` and list them in `images`. Use JPG or WebP at about 1200 × 1500 px (4:5). The first photo leads the product page, and is the card picture when there is no `cutout`. Every photo needs `alt` text.
+- **Cutout:** the piece on a transparent background (PNG or WebP), so it shows as a sticker that peels. Any margin will do: the site finds the edge of the art and fits it to its place. On a sticker's own page it takes the place of the first photo.
+- **Names:** under a picture the last words that only say the kind (sticker, washi tape, keychain) are left off. Write the full name; search, the order message and screen readers use it.
+- **Featured and new:** `featured: true` puts a piece first under Featured sorting; `isNew: true` adds it to New on the home page.
 - **Sample flag:** remove `sample: true` once a product is real.
 - After editing, run `npm test`. It checks for duplicate slugs and item numbers, missing categories, malformed variants and missing image files.
 
@@ -99,10 +101,10 @@ Tokens live in the `@theme` block at the top of [src/index.css](src/index.css). 
 
 | Name | Hex | Role |
 | --- | --- | --- |
-| Soft Butter Yellow | `#FFDC95` | the highlighter, About, Washi tapes |
+| Soft Butter Yellow | `#FFDC95` | the highlighter, About, Washi |
 | Dusty Periwinkle | `#8796B6` | Contact, Keychains |
 | Sage Green | `#C1D3A7` | the main desk (home, shop), Stationery |
-| Peach Coral | `#FFB79F` | the say-hi page, Wishlist, Stickers |
+| Peach Coral | `#FFB79F` | How to order, Wishlist, Stickers |
 | Warm Ivory | `#FFFBF2` | the journal's dot-grid paper, die-cut sticker borders, the header |
 
 Text uses ink `#22293A`, the one color outside the palette, for readable contrast; it also fills the primary sticker button and the footer. Each page lies on one desk color, set per route in `linerFor()` in [src/lib/liner.ts](src/lib/liner.ts). Fonts are Erode (headings) and Switzer (text) from Fontshare, one family per link, and Shantell Sans (handwritten notes and counts) from Google Fonts, all linked in [index.html](index.html). To change a font, update the `<link>` there and `--font-display`, `--font-hand` or `--font-sans` in `src/index.css`.
@@ -124,6 +126,7 @@ Set `site.url` in `src/config/site.ts` and the canonical and Open Graph URLs in 
 ## Technical notes
 
 - **Stack:** Vite 8, React 19, TypeScript 7, React Router 8 (data router with lazy pages), Tailwind CSS 4, Lucide icons, Motion, Zustand.
+- **Peeling stickers:** `components/journal/Peel.tsx` reads the edge of a cutout once on a small canvas, then draws the fold with a CSS mask and two clip paths. No extra library, and nothing runs while a sticker rests. Under reduced motion it is a plain picture.
 - **Wishlist:** Zustand `persist` under the localStorage key `rui-wishlist`. Stored data is validated on load: unknown products and duplicates are dropped. Other open tabs stay in sync.
 - **Accessibility:** skip link, visible focus on every control, native dialogs for search and menu (focus trap and Escape), radio groups for variations, ARIA tabs for collections, live announcements for wishlist changes and copied messages, reduced-motion support.
 - **SEO:** per-page titles, descriptions and canonical links, Product structured data on product pages, sitemap and robots.txt. While `demoMode` is on, pages carry `noindex`.

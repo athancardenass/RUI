@@ -3,7 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router';
 import { ChevronLeft } from 'lucide-react';
 import type { Product } from '../types/catalog.ts';
 import { site } from '../config/site.ts';
-import { availabilityOf, galleryFor, getCategory, getProduct, priceOf, relatedProducts, shortName, variantFor } from '../lib/catalog.ts';
+import { availabilityOf, galleryFor, getCategory, getProduct, isSticker, priceOf, relatedProducts, shortName, variantFor } from '../lib/catalog.ts';
 import { productUrl, type OrderIntent, type OrderLine } from '../lib/order.ts';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.ts';
 import { ProductGallery } from '../components/product/ProductGallery.tsx';
@@ -83,7 +83,7 @@ function ProductView({ product, variantId, onVariant }: { product: Product; vari
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
-      <div className="page pb-[var(--spacing-section)] pt-2">
+      <div data-desk className="page pb-[var(--spacing-section)] pt-2">
         <Link
           to={category ? `/shop/${category.id}` : '/shop'}
           viewTransition
@@ -96,7 +96,7 @@ function ProductView({ product, variantId, onVariant }: { product: Product; vari
 
         <div className="mt-3 grid gap-8 md:mt-5 md:grid-cols-12 md:gap-8 lg:gap-12">
           <div className="md:col-span-6 lg:col-span-7">
-            <ProductGallery images={images} name={product.name} />
+            <ProductGallery images={images} name={product.name} sticker={isSticker(product) ? product.cutout : undefined} />
           </div>
           <div className="md:col-span-6 lg:col-span-5">
             <div className="flex items-start justify-between gap-3">

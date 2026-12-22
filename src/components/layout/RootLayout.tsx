@@ -7,6 +7,10 @@ import { Header } from './Header.tsx';
 import { Footer } from './Footer.tsx';
 import { Announcer } from '../ui/Announcer.tsx';
 
+// The order of the pages, home first. A page change turns back when the next page lies before the open one.
+const ORDER = ['/shop', '/products', '/about', '/contact', '/wishlist'];
+const place = (path: string) => ORDER.findIndex((p) => path.startsWith(p));
+
 function NoticeBar() {
   const text = site.demoMode ? 'Preview: only the stickers are real.' : site.announcement;
   if (!text) return null;
@@ -36,10 +40,14 @@ function RouteProgress() {
 export function RootLayout() {
   const { pathname } = useLocation();
   const first = useRef(true);
+  const before = useRef(pathname);
 
-  // The page's liner color lives on <html>, so the overscroll and the hang hole match it.
+  // The page's liner color lives on <html>, so the overscroll and the hang hole match it, and so does the way the page turns.
   useLayoutEffect(() => {
-    document.documentElement.dataset.liner = linerFor(pathname);
+    const html = document.documentElement;
+    html.dataset.liner = linerFor(pathname);
+    html.toggleAttribute('data-back', place(pathname) < place(before.current));
+    before.current = pathname;
   }, [pathname]);
 
   // After a route change, move focus to the new page so screen readers start there.

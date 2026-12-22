@@ -28,7 +28,7 @@ export function Header() {
   }, [pathname]);
 
   return (
-    <header data-liner="ivory" className="sticky top-0 z-40 bg-ivory shadow-card">
+    <header data-liner="ivory" className="sticky top-0 z-40 bg-ivory shadow-card [view-transition-name:site-header]">
       <nav aria-label="Main" className="page flex h-[var(--header-h)] items-center justify-between gap-2">
         <Logo />
         <div className="flex items-center gap-1">
@@ -44,7 +44,7 @@ export function Header() {
           <button ref={searchBtn} type="button" className="icon-btn" aria-label="Search the catalog" aria-haspopup="dialog" onClick={() => setSearch(true)}>
             <Search size={21} aria-hidden="true" />
           </button>
-          <NavLink to="/wishlist" viewTransition aria-label={`Wishlist, ${count} saved`} className="icon-btn relative aria-[current=page]:bg-butter">
+          <NavLink to="/wishlist" data-heart viewTransition aria-label={`Wishlist, ${count} saved`} className="icon-btn relative aria-[current=page]:bg-butter">
             <Heart size={21} aria-hidden="true" />
             {count > 0 && (
               <span aria-hidden="true" className="num absolute -right-0.5 -top-0.5 grid min-w-5 place-items-center rounded-full bg-peach px-1 text-[0.75rem] font-semibold leading-5 text-ink ring-2 ring-ivory">

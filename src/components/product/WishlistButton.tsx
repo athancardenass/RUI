@@ -4,6 +4,7 @@ import type { MouseEvent } from 'react';
 import type { Product } from '../../types/catalog.ts';
 import { useWishlist } from '../../store/wishlist.ts';
 import { useAnnouncer } from '../../store/announcer.ts';
+import { flyToHeart } from '../../lib/fly.ts';
 
 interface Props {
   product: Product;
@@ -15,10 +16,11 @@ export function WishlistButton({ product, className = '' }: Props) {
   const toggle = useWishlist((s) => s.toggle);
   const announce = useAnnouncer((s) => s.announce);
 
-  function onClick(e: MouseEvent) {
+  function onClick(e: MouseEvent<HTMLButtonElement>) {
     e.preventDefault();
     e.stopPropagation();
     const now = toggle(product.slug);
+    if (now) flyToHeart(e.currentTarget, product.cutout);
     announce(now ? `${product.name} saved to your wishlist.` : `${product.name} removed from your wishlist.`);
   }
 

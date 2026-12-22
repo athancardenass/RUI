@@ -21,8 +21,8 @@ export function Arrow({ delay = 0, className = '' }: { delay?: number; className
   );
 }
 
-/** A to-do box whose tick is drawn by hand when the box scrolls into view. */
-export function TickBox({ delay = 0, className = '' }: { delay?: number; className?: string }) {
+/** A to-do box whose tick is drawn by hand when the box scrolls into view, or, given `when`, when it turns true. */
+export function TickBox({ delay = 0, when, className = '' }: { delay?: number; when?: boolean; className?: string }) {
   const reduce = useReducedMotion() ?? false;
   return (
     <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" className={className}>
@@ -34,8 +34,7 @@ export function TickBox({ delay = 0, className = '' }: { delay?: number; classNa
         strokeLinecap="round"
         strokeLinejoin="round"
         initial={reduce ? false : { pathLength: 0 }}
-        whileInView={{ pathLength: 1 }}
-        viewport={{ once: true, amount: 0.8 }}
+        {...(when === undefined ? { whileInView: { pathLength: 1 }, viewport: { once: true, amount: 0.8 } } : { animate: { pathLength: when ? 1 : 0 } })}
         transition={{ duration: 0.45, ease: EASE, delay }}
       />
     </svg>

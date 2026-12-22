@@ -158,7 +158,7 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The home headline on the journal's left page only, at most 14ch wide."
+        "purpose": "The home headline only, on three lines, with the duck asleep on its last two words."
       },
       "page-title": {
         "displayName": "Page Title",
@@ -170,7 +170,7 @@
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Collection, channel and shelf names, ordering steps and empty page titles."
+        "purpose": "Empty page titles; the chat apps on Contact."
       },
       "product-name": {
         "displayName": "Product Name",
@@ -178,7 +178,7 @@
       },
       "hand": {
         "displayName": "Hand",
-        "purpose": "Piece counts and margin notes, in Shantell Sans."
+        "purpose": "Margin notes, captions, a product's details and prices under pictures, in Shantell Sans."
       },
       "note": {
         "displayName": "Note",
@@ -186,11 +186,11 @@
       },
       "lead": {
         "displayName": "Lead",
-        "purpose": "The sentence under a heading, 30ch to 52ch wide."
+        "purpose": "The one line on a product page and on About, at most 52ch wide."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Paragraphs, at most 60ch."
+        "purpose": "Short lines, at most 60ch."
       },
       "button": {
         "displayName": "Button",
@@ -198,11 +198,11 @@
       },
       "chip": {
         "displayName": "Chip",
-        "purpose": "Chips and divider tabs; help lines and breadcrumbs at 400."
+        "purpose": "Chips and divider tabs."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Field and picker labels, Your message, the notice bar and bookmarks."
+        "purpose": "The notice bar, the copy status and bookmarks."
       },
       "tag": {
         "displayName": "Tag",
@@ -213,7 +213,7 @@
       {
         "name": "sticker",
         "value": "box-shadow: 0 1px 1px rgb(34 41 58 / 0.12), 0 8px 14px -8px rgb(34 41 58 / 0.42)",
-        "purpose": "Sticker buttons, the search label, bookmarks, the chosen option sticker, the wishlist heart, coins, the pause button and taped prints."
+        "purpose": "Sticker buttons, the search label, bookmarks, the chosen option sticker, the wishlist heart, the pause button and the three ordering cards."
       },
       {
         "name": "peel",
@@ -228,7 +228,7 @@
       {
         "name": "card",
         "value": "box-shadow: 0 1px 1px rgb(34 41 58 / 0.08), 0 14px 28px -18px rgb(34 41 58 / 0.5)",
-        "purpose": "Ivory stock on the desk: the header strip, the order note, the example note and dialogs."
+        "purpose": "Ivory stock on the desk: the header strip, the order note and dialogs."
       },
       {
         "name": "pages",
@@ -262,8 +262,13 @@
       },
       {
         "name": "die-cut-peel",
-        "value": "filter: drop-shadow(0 2px 2px rgb(34 41 58 / 0.12)) drop-shadow(0 18px 16px rgb(34 41 58 / 0.26))",
-        "purpose": "A product cutout while it peels."
+        "value": "filter: drop-shadow(0 2px 2px rgb(34 41 58 / 0.12)) drop-shadow(0 22px 18px rgb(34 41 58 / 0.3))",
+        "purpose": "A sticker in the air: while it is put down, carried or flying."
+      },
+      {
+        "name": "flap",
+        "value": "filter: drop-shadow(0 2px 3px rgb(34 41 58 / 0.38))",
+        "purpose": "The shade a peeled corner throws on its own sticker."
       },
       {
         "name": "tape",
@@ -280,7 +285,7 @@
       {
         "name": "ease-out",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Transitions, stamps, put-downs, the highlighter and page changes."
+        "purpose": "Transitions, stamps, put-downs, the highlighter and a sticker growing into its page."
       },
       {
         "name": "ease-in-out",
@@ -290,7 +295,7 @@
       {
         "name": "dur-micro",
         "value": "120ms",
-        "purpose": "Presses: buttons, chips, icon buttons and peeled stickers settling on tap."
+        "purpose": "Presses: buttons, chips and icon buttons."
       },
       {
         "name": "dur-short",
@@ -300,7 +305,7 @@
       {
         "name": "dur-long",
         "value": "420ms",
-        "purpose": "A product sticker peeling, the highlighter stroke and the photo growing into the product page."
+        "purpose": "The highlighter stroke and a sticker's shadow coming to rest."
       },
       {
         "name": "stamp",
@@ -319,13 +324,13 @@
       },
       {
         "name": "put-down",
-        "value": "550ms, ease-out; from 26px above, tilt -7deg past rest, scale 1.14 then 0.97 then 1",
-        "purpose": "A sticker put down on a page as it scrolls into view, a beat after the one before."
+        "value": "550ms, ease-out; from 26px above, tilt -7deg short of rest, scale 1.14 then 0.97 then 1",
+        "purpose": "A scrap, a print or a note put down as it scrolls into view, a beat after the one before."
       },
       {
-        "name": "hero-put-down",
-        "value": "600ms, ease-out, 120ms stagger; from 36px above at scale 1.16 and 2.4 times its tilt",
-        "purpose": "The pieces put down on the hero's turned page."
+        "name": "sticker-put-down",
+        "value": "springs; from 46px above at scale 1.16 and 9deg back, half peeled, smoothed flat toward its corner",
+        "purpose": "A product sticker put down as it scrolls into view; 120ms apart on the hero."
       },
       {
         "name": "page-turn-spine",
@@ -338,9 +343,24 @@
         "purpose": "The pad's page flipping over its top edge below 1024px."
       },
       {
+        "name": "corner-curl",
+        "value": "springs; 0.2 of the sticker on hover and focus, 0.26 pressed",
+        "purpose": "The nearest corner of a product sticker coming up."
+      },
+      {
+        "name": "pull-off",
+        "value": "springs; holds for 52px, pops at scale 1.07, swings up to 16deg, pressed down where it is let go, home within 36px",
+        "purpose": "A loose sticker carried to another place on its desk."
+      },
+      {
         "name": "corner-lift",
-        "value": "every 3.2s for 1.1s; 12px up, scale 1.05, tilt 4deg back",
+        "value": "every 2.6s for 0.9s; the corner comes up by 0.27 of the sticker",
         "purpose": "The one loop, on the hero's open page; pauses off screen, on hover, on focus and with its button."
+      },
+      {
+        "name": "duck-breath",
+        "value": "3.4s, ease-in-out, scaleY 1 to 1.03 from the bottom edge",
+        "purpose": "The duck asleep on the headline, as part of the one loop."
       },
       {
         "name": "highlighter",
@@ -355,7 +375,7 @@
       {
         "name": "pen-draw",
         "value": "pathLength 0 to 1; arrow 900ms, to-do tick 450ms, ease-out",
-        "purpose": "The hero's pen arrow and the ticks beside the ordering steps."
+        "purpose": "The hero's pen arrow and the tick in the ordering story."
       },
       {
         "name": "picker-sheet",
@@ -368,14 +388,19 @@
         "purpose": "Saving a product to the wishlist."
       },
       {
-        "name": "page-crossfade",
-        "value": "260ms view transition, ease-out",
-        "purpose": "Route changes."
+        "name": "fly-to-heart",
+        "value": "600ms along an arc, scale 1 to 0.12, then the count is stamped",
+        "purpose": "A saved piece's die-cut flying to the header's heart."
+      },
+      {
+        "name": "page-turn-route",
+        "value": "520ms view transition, ease-in-out; the old page to rotateY(-96deg) around its left edge at 160vw perspective, or the new one back from there",
+        "purpose": "Route changes: forward, or back to a page that comes before the open one. The header stays put."
       },
       {
         "name": "product-photo",
-        "value": "420ms view transition group, ease-out",
-        "purpose": "A peeled product sticker growing into the product page's lead shot."
+        "value": "520ms view transition group, ease-out",
+        "purpose": "A tapped sticker growing into the same sticker on its own page."
       },
       {
         "name": "gallery-crossfade",
@@ -386,11 +411,6 @@
         "name": "sheet-enter",
         "value": "280ms, ease-out",
         "purpose": "The side menu comes in from the right; the search panel drops 12px and fades in."
-      },
-      {
-        "name": "faq-turn",
-        "value": "300ms rotate 45deg",
-        "purpose": "The FAQ plus coin turns into a close mark when an answer opens."
       },
       {
         "name": "route-progress",
@@ -495,26 +515,27 @@
       "name": "Journal Page",
       "kind": "card",
       "refersTo": "journal-page",
-      "description": "An ivory dot-grid page on the desk with the sheets under it: a strip of washi unrolls, the count is written in the hand, and a product sticker is put down and peels on hover.",
-      "html": "<div class=\"ds-jp-desk\"><div class=\"ds-jp\"><span class=\"ds-jp-tape\" aria-hidden=\"true\"><span class=\"ds-jp-tape-reveal\"><span class=\"ds-jp-tape-print\"></span></span></span><p class=\"ds-jp-count\">5 pieces</p><article class=\"ds-jp-card\"><div class=\"ds-jp-cell\"><span class=\"ds-jp-sticker\"><svg viewBox=\"0 0 160 200\" width=\"100%\" height=\"100%\" aria-hidden=\"true\"><g transform=\"rotate(-3 80 100)\"><rect x=\"14\" y=\"14\" width=\"132\" height=\"172\" rx=\"14\" fill=\"#fffbf2\"/><rect x=\"24\" y=\"24\" width=\"112\" height=\"152\" rx=\"8\" fill=\"#ffb79f\"/><circle cx=\"52\" cy=\"62\" r=\"11\" fill=\"#c1d3a7\"/><circle cx=\"96\" cy=\"58\" r=\"9\" fill=\"#ffdc95\"/><circle cx=\"70\" cy=\"104\" r=\"12\" fill=\"#8796b6\"/><circle cx=\"108\" cy=\"110\" r=\"10\" fill=\"#fffbf2\"/><circle cx=\"54\" cy=\"148\" r=\"9\" fill=\"#ffdc95\"/><circle cx=\"100\" cy=\"150\" r=\"11\" fill=\"#c1d3a7\"/></g></svg></span><span class=\"ds-jp-tag\">Only a few left</span><button type=\"button\" class=\"ds-jp-heart\" aria-pressed=\"false\" aria-label=\"Save Meadow Diary sticker sheet to wishlist\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" width=\"20\" height=\"20\"><path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/></svg></button></div><h3 class=\"ds-jp-name\"><a href=\"#\"><span class=\"ds-jp-swipe\">Meadow Diary sticker sheet</span></a></h3><p class=\"ds-jp-price\">From ₱95</p></article></div></div>",
-      "css": ".ds-jp-desk{padding:28px 28px 40px;border-radius:28px;background:var(--color-sage, #c1d3a7)}.ds-jp{position:relative;max-width:300px;padding:32px 28px 36px;border-radius:28px;background-color:var(--color-ivory, #fffbf2);background-image:radial-gradient(circle, var(--color-rule, color-mix(in oklab, #22293a 16%, #fffbf2)) 1.1px, transparent 1.4px);background-size:1.25rem 1.25rem;color:var(--color-ink, #22293a);font-family:Switzer, ui-sans-serif, system-ui, sans-serif;box-shadow:0 5px 0 -1px var(--color-ivory, #fffbf2), 0 5px 0 0 rgb(34 41 58 / 0.16), 0 10px 0 -3px var(--color-ivory, #fffbf2), 0 10px 0 -2px rgb(34 41 58 / 0.13), 0 28px 36px -24px rgb(34 41 58 / 0.55)}.ds-jp-tape{position:absolute;top:-12px;right:12%;display:block;width:112px;height:24px;transform:rotate(2deg);filter:drop-shadow(0 1px 1px rgb(34 41 58 / 0.2));pointer-events:none}.ds-jp-tape-reveal{display:block;height:100%;animation:ds-jp-unroll 420ms cubic-bezier(0.65, 0, 0.35, 1) 150ms both}.ds-jp-tape-print{display:block;height:100%;opacity:0.95;clip-path:polygon(0 0, 100% 0, calc(100% - 3px) 25%, 100% 50%, calc(100% - 3px) 75%, 100% 100%, 0 100%, 3px 75%, 0 50%, 3px 25%);background-image:repeating-linear-gradient(90deg, var(--color-peach, #ffb79f) 0 0.45rem, var(--color-butter, #ffdc95) 0.45rem 0.9rem)}.ds-jp-count{margin:0;font-family:'Shantell Sans', 'Segoe Print', 'Bradley Hand', cursive;font-size:1.25rem;line-height:1.4;font-variant-numeric:tabular-nums}.ds-jp-card{position:relative;margin-top:20px}.ds-jp-cell{position:relative;aspect-ratio:4 / 5}.ds-jp-sticker{position:absolute;inset:0;display:block;filter:drop-shadow(0 1px 1px rgb(34 41 58 / 0.16)) drop-shadow(0 6px 7px rgb(34 41 58 / 0.18));transition:transform 420ms cubic-bezier(0.16, 1, 0.3, 1),filter 420ms cubic-bezier(0.16, 1, 0.3, 1);animation:ds-jp-put 550ms cubic-bezier(0.16, 1, 0.3, 1) 350ms both}.ds-jp-card:hover .ds-jp-sticker,.ds-jp-card:focus-within .ds-jp-sticker{transform:translateY(-6px) rotate(-2deg);filter:drop-shadow(0 2px 2px rgb(34 41 58 / 0.12)) drop-shadow(0 18px 16px rgb(34 41 58 / 0.26))}.ds-jp-card:active .ds-jp-sticker{transform:translateY(-1px) rotate(-0.5deg);transition-duration:120ms}.ds-jp-tag{position:absolute;left:8px;top:8px;z-index:2;display:inline-flex;align-items:center;min-height:28px;padding:4px 10px;border-radius:8px;background:var(--color-butter, #ffdc95);font-size:0.8125rem;font-weight:600;line-height:1.2;box-shadow:0 0 0 2px var(--color-ivory, #fffbf2),0 3px 6px -3px rgb(34 41 58 / 0.4)}.ds-jp-heart{position:absolute;right:4px;top:4px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:999px;background:var(--color-ivory, #fffbf2);color:var(--color-ink, #22293a);cursor:pointer;box-shadow:0 1px 1px rgb(34 41 58 / 0.12), 0 8px 14px -8px rgb(34 41 58 / 0.42);transition:background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),translate 200ms cubic-bezier(0.16, 1, 0.3, 1)}.ds-jp-heart:hover{background:var(--color-butter, #ffdc95)}.ds-jp-heart:active{translate:0 1px}.ds-jp-heart:focus-visible,.ds-jp-name a:focus-visible{outline:2px solid var(--color-ink, #22293a);outline-offset:3px}.ds-jp-name{margin:12px 0 0;font-family:Erode, ui-serif, Georgia, serif;font-weight:600;font-size:1.0625rem;line-height:1.375;letter-spacing:-0.01em}.ds-jp-name a{color:inherit;text-decoration:none}.ds-jp-swipe{margin-inline:-0.16em;padding-inline:0.16em;border-radius:0.16em;background-image:linear-gradient(var(--color-butter, #ffdc95), var(--color-butter, #ffdc95));background-repeat:no-repeat;background-position:0 50%;background-size:0% 1.5em;transition:background-size 420ms cubic-bezier(0.16, 1, 0.3, 1)}.ds-jp-card:hover .ds-jp-swipe,.ds-jp-name a:focus-visible .ds-jp-swipe{background-size:100% 1.5em}.ds-jp-price{margin:4px 0 0;font-weight:600;font-variant-numeric:tabular-nums}@keyframes ds-jp-unroll{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}@keyframes ds-jp-put{0%{opacity:0;translate:0 -26px;rotate:-7deg;scale:1.14}70%{opacity:1;scale:0.97}100%{opacity:1;translate:0 0;rotate:0deg;scale:1}}@media (prefers-reduced-motion: reduce){.ds-jp-tape-reveal,.ds-jp-sticker{animation:none}.ds-jp-sticker,.ds-jp-swipe,.ds-jp-heart{transition:none}}"
+      "description": "An ivory dot-grid page on the desk with the sheets under it: a strip of washi unrolls and a product sticker is put down. In the site its nearest corner curls up on hover; this example only lifts.",
+      "html": "<div class=\"ds-jp-desk\"><div class=\"ds-jp\"><span class=\"ds-jp-tape\" aria-hidden=\"true\"><span class=\"ds-jp-tape-reveal\"><span class=\"ds-jp-tape-print\"></span></span></span><article class=\"ds-jp-card\"><div class=\"ds-jp-cell\"><span class=\"ds-jp-sticker\"><svg viewBox=\"0 0 160 200\" width=\"100%\" height=\"100%\" aria-hidden=\"true\"><g transform=\"rotate(-3 80 100)\"><rect x=\"14\" y=\"14\" width=\"132\" height=\"172\" rx=\"14\" fill=\"#fffbf2\"/><rect x=\"24\" y=\"24\" width=\"112\" height=\"152\" rx=\"8\" fill=\"#ffb79f\"/><circle cx=\"52\" cy=\"62\" r=\"11\" fill=\"#c1d3a7\"/><circle cx=\"96\" cy=\"58\" r=\"9\" fill=\"#ffdc95\"/><circle cx=\"70\" cy=\"104\" r=\"12\" fill=\"#8796b6\"/><circle cx=\"108\" cy=\"110\" r=\"10\" fill=\"#fffbf2\"/><circle cx=\"54\" cy=\"148\" r=\"9\" fill=\"#ffdc95\"/><circle cx=\"100\" cy=\"150\" r=\"11\" fill=\"#c1d3a7\"/></g></svg></span><span class=\"ds-jp-tag\">Few left</span><button type=\"button\" class=\"ds-jp-heart\" aria-pressed=\"false\" aria-label=\"Save Flower Frog sticker to wishlist\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" width=\"20\" height=\"20\"><path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/></svg></button></div><h3 class=\"ds-jp-name\"><a href=\"#\"><span class=\"ds-jp-swipe\">Flower Frog</span></a></h3><p class=\"ds-jp-price\">₱25</p></article></div></div>",
+      "css": ".ds-jp-desk{padding:28px 28px 40px;border-radius:28px;background:var(--color-sage, #c1d3a7)}.ds-jp{position:relative;max-width:300px;padding:32px 28px 36px;border-radius:28px;background-color:var(--color-ivory, #fffbf2);background-image:radial-gradient(circle, var(--color-rule, color-mix(in oklab, #22293a 16%, #fffbf2)) 1.1px, transparent 1.4px);background-size:1.25rem 1.25rem;color:var(--color-ink, #22293a);font-family:Switzer, ui-sans-serif, system-ui, sans-serif;box-shadow:0 5px 0 -1px var(--color-ivory, #fffbf2), 0 5px 0 0 rgb(34 41 58 / 0.16), 0 10px 0 -3px var(--color-ivory, #fffbf2), 0 10px 0 -2px rgb(34 41 58 / 0.13), 0 28px 36px -24px rgb(34 41 58 / 0.55)}.ds-jp-tape{position:absolute;top:-12px;right:12%;display:block;width:112px;height:24px;transform:rotate(2deg);filter:drop-shadow(0 1px 1px rgb(34 41 58 / 0.2));pointer-events:none}.ds-jp-tape-reveal{display:block;height:100%;animation:ds-jp-unroll 420ms cubic-bezier(0.65, 0, 0.35, 1) 150ms both}.ds-jp-tape-print{display:block;height:100%;opacity:0.95;clip-path:polygon(0 0, 100% 0, calc(100% - 3px) 25%, 100% 50%, calc(100% - 3px) 75%, 100% 100%, 0 100%, 3px 75%, 0 50%, 3px 25%);background-image:repeating-linear-gradient(90deg, var(--color-peach, #ffb79f) 0 0.45rem, var(--color-butter, #ffdc95) 0.45rem 0.9rem)}.ds-jp-card{position:relative;margin-top:20px}.ds-jp-cell{position:relative;aspect-ratio:4 / 5}.ds-jp-sticker{position:absolute;inset:0;display:block;filter:drop-shadow(0 1px 1px rgb(34 41 58 / 0.16)) drop-shadow(0 6px 7px rgb(34 41 58 / 0.18));transition:transform 420ms cubic-bezier(0.16, 1, 0.3, 1),filter 420ms cubic-bezier(0.16, 1, 0.3, 1);animation:ds-jp-put 550ms cubic-bezier(0.16, 1, 0.3, 1) 350ms both}.ds-jp-card:hover .ds-jp-sticker,.ds-jp-card:focus-within .ds-jp-sticker{transform:translateY(-6px) rotate(-2deg);filter:drop-shadow(0 2px 2px rgb(34 41 58 / 0.12)) drop-shadow(0 18px 16px rgb(34 41 58 / 0.26))}.ds-jp-card:active .ds-jp-sticker{transform:translateY(-1px) rotate(-0.5deg);transition-duration:120ms}.ds-jp-tag{position:absolute;left:8px;top:8px;z-index:2;display:inline-flex;align-items:center;min-height:28px;padding:4px 10px;border-radius:8px;background:var(--color-butter, #ffdc95);font-size:0.8125rem;font-weight:600;line-height:1.2;box-shadow:0 0 0 2px var(--color-ivory, #fffbf2),0 3px 6px -3px rgb(34 41 58 / 0.4)}.ds-jp-heart{position:absolute;right:4px;top:4px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:999px;background:var(--color-ivory, #fffbf2);color:var(--color-ink, #22293a);cursor:pointer;box-shadow:0 1px 1px rgb(34 41 58 / 0.12), 0 8px 14px -8px rgb(34 41 58 / 0.42);transition:background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),translate 200ms cubic-bezier(0.16, 1, 0.3, 1)}.ds-jp-heart:hover{background:var(--color-butter, #ffdc95)}.ds-jp-heart:active{translate:0 1px}.ds-jp-heart:focus-visible,.ds-jp-name a:focus-visible{outline:2px solid var(--color-ink, #22293a);outline-offset:3px}.ds-jp-name{margin:12px 0 0;font-family:Erode, ui-serif, Georgia, serif;font-weight:600;font-size:1.0625rem;line-height:1.375;letter-spacing:-0.01em}.ds-jp-name a{color:inherit;text-decoration:none}.ds-jp-swipe{margin-inline:-0.16em;padding-inline:0.16em;border-radius:0.16em;background-image:linear-gradient(var(--color-butter, #ffdc95), var(--color-butter, #ffdc95));background-repeat:no-repeat;background-position:0 50%;background-size:0% 1.5em;transition:background-size 420ms cubic-bezier(0.16, 1, 0.3, 1)}.ds-jp-card:hover .ds-jp-swipe,.ds-jp-name a:focus-visible .ds-jp-swipe{background-size:100% 1.5em}.ds-jp-price{margin:4px 0 0;font-weight:600;font-variant-numeric:tabular-nums}@keyframes ds-jp-unroll{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}@keyframes ds-jp-put{0%{opacity:0;translate:0 -26px;rotate:-7deg;scale:1.14}70%{opacity:1;scale:0.97}100%{opacity:1;translate:0 0;rotate:0deg;scale:1}}@media (prefers-reduced-motion: reduce){.ds-jp-tape-reveal,.ds-jp-sticker{animation:none}.ds-jp-sticker,.ds-jp-swipe,.ds-jp-heart{transition:none}}"
     },
     {
       "name": "Order Note",
       "kind": "custom",
       "refersTo": "order-note",
       "description": "Ivory stock taped to the desk that writes the order message: Messenger as the ink sticker, two ivory stickers, a dashed fold, and the message in the hand on ruled lines with the chosen option in butter.",
-      "html": "<section class=\"ds-order\" aria-labelledby=\"ds-order-title\"><span class=\"ds-order-tape\" aria-hidden=\"true\"><span class=\"ds-order-tape-reveal\"><span class=\"ds-order-tape-print\"></span></span></span><h2 class=\"ds-order-title\" id=\"ds-order-title\">Order in a message</h2><p class=\"ds-order-help\">Pick a chat app. Your message is written for you, so you only need to send it.</p><div class=\"ds-order-apps\"><a class=\"ds-order-btn ds-order-btn-primary\" href=\"#\">Messenger</a><a class=\"ds-order-btn\" href=\"#\">Instagram</a><a class=\"ds-order-btn\" href=\"#\">Facebook</a></div><div class=\"ds-order-fold\" aria-hidden=\"true\"></div><p class=\"ds-order-label\">Your message</p><div class=\"ds-order-msg\" tabindex=\"0\" aria-label=\"Order message\">Hi RÜI! I’d like to order:<br>Meadow Diary sticker sheet (No. 001)<br><mark class=\"ds-order-mark\">Finish: Matte paper</mark></div><p class=\"ds-order-foot\">No payment happens on this site. We confirm stock, the total and delivery with you in the chat.</p></section>",
-      "css": ".ds-order{position:relative;max-width:420px;padding:28px;border-radius:24px;background:var(--color-ivory, #fffbf2);color:var(--color-ink, #22293a);box-shadow:0 1px 1px rgb(34 41 58 / 0.08), 0 14px 28px -18px rgb(34 41 58 / 0.5);font-family:Switzer, ui-sans-serif, system-ui, sans-serif;container-type:inline-size}.ds-order-tape{position:absolute;top:-12px;left:32px;display:block;width:96px;height:24px;transform:rotate(-3deg);filter:drop-shadow(0 1px 1px rgb(34 41 58 / 0.2));pointer-events:none}.ds-order-tape-reveal{display:block;height:100%;animation:ds-order-unroll 420ms cubic-bezier(0.65, 0, 0.35, 1) 150ms both}.ds-order-tape-print{display:block;height:100%;opacity:0.95;clip-path:polygon(0 0, 100% 0, calc(100% - 3px) 25%, 100% 50%, calc(100% - 3px) 75%, 100% 100%, 0 100%, 3px 75%, 0 50%, 3px 25%);background-image:repeating-linear-gradient(90deg, var(--color-peach, #ffb79f) 0 0.45rem, var(--color-butter, #ffdc95) 0.45rem 0.9rem)}.ds-order-title{margin:0;font-family:Erode, ui-serif, Georgia, serif;font-weight:600;font-size:1.75rem;line-height:1.25;letter-spacing:-0.01em}.ds-order-help{margin:8px 0 0;font-size:0.9375rem;color:var(--ink-2, color-mix(in oklab, #22293a 80%, #fffbf2))}.ds-order-apps{display:grid;gap:16px 12px;margin-top:24px}@container (min-width: 20rem){.ds-order-apps{grid-template-columns:1fr 1fr}.ds-order-btn-primary{grid-column:1 / -1}}.ds-order-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border:0;border-radius:18px;font-family:Switzer, ui-sans-serif, system-ui, sans-serif;font-weight:600;font-size:1rem;line-height:1.15;white-space:nowrap;text-decoration:none;cursor:pointer;transition:transform 220ms cubic-bezier(0.16, 1, 0.3, 1),box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);background:var(--color-ivory, #fffbf2);color:var(--color-ink, #22293a);box-shadow:inset 0 0 0 1px var(--color-rule, color-mix(in oklab, #22293a 16%, #fffbf2)),0 1px 1px rgb(34 41 58 / 0.12), 0 8px 14px -8px rgb(34 41 58 / 0.42)}.ds-order-btn:hover{transform:translateY(-2px) rotate(-1deg);box-shadow:inset 0 0 0 1px var(--color-rule, color-mix(in oklab, #22293a 16%, #fffbf2)),0 2px 2px rgb(34 41 58 / 0.1), 0 18px 24px -12px rgb(34 41 58 / 0.48)}.ds-order-btn:active{transform:translateY(1px);box-shadow:inset 0 0 0 1px var(--color-rule, color-mix(in oklab, #22293a 16%, #fffbf2)),0 1px 1px rgb(34 41 58 / 0.16);transition-duration:120ms}.ds-order-btn:focus-visible,.ds-order-msg:focus-visible{outline:2px solid var(--color-ink, #22293a);outline-offset:6px}.ds-order-btn-primary{background:var(--color-ink, #22293a);color:var(--color-ivory, #fffbf2);box-shadow:0 0 0 3px var(--color-ivory, #fffbf2),0 1px 1px rgb(34 41 58 / 0.12), 0 8px 14px -8px rgb(34 41 58 / 0.42)}.ds-order-btn-primary:hover{box-shadow:0 0 0 3px var(--color-ivory, #fffbf2),0 2px 2px rgb(34 41 58 / 0.1), 0 18px 24px -12px rgb(34 41 58 / 0.48)}.ds-order-btn-primary:active{box-shadow:0 0 0 3px var(--color-ivory, #fffbf2),0 1px 1px rgb(34 41 58 / 0.16)}.ds-order-fold{margin:24px 0;border-top:2px dashed var(--color-rule, color-mix(in oklab, #22293a 16%, #fffbf2))}.ds-order-label{margin:0;font-size:0.875rem;font-weight:600;color:var(--ink-2, color-mix(in oklab, #22293a 80%, #fffbf2))}.ds-order-msg{max-height:15.75rem;overflow:auto;margin-top:8px;padding:0 4px;font-family:'Shantell Sans', 'Segoe Print', 'Bradley Hand', cursive;font-size:1.125rem;line-height:1.75rem;background-image:linear-gradient(transparent calc(100% - 1px), var(--color-rule, color-mix(in oklab, #22293a 16%, #fffbf2)) calc(100% - 1px));background-size:100% 1.75rem;background-attachment:local}.ds-order-mark{margin:0 -4px;padding:0 4px;border-radius:6px;background:var(--color-butter, #ffdc95);color:var(--color-ink, #22293a)}.ds-order-foot{margin:16px 0 0;padding-top:16px;border-top:1px solid var(--color-rule, color-mix(in oklab, #22293a 16%, #fffbf2));font-size:0.875rem;color:var(--ink-2, color-mix(in oklab, #22293a 80%, #fffbf2))}@keyframes ds-order-unroll{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}@media (prefers-reduced-motion: reduce){.ds-order-tape-reveal{animation:none}.ds-order-btn{transition:none}}"
+      "html": "<section class=\"ds-order\" aria-labelledby=\"ds-order-title\"><span class=\"ds-order-tape\" aria-hidden=\"true\"><span class=\"ds-order-tape-reveal\"><span class=\"ds-order-tape-print\"></span></span></span><h2 class=\"ds-order-title\" id=\"ds-order-title\">Order</h2><div class=\"ds-order-apps\"><a class=\"ds-order-btn ds-order-btn-primary\" href=\"#\">Messenger</a><a class=\"ds-order-btn\" href=\"#\">Instagram</a><a class=\"ds-order-btn\" href=\"#\">Facebook</a></div><div class=\"ds-order-fold\" aria-hidden=\"true\"></div><div class=\"ds-order-msg\" tabindex=\"0\" aria-label=\"Order message\">Hi RÜI! Can I order this, please?<br>Clover Field washi tape (No. 005)<br><mark class=\"ds-order-mark\">Colorway: Sage</mark></div><p class=\"ds-order-foot\">You pay in the chat, never here.</p></section>",
+      "css": ".ds-order{position:relative;max-width:420px;padding:28px;border-radius:24px;background:var(--color-ivory, #fffbf2);color:var(--color-ink, #22293a);box-shadow:0 1px 1px rgb(34 41 58 / 0.08), 0 14px 28px -18px rgb(34 41 58 / 0.5);font-family:Switzer, ui-sans-serif, system-ui, sans-serif;container-type:inline-size}.ds-order-tape{position:absolute;top:-12px;left:32px;display:block;width:96px;height:24px;transform:rotate(-3deg);filter:drop-shadow(0 1px 1px rgb(34 41 58 / 0.2));pointer-events:none}.ds-order-tape-reveal{display:block;height:100%;animation:ds-order-unroll 420ms cubic-bezier(0.65, 0, 0.35, 1) 150ms both}.ds-order-tape-print{display:block;height:100%;opacity:0.95;clip-path:polygon(0 0, 100% 0, calc(100% - 3px) 25%, 100% 50%, calc(100% - 3px) 75%, 100% 100%, 0 100%, 3px 75%, 0 50%, 3px 25%);background-image:repeating-linear-gradient(90deg, var(--color-peach, #ffb79f) 0 0.45rem, var(--color-butter, #ffdc95) 0.45rem 0.9rem)}.ds-order-title{margin:0;font-family:Erode, ui-serif, Georgia, serif;font-weight:600;font-size:1.75rem;line-height:1.25;letter-spacing:-0.01em}.ds-order-apps{display:grid;gap:16px 12px;margin-top:24px}@container (min-width: 20rem){.ds-order-apps{grid-template-columns:1fr 1fr}.ds-order-btn-primary{grid-column:1 / -1}}.ds-order-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border:0;border-radius:18px;font-family:Switzer, ui-sans-serif, system-ui, sans-serif;font-weight:600;font-size:1rem;line-height:1.15;white-space:nowrap;text-decoration:none;cursor:pointer;transition:transform 220ms cubic-bezier(0.16, 1, 0.3, 1),box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);background:var(--color-ivory, #fffbf2);color:var(--color-ink, #22293a);box-shadow:inset 0 0 0 1px var(--color-rule, color-mix(in oklab, #22293a 16%, #fffbf2)),0 1px 1px rgb(34 41 58 / 0.12), 0 8px 14px -8px rgb(34 41 58 / 0.42)}.ds-order-btn:hover{transform:translateY(-2px) rotate(-1deg);box-shadow:inset 0 0 0 1px var(--color-rule, color-mix(in oklab, #22293a 16%, #fffbf2)),0 2px 2px rgb(34 41 58 / 0.1), 0 18px 24px -12px rgb(34 41 58 / 0.48)}.ds-order-btn:active{transform:translateY(1px);box-shadow:inset 0 0 0 1px var(--color-rule, color-mix(in oklab, #22293a 16%, #fffbf2)),0 1px 1px rgb(34 41 58 / 0.16);transition-duration:120ms}.ds-order-btn:focus-visible,.ds-order-msg:focus-visible{outline:2px solid var(--color-ink, #22293a);outline-offset:6px}.ds-order-btn-primary{background:var(--color-ink, #22293a);color:var(--color-ivory, #fffbf2);box-shadow:0 0 0 3px var(--color-ivory, #fffbf2),0 1px 1px rgb(34 41 58 / 0.12), 0 8px 14px -8px rgb(34 41 58 / 0.42)}.ds-order-btn-primary:hover{box-shadow:0 0 0 3px var(--color-ivory, #fffbf2),0 2px 2px rgb(34 41 58 / 0.1), 0 18px 24px -12px rgb(34 41 58 / 0.48)}.ds-order-btn-primary:active{box-shadow:0 0 0 3px var(--color-ivory, #fffbf2),0 1px 1px rgb(34 41 58 / 0.16)}.ds-order-fold{margin:24px 0;border-top:2px dashed var(--color-rule, color-mix(in oklab, #22293a 16%, #fffbf2))}.ds-order-msg{max-height:15.75rem;overflow:auto;margin-top:8px;padding:0 4px;font-family:'Shantell Sans', 'Segoe Print', 'Bradley Hand', cursive;font-size:1.125rem;line-height:1.75rem;background-image:linear-gradient(transparent calc(100% - 1px), var(--color-rule, color-mix(in oklab, #22293a 16%, #fffbf2)) calc(100% - 1px));background-size:100% 1.75rem;background-attachment:local}.ds-order-mark{margin:0 -4px;padding:0 4px;border-radius:6px;background:var(--color-butter, #ffdc95);color:var(--color-ink, #22293a)}.ds-order-foot{margin:16px 0 0;padding-top:16px;border-top:1px solid var(--color-rule, color-mix(in oklab, #22293a 16%, #fffbf2));font-size:0.875rem;color:var(--ink-2, color-mix(in oklab, #22293a 80%, #fffbf2))}@keyframes ds-order-unroll{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}@media (prefers-reduced-motion: reduce){.ds-order-tape-reveal{animation:none}.ds-order-btn{transition:none}}"
     }
   ],
   "narrative": {
     "northStar": "The Open Journal on the Desk",
-    "overview": "RÜI's catalog is an open journal lying on a desk. The desk is one flat color in the owner's exact hexes, chosen by the page you are on. The journal's pages are ivory paper printed with a bullet journal's dot grid, ring-bound, with the sheets under each page showing along its bottom edge. Products are put down on those pages as die-cut stickers, washi tape holds the notes and prints, and a hand writes the counts and notes in the margin. One ink prints the type, the binding rings, the primary sticker and the back cover.\n\nThe home page opens on a ring-bound spread. The words sit on the left page. On the right page a strip of washi unrolls and real pieces are put down one by one, and bookmarks in the shelf colors turn that page forward or back to a shelf. Each part after it has one job: a scrapbook page of new pieces, divider tabs for the collections, a taped example order note beside the ordering steps, a statement on the desk, a peach divider page to say hi with taped prints, and the ink back cover.\n\nThe look is handmade, papery and calm, and the products stay the mass of every page. All art is original and drawn in code from the six colors: there is no scenery, no stock photography and no image-model art. Motion is something done to paper: a stamp pressed, tape unrolled, a sticker put down or peeled, a page turned, a highlighter stroke, a pen line drawn. The kiss-cut sticker sheet that came before is retired as the page metaphor, with its header hang hole, peg-wall packs and Clash Grotesk; its die-cut stickers live on as the pieces put down in the journal.",
+    "overview": "RÜI's catalog is an open journal lying on a desk. The desk is one flat color in the owner's exact hexes, chosen by the page you are on. The journal's pages are ivory paper printed with a bullet journal's dot grid, ring-bound, with the sheets under each page showing along its bottom edge. Products are put down on those pages as die-cut stickers, washi tape holds the notes and prints, and a hand writes the counts and notes in the margin. One ink prints the type, the binding rings, the primary sticker and the back cover.\n\nThe home page opens on a ring-bound spread. The headline sits on the left page, with a duck sticker asleep on its last two words. On the right page a strip of washi unrolls and four real stickers are put down one by one, and each can be pulled off and stuck anywhere on the spread. Bookmarks in the shelf colors turn that page forward or back to a shelf. Each part after it has one job: a scrapbook page of new pieces, divider tabs for the collections, a peach divider page that shows how to order in three pictures beside the chat buttons, and the ink back cover.\n\nThe look is handmade, papery and calm, and the products stay the mass of every page. The five stickers are the owner's own drawings; every other product is a sample render drawn in code from the six colors. There is no scenery, no stock photography and no image-model art. Words are few: a picture, an object or a movement says it first. Motion is something done to paper: a stamp pressed, tape unrolled, a sticker peeled, pulled off or put down, a page turned, a highlighter stroke, a pen line drawn. The kiss-cut sticker sheet that came before is retired as the page metaphor, with its header hang hole, peg-wall packs and Clash Grotesk; its die-cut stickers live on as the pieces put down in the journal.",
     "keyCharacteristics": [
       "One flat desk color per page in an exact owner hex, set by route.",
       "Ivory dot-grid journal pages with 28px corners and two sheets showing under each.",
-      "Products as die-cut stickers, put down with a press and peeled on hover.",
+      "Products as die-cut stickers whose corners really curl: put down half peeled and smoothed flat, and lifting under the pointer.",
+      "Few words: one-word buttons, one line per product, a heading only where a page has more than one part.",
       "Washi tape, binding rings, a pen arrow and hand-ticked boxes as the journal's own kit.",
       "Erode names things, Switzer does the work, Shantell Sans writes in the margin.",
       "Stationery motion only: stamp, tape, sticker, page turn, highlighter.",
@@ -543,7 +564,12 @@
       },
       {
         "name": "The Three Voices Rule",
-        "body": "Erode names things: headings, product, shelf, collection and channel names, FAQ questions, beliefs, the order note heading, the logo and the mobile menu's links. Switzer does the work: buttons, chips, tabs, labels, prices, paragraphs and the back cover's column heads. Shantell Sans writes in the margin: counts, notes and the order message, never a name, a heading or a control.",
+        "body": "Erode names things: headings, product, shelf and channel names, the order note heading, the logo and the mobile menu's links. Switzer does the work: buttons, chips, tabs, prices and short lines. Shantell Sans writes in the margin: notes, details, captions under a picture, what is pencilled under a sticker and the order message, never a heading or a control.",
+        "section": "typography"
+      },
+      {
+        "name": "The Few Words Rule",
+        "body": "The owner finds a wordy page tiring, so a word stays only when it changes what the visitor does next. A page title is one to three words, a button one word, a product one line, a caption two or three words. A count, a status or a help line shows only while it is useful. What the eye gets from the picture, a screen reader still gets in words: full product names, field labels and section names stay in the markup.",
         "section": "typography"
       },
       {
@@ -558,12 +584,12 @@
       },
       {
         "name": "The Journal Page Rule",
-        "body": "What is browsed lies on an ivory dot-grid journal page with 28px corners and the sheets under it: the hero spread, the scrapbook of new pieces, the open collection, the shop shelf, About's sticker sheet, the FAQ page and every empty state. Titles, the statement, the steps, product pages and contact rows lie straight on the desk.",
+        "body": "What is browsed lies on an ivory dot-grid journal page with 28px corners and the sheets under it: the hero spread, the scrapbook of new pieces, the open collection, the shop shelf, About's five stickers, Contact's three notes and every empty state. Titles, product pages and the chat buttons lie straight on the desk.",
         "section": "layout"
       },
       {
         "name": "The 44px Floor Rule",
-        "body": "Every interactive target is at least 44px tall: chips, header and footer links, icon buttons, text links in lists and breadcrumbs, the wishlist heart, option stickers and the pause button. Tabs and bookmarks are 48px; sticker buttons, the search label, the picker label and the tick box are 52px.",
+        "body": "Every interactive target is at least 44px tall: chips, header and footer links, icon buttons, text links, the wishlist heart, option stickers and the pause button. Tabs and bookmarks are 48px; sticker buttons, the search label, the picker label and the tick box are 52px.",
         "section": "layout"
       },
       {
@@ -573,32 +599,37 @@
       },
       {
         "name": "The Stationery Motion Rule",
-        "body": "Motion is something done to paper, never a slide-and-lift reveal: a rubber stamp pressed, washi unrolled, a sticker put down or peeled, a page turned, a highlighter stroke, a pen line drawn. A sticker is put down from 26px above, 7 degrees past its resting tilt at 1.14 times its size, squashed to 0.97 and settled (550ms, ease-out), a beat after the one before. Washi unrolls left to right before it (420ms, 900ms for a wide strip, ease in and out). A product sticker peels on hover or focus (6px up, -2 degrees, 420ms) and a sticker button lifts at a corner (2px up, -1 degree, 220ms); both press flat on tap (120ms). Apart from the corner lift, each plays once, when triggered or first scrolled into view. Under reduced motion every animation and view transition stops and things simply rest in place.",
+        "body": "Motion is something done to paper, never a slide-and-lift reveal: a rubber stamp pressed, washi unrolled, a sticker peeled, pulled off or put down, a page turned, a highlighter stroke, a pen line drawn. Washi unrolls left to right (420ms, 900ms for a wide strip, ease in and out). A scrap, a print or a note is put down from 26px above, 7 degrees short of its resting tilt at 1.14 times its size, squashed to 0.97 and settled (550ms, ease-out), a beat after the one before. A sticker button lifts at a corner (2px up, -1 degree, 220ms) and presses flat on tap (120ms). A saved piece's die-cut flies to the header's heart in a small arc (600ms) and the count is stamped. Apart from the corner lift, each plays once, when triggered or first scrolled into view. Under reduced motion every animation and view transition stops and things simply rest in place.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Peel Rule",
+        "body": "A sticker bends like a sticker. A corner folds over a straight line that starts at the art's own edge, never at the corner of its transparent box, and shows its ivory back, creased at the fold and shaded at the tip. Under the pointer the nearest corner comes up by a fifth of the sticker, on keyboard focus its own corner does, and a press takes it to a quarter. A sticker is put down half peeled, from 46px above at 1.16 times its size and 9 degrees back, and is smoothed flat toward that corner. A loose sticker (the hero, About, a sticker's own page) can be pulled off: it holds on for 52px, pops off at 1.07 times onto the die-cut peel shadow, follows the hand, swings with it up to 16 degrees, and is pressed down where it is let go. On the first page it leaves its outline on the paper, with its name and price in the hand. Let go within 36px of its place it goes home, and turning the page sends every sticker home. A pull never opens the product, a click always does, and a vertical swipe still scrolls the page. Only the sticker's own shape takes the pointer. It moves on springs drawn straight to the elements, and nothing runs while it rests.",
         "section": "elevation"
       },
       {
         "name": "The Rubber Stamp Rule",
-        "body": "Choosing stamps the choice. A tab, a bookmark or a chip is pressed down at 1.08 times and -2.5 degrees, rocks to 0.93 times and 0.8 degrees, then lifts clean (380ms, ease-out). A picker stamps its new value onto the label the same way (1.18 times and -4 degrees, then 0.92 times and 1.5 degrees). The stamp animates the scale and rotate properties, so it adds to whatever transform the piece already has.",
+        "body": "Choosing stamps the choice. A tab, a bookmark or a chip is pressed down at 1.08 times and -2.5 degrees, rocks to 0.93 times and 0.8 degrees, then lifts clean (380ms, ease-out). A picker stamps its new value onto the label the same way (1.18 times and -4 degrees, then 0.92 times and 1.5 degrees). The stamp animates the scale and rotate properties, so it adds to whatever transform the piece already has. The order note is stamped too: Copied, in an ink outline at -8 degrees, lands on it when the message is copied and lifts after 3.2 seconds.",
         "section": "elevation"
       },
       {
         "name": "The Corner Lift Rule",
-        "body": "The one loop. On the hero's open page, every 3.2 seconds one piece lifts a corner (12px up, 1.05 times, 4 degrees back) for 1.1 seconds, as if about to be peeled. It runs only while the journal is on screen, pauses on hover, on keyboard focus and with its visible pause button, and never runs under reduced motion, where the button hides.",
+        "body": "The one loop. On the hero's open page, every 2.6 seconds one sticker lifts its corner by about a quarter for 0.9 seconds, as if about to be peeled, while the duck on the headline breathes (3.4 seconds a breath). It runs only while the journal is on screen, pauses on hover, on keyboard focus and with its visible pause button, and never runs under reduced motion, where the button hides.",
         "section": "elevation"
       },
       {
         "name": "The Ivory Die-Cut Rule",
-        "body": "Whatever is a sticker wears an ivory die-cut edge: product cutouts (the border is in the art); the primary button, the search label, the chosen option sticker, coins, list thumbnails and the current gallery thumbnail (3px); tags, inked chips, dots, the wishlist badge, the logo's umlaut dots, tabs on the desk, bookmarks and the chosen bookmark's ring (2px); and taped prints (5px). Paper and stock are ivory already and need no edge.",
+        "body": "Whatever is a sticker wears an ivory die-cut edge: product cutouts (the border is in the art; the owner's stickers keep the white or yellow border they were drawn with); the primary button, the search label, the chosen option sticker, list thumbnails and the current gallery thumbnail (3px); tags, inked chips, dots, the wishlist badge, the logo's umlaut dots, tabs on the desk, bookmarks and the chosen bookmark's ring (2px); and taped prints (5px). Paper and stock are ivory already and need no edge.",
         "section": "shapes"
       },
       {
         "name": "The Full Highlighter Rule",
-        "body": "Text answers hover and focus with a highlighter: a stroke 1.5em tall runs over the whole text, left to right and line by line (420ms, ease-out). It is ivory on a colored desk, butter on ivory paper and stock, and a 24% ivory wash on the ink back cover. The page you are on stays highlighted. Header links, footer links, product names, list rows and text links all carry it.",
+        "body": "Text answers hover and focus with a highlighter: a stroke 1.5em tall runs over the whole text, left to right and line by line (420ms, ease-out). It is ivory on a colored desk, butter on ivory paper and stock, and a 24% ivory wash on the ink back cover. The page you are on stays highlighted. Header links, footer links, product names and text links all carry it.",
         "section": "components"
       },
       {
         "name": "The Labels, Not Pills Rule",
-        "body": "Choices are paper labels and the search is a sticker. Chips keep 10px corners, the search is always the butter sticker label, and round shapes are kept for coins, dots, icon buttons and holes. Never a pill chip, never a plain boxed search field.",
+        "body": "Choices are paper labels and the search is a sticker. Chips keep 10px corners, the search is always the butter sticker label, and round shapes are kept for dots, icon buttons and holes. Never a pill chip, never a plain boxed search field.",
         "section": "components"
       },
       {
@@ -608,17 +639,18 @@
       },
       {
         "name": "The Product Is the Picture Rule",
-        "body": "The only pictures are the products, drawn in code by the project's art script from the six colors: a main render on its shelf's exact color, a zoomed detail, a styled shot and a die-cut cutout with an ivory border. There is no scenery, no stock photography and no image-model art. Every render stays labeled as a sample until the owner's own photographs replace it.",
+        "body": "The only pictures are the products. The stickers are the owner's own drawings: a main picture on the shelf's exact color and a die-cut cutout. Every other product is drawn in code by the project's art script from the six colors: a main render on its shelf's exact color, a zoomed detail, a styled shot and a die-cut cutout with an ivory border. There is no scenery, no stock photography and no image-model art. Every sample render stays labeled as a sample until the owner's own photographs replace it.",
         "section": "components"
       }
     ],
     "dos": [
       "Do keep the owner's five hexes exactly: Soft Butter Yellow #FFDC95, Dusty Periwinkle #8796B6, Sage Green #C1D3A7, Peach Coral #FFB79F, Warm Ivory #FFFBF2, with Ink #22293A as the only other color.",
       "Do lay each page on one flat desk color chosen by its route, and put what is browsed on an ivory dot-grid journal page with 28px corners and the sheets under it.",
-      "Do show products as die-cut stickers with an ivory border, put down with a press and peeled on hover.",
+      "Do show products as die-cut stickers whose corner curls up under the pointer, and let them be pulled off where nothing is lost by it (the hero, About, a sticker's own page).",
+      "Do cut words before cutting pictures: say it with the product, an object or one movement, and keep the words for screen readers.",
       "Do make ink the one primary sticker in any group, and keep butter for the highlighter and for what is picked or current.",
-      "Do set names in Erode 600, everything you operate in Switzer 400 and 600, and only counts and notes in Shantell Sans.",
-      "Do use the butter sticker label for every search and the sticker-sheet picker for every choice from a list.",
+      "Do set names in Erode 600, everything you operate in Switzer 400 and 600, and only notes, captions and the order message in Shantell Sans.",
+      "Do use the butter sticker label for every search, the sticker-sheet picker for a choice from a list, and bookmarks, tabs or ribbons for shelves.",
       "Do stamp a choice as it is made, and let tape unroll, stickers be put down and pages turn, each once.",
       "Do give every loop a visible pause button, pause it off screen and on hover or focus, and stop all motion under reduced motion.",
       "Do run the full highlighter on every text hover and focus, and keep the current page highlighted.",
@@ -628,13 +660,15 @@
     ],
     "donts": [
       "Don't add a hue, pure white, black or gray, or edit an owner hex; mix tints from the palette and ink in oklab instead.",
-      "Don't add scenery, stock photographs or image-model art; the products, drawn as labeled sample renders, are the imagery.",
+      "Don't add scenery, stock photographs or image-model art; the products are the imagery: the owner's own sticker drawings, and the other products as labeled sample renders drawn in code.",
       "Don't use a pill chip or a plain boxed search field.",
       "Don't use a native dropdown for sorting or for choosing a shelf.",
       "Don't answer a text hover with an underline or a color change alone.",
       "Don't reveal anything with a slide-and-lift (a fade that rises or slides into place); motion is stamp, tape, sticker, page turn, highlighter or pen.",
+      "Don't send a photo with its background through the air; only a die-cut travels.",
       "Don't set Soft Ink on periwinkle (2.8:1); use full Ink there.",
-      "Don't set a name, a heading or a control in the hand.",
+      "Don't set a heading or a control in the hand; a name only where it is written under a sticker.",
+      "Don't explain with a paragraph what a picture or a label already shows, or repeat a word for sighted readers that a screen reader needs once.",
       "Don't use glass, backdrop blur, glow, a black shadow or a hard offset drop shadow; gradients only print paper and shade a turning page.",
       "Don't bring back retired worlds: the kiss-cut sheet's header hang hole and peg-wall packs, Clash Grotesk, painted washes, grain textures, torn paper bands, Gambarino or General Sans.",
       "Don't use a typed glyph or emoji as an icon.",

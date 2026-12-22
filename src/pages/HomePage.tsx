@@ -3,7 +3,6 @@ import { Hero } from '../components/home/Hero.tsx';
 import { Collections } from '../components/home/Collections.tsx';
 import { HowToOrder } from '../components/home/HowToOrder.tsx';
 import { NewArrivals } from '../components/home/NewArrivals.tsx';
-import { SocialBand } from '../components/home/Closing.tsx';
 
 export default function HomePage() {
   useDocumentMeta({});
@@ -13,7 +12,6 @@ export default function HomePage() {
       <NewArrivals />
       <Collections />
       <HowToOrder />
-      <SocialBand />
     </>
   );
 }

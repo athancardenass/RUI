@@ -6,7 +6,7 @@ import { AvailabilityTag } from '../ui/AvailabilityTag.tsx';
 import { WishlistButton } from './WishlistButton.tsx';
 import { shortName } from '../../lib/catalog.ts';
 import { claimPhotoTransition } from '../../lib/viewTransition.ts';
-import { Stick } from '../journal/Stick.tsx';
+import { Peel } from '../journal/Peel.tsx';
 
 interface Props {
   product: Product;
@@ -19,29 +19,16 @@ interface Props {
 
 /** A product as a die-cut sticker, its name and price printed underneath. It is put down as it scrolls into view, and peels on hover. */
 export function ProductCard({ product, eager = false, order = 0, className = '' }: Props) {
-  const imgRef = useRef<HTMLImageElement>(null);
+  const art = useRef<HTMLSpanElement>(null);
   const [first] = product.images;
   const swatches = (product.variants ?? []).filter((v) => v.swatch);
   const href = `/products/${product.slug}`;
 
   return (
     <article className={`peel group relative ${className}`}>
-      <div className="relative aspect-square">
-        {/* The owner's cutouts are cropped tight and fill the cell; the sample renders carry their own margin, so they are set larger. */}
-        <Stick delay={order * 0.07} className="absolute inset-[6%]">
-          <span className="sticker size-full">
-            <img
-              ref={imgRef}
-              src={product.cutout ?? first.src}
-              alt={first.alt}
-              width={800}
-              height={1000}
-              loading={eager ? 'eager' : 'lazy'}
-              decoding="async"
-              className={`size-full object-contain ${product.sample ? 'scale-[1.3]' : ''}`}
-            />
-          </span>
-        </Stick>
+      <div className="relative p-[3%]">
+        {/* The art itself fills the square cell, whatever margin its file has. */}
+        <Peel src={product.cutout ?? first.src} alt={first.alt} eager={eager} arrive={order * 0.07} artRef={art} className="w-full" />
         {product.availability !== 'in-stock' && <AvailabilityTag availability={product.availability} className="absolute left-2 top-2 z-[2]" />}
         <WishlistButton product={product} className="absolute right-1 top-1 z-[2]" />
       </div>
@@ -50,7 +37,7 @@ export function ProductCard({ product, eager = false, order = 0, className = '' 
           <Link
             to={href}
             viewTransition
-            onClick={() => claimPhotoTransition(imgRef.current)}
+            onClick={() => claimPhotoTransition(art.current, product)}
             aria-label={product.name}
             className="swipe no-underline after:absolute after:inset-0 after:z-[1] after:rounded-card"
           >

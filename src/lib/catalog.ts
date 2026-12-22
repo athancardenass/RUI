@@ -13,6 +13,9 @@ export const getCollection = (id: string | undefined) => collections.find((c) =>
 /** The name without its kind ("Apple Cat sticker" becomes "Apple Cat"), for places where the picture says the kind. */
 export const shortName = (p: Product) => p.name.replace(/ (sticker|washi (tape|set)|(acrylic )?keychain)$/, '');
 
+/** Its own page opens with the same die-cut that lies on every other page; any other product's page opens with a photo. */
+export const isSticker = (p: Product) => p.category === 'stickers';
+
 export const isOrderable = (a: Availability) => a !== 'sold-out';
 export const availabilityOf = (p: Product, v?: ProductVariant) => v?.availability ?? p.availability;
 export const priceOf = (p: Product, v?: ProductVariant) => v?.price ?? p.price;

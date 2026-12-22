@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { AnimatePresence, m } from 'motion/react';
 import { collections, getCollection, products } from '../../lib/catalog.ts';
 import { Price } from '../ui/Price.tsx';
-import { Stick } from '../journal/Stick.tsx';
+import { Peel } from '../journal/Peel.tsx';
 
 const TILTS = [-3, 2, 3];
 
@@ -60,7 +60,7 @@ export function Collections() {
           See all
         </Link>
       </div>
-      <div role="tabpanel" id="collection-panel" aria-labelledby={`tab-${c.id}`} className="paper pages relative z-[1]">
+      <div role="tabpanel" id="collection-panel" aria-labelledby={`tab-${c.id}`} className="paper pages relative z-[1] p-3 sm:p-4">
         {/* A swatch of the collection's color glued to the page; its pieces are put down again each time the page turns. */}
         <AnimatePresence mode="wait">
           <m.ul
@@ -70,21 +70,17 @@ export function Collections() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className={`m-3 grid grid-cols-3 items-center gap-[4%] rounded-[1.25rem] px-[5%] py-[6%] sm:m-4 lg:aspect-[12/5] lg:py-[3%] tone-${c.tone}`}
+            className={`grid grid-cols-3 items-center gap-[4%] rounded-[1.25rem] px-[5%] py-[6%] lg:aspect-[12/5] lg:py-[3%] tone-${c.tone}`}
           >
             {items.map((p, i) => (
               <li key={p.slug}>
-                <Stick delay={0.1 + i * 0.1} tilt={TILTS[i % TILTS.length]}>
-                  <Link to={`/products/${p.slug}`} viewTransition className="peel block rounded-card">
-                    <span className="sticker scale-[1.3]">
-                      <img src={p.cutout ?? p.images[0].src} alt="" width={800} height={1000} loading="lazy" className="w-full" />
-                    </span>
-                    <span className="mt-[14%] block text-center font-hand text-xl">
-                      <span className="sr-only">{p.name}, </span>
-                      <Price product={p} />
-                    </span>
-                  </Link>
-                </Stick>
+                <Link to={`/products/${p.slug}`} viewTransition className="peel block rounded-card">
+                  <Peel src={p.cutout ?? p.images[0].src} arrive={0.1 + i * 0.1} tilt={TILTS[i % TILTS.length]} className="w-full" />
+                  <span className="mt-3 block text-center font-hand text-xl">
+                    <span className="sr-only">{p.name}, </span>
+                    <Price product={p} />
+                  </span>
+                </Link>
               </li>
             ))}
           </m.ul>

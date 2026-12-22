@@ -7,6 +7,7 @@ import { Price } from '../ui/Price.tsx';
 import { AVAILABILITY_LABEL } from '../ui/AvailabilityTag.tsx';
 import { WishlistButton } from '../product/WishlistButton.tsx';
 import { Stick } from '../journal/Stick.tsx';
+import { Peel } from '../journal/Peel.tsx';
 import { Tape, type TapePrint } from '../journal/Tape.tsx';
 
 // Scraps are glued down by hand: each at its own tilt, under its own strip of tape.
@@ -19,17 +20,16 @@ const PRINTS: TapePrint[] = ['candy', 'dots', 'check', 'stripes', 'candy'];
  * price, the stock note when there is one, and the heart beside them.
  */
 function Scrap({ product, i }: { product: Product; i: number }) {
-  const img = useRef<HTMLImageElement>(null);
+  const art = useRef<HTMLSpanElement>(null);
   const tone = getCategory(product.category)?.tone ?? 'sage';
   const [first] = product.images;
   return (
     <li className="min-w-0">
       <article className="peel group relative">
         <Stick delay={i * 0.08} tilt={TILT[i % TILT.length]} className="relative">
-          <div className={`grid aspect-square place-items-center rounded-md p-[13%] tone-${tone}`}>
-            <span className="sticker size-full">
-              <img ref={img} src={product.cutout ?? first.src} alt={first.alt} width={800} height={1000} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-contain" />
-            </span>
+          {/* The scrap arrives with its tape; the sticker on it fills about three quarters of it. */}
+          <div className={`grid aspect-square place-items-center rounded-md p-[12%] tone-${tone}`}>
+            <Peel src={product.cutout ?? first.src} alt={first.alt} artRef={art} className="w-full" />
           </div>
           <Tape print={PRINTS[i % PRINTS.length]} delay={0.3 + i * 0.08} className="absolute -top-2.5 left-1/2 h-5 w-[44%] -translate-x-1/2 -rotate-3" />
         </Stick>
@@ -39,7 +39,7 @@ function Scrap({ product, i }: { product: Product; i: number }) {
               <Link
                 to={`/products/${product.slug}`}
                 viewTransition
-                onClick={() => claimPhotoTransition(img.current)}
+                onClick={() => claimPhotoTransition(art.current, product)}
                 aria-label={product.name}
                 className="swipe no-underline after:absolute after:inset-0 after:z-[1] after:rounded-md"
               >
