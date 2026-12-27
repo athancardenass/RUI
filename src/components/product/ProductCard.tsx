@@ -17,7 +17,7 @@ interface Props {
   className?: string;
 }
 
-/** A product as a die-cut sticker, its name and price printed underneath. It is put down as it scrolls into view, and peels on hover. */
+/** A product as a die-cut sticker, its name, price, availability and heart printed underneath. */
 export function ProductCard({ product, eager = false, order = 0, className = '' }: Props) {
   const art = useRef<HTMLSpanElement>(null);
   const [first] = product.images;
@@ -29,24 +29,26 @@ export function ProductCard({ product, eager = false, order = 0, className = '' 
       <div className="relative p-[3%]">
         {/* The art itself fills the square cell, whatever margin its file has. */}
         <Peel src={product.cutout ?? first.src} alt={first.alt} eager={eager} arrive={order * 0.07} artRef={art} className="w-full" />
-        {product.availability !== 'in-stock' && <AvailabilityTag availability={product.availability} className="absolute left-2 top-2 z-[2]" />}
-        <WishlistButton product={product} className="absolute right-1 top-1 z-[2]" />
       </div>
-      <div className="mt-3 flex flex-col gap-1 xl:flex-row xl:items-start xl:justify-between xl:gap-3">
-        <h3 className="min-w-0 text-base leading-snug sm:text-[1.0625rem] xl:text-[1.1875rem]">
-          <Link
-            to={href}
-            viewTransition
-            onClick={() => claimPhotoTransition(art.current, product)}
-            aria-label={product.name}
-            className="swipe no-underline after:absolute after:inset-0 after:z-[1] after:rounded-card"
-          >
-            {shortName(product)}
-          </Link>
-        </h3>
-        <p className="shrink-0 font-semibold xl:pt-0.5">
-          <Price product={product} />
-        </p>
+      <div className="mt-3 flex items-start justify-between gap-1.5 sm:gap-2">
+        <div className="min-w-0">
+          <h3 className="text-[0.9375rem] leading-snug [overflow-wrap:normal] sm:text-[1.0625rem] xl:text-[1.1875rem]">
+            <Link
+              to={href}
+              viewTransition
+              onClick={() => claimPhotoTransition(art.current, product)}
+              aria-label={product.name}
+              className="swipe no-underline after:absolute after:inset-0 after:z-[1] after:rounded-card"
+            >
+              {shortName(product)}
+            </Link>
+          </h3>
+          <p className="font-semibold">
+            <Price product={product} />
+          </p>
+          {product.availability !== 'in-stock' && <AvailabilityTag availability={product.availability} className="mt-2" />}
+        </div>
+        <WishlistButton product={product} className="relative z-[2] -mr-1.5 -mt-1.5 shrink-0" />
       </div>
       {swatches.length > 0 && (
         <p className="mt-2 flex items-center gap-1.5 text-sm">

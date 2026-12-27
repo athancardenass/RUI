@@ -2,25 +2,72 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildOrderMessage, normalizeHandle, orderLinks, productUrl, MESSENGER_URL_LIMIT } from '../src/lib/order.ts';
 
-const line = { name: 'Clover Field washi tape', sku: '005', option: { label: 'Colorway', value: 'Sage' }, url: 'https://rui.test/products/clover-field-washi-tape?v=sage' };
+const line = { name: 'Clover Field washi tape', sku: '005', option: { label: 'Colorway', value: 'Sage' }, price: 120, url: 'https://rui.test/products/clover-field-washi-tape?v=sage' };
 
-test('single order message carries greeting, name, item number, variation and link', () => {
+test('single order message carries greeting, name, item number, price, variation and link', () => {
   const msg = buildOrderMessage([line], 'order', 'Hi RÜI!');
   assert.equal(
     msg,
-    'Hi RÜI! Can I order this, please?\nClover Field washi tape (No. 005)\nColorway: Sage\nhttps://rui.test/products/clover-field-washi-tape?v=sage',
+    'Hi RÜI! Can I order this, please?\nClover Field washi tape (No. 005), ₱120\nColorway: Sage\nhttps://rui.test/products/clover-field-washi-tape?v=sage',
   );
 });
 
-test('several pieces keep their numbers and the question speaks in the plural', () => {
-  const msg = buildOrderMessage([{ ...line, option: undefined }, { name: 'Cloud Puff keychain', sku: '013', url: 'https://rui.test/products/cloud-puff-keychain' }], 'order', 'Hi!');
-  assert.match(msg, /^Hi! Can I order these, please\?\n1\. Clover Field washi tape \(No\. 005\)\n/);
-  assert.match(msg, /\n2\. Cloud Puff keychain \(No\. 013\)\nhttps:\/\/rui\.test\/products\/cloud-puff-keychain$/);
+test('single line shows quantity only when above 1 and adds Bundle and Total when discounted', () => {
+  const msg = buildOrderMessage(
+    [{ name: 'Ducky sticker', sku: '024', qty: 3, price: 75, url: 'https://rui.test/products/ducky-sticker' }],
+    'order',
+    'Hi RÜI!',
+    { saving: 10, total: 65 },
+  );
+  assert.equal(
+    msg,
+    'Hi RÜI! Can I order this, please?\nDucky sticker × 3 (No. 024), ₱75\nhttps://rui.test/products/ducky-sticker\nBundle: −₱10\nTotal: ₱65',
+  );
+});
+
+test('several pieces format with Bundle and Total and omit product links', () => {
+  const msg = buildOrderMessage(
+    [
+      { name: 'Ducky sticker', sku: '024', qty: 2, price: 50, url: 'https://rui.test/products/ducky-sticker' },
+      { name: 'Apple Cat sticker', sku: '021', qty: 1, price: 25, url: 'https://rui.test/products/apple-cat-sticker' },
+    ],
+    'order',
+    'Hi RÜI!',
+    { saving: 10, total: 65 },
+  );
+  assert.equal(
+    msg,
+    'Hi RÜI! Can I order these, please?\n1. Ducky sticker × 2 (No. 024), ₱50\n2. Apple Cat sticker (No. 021), ₱25\nBundle: −₱10\nTotal: ₱65',
+  );
+  assert.ok(!msg.includes('https://'), 'several pieces leave out product links');
   assert.ok(!msg.includes('\n\n'), 'no blank lines');
 });
 
-test('restock and pre-order intents change the wording', () => {
-  assert.match(buildOrderMessage([line], 'restock', 'Hi'), /^Hi Will this be back in stock\?\n/);
+test('several pieces omit Bundle line when saving is 0', () => {
+  const msg = buildOrderMessage(
+    [
+      { name: 'Clover Field washi tape', sku: '005', price: 120, url: 'https://rui.test/products/clover-field-washi-tape' },
+      { name: 'Cloud Puff keychain', sku: '013', price: 160, url: 'https://rui.test/products/cloud-puff-keychain' },
+    ],
+    'order',
+    'Hi!',
+    { saving: 0, total: 280 },
+  );
+  assert.equal(
+    msg,
+    'Hi! Can I order these, please?\n1. Clover Field washi tape (No. 005), ₱120\n2. Cloud Puff keychain (No. 013), ₱160\nTotal: ₱280',
+  );
+});
+
+test('restock and pre-order intents change the wording and restock omits prices and total', () => {
+  assert.equal(
+    buildOrderMessage([line], 'restock', 'Hi', { saving: 10, total: 110 }),
+    'Hi Will this be back in stock?\nClover Field washi tape (No. 005)\nColorway: Sage\nhttps://rui.test/products/clover-field-washi-tape?v=sage',
+  );
+  assert.equal(
+    buildOrderMessage([line, { name: 'Cloud Puff keychain', sku: '013', price: 160, url: 'https://rui.test/products/cloud-puff-keychain' }], 'restock', 'Hi', { saving: 0, total: 280 }),
+    'Hi Will these be back in stock?\n1. Clover Field washi tape (No. 005)\nColorway: Sage\n2. Cloud Puff keychain (No. 013)',
+  );
   assert.match(buildOrderMessage([line], 'preorder', 'Hi'), /^Hi Can I pre-order this, please\?\n/);
   assert.match(buildOrderMessage([line, line], 'preorder', 'Hi'), /^Hi Can I pre-order these, please\?\n/);
 });

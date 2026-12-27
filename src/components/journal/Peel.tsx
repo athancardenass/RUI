@@ -21,6 +21,8 @@ interface Props {
   loose?: boolean;
   /** Changing this number puts a loose sticker back. */
   home?: number;
+  /** Called when a loose sticker is dropped after pulling; returning true puts the sticker back at home. */
+  onDrop?: (clientX: number, clientY: number) => boolean;
   /** The element that grows into the product page. */
   artRef?: Ref<HTMLSpanElement>;
   /** Left on the page where the sticker was, when it is pulled off: its outline in the cut color, with this written in the hand. */
@@ -113,7 +115,7 @@ interface Hands {
  * straight to the elements (no state), and nothing runs while it rests. Under reduced motion it is a
  * plain picture at its tilt.
  */
-export function Peel({ src, alt = '', eager = false, tilt = 0, corner = [0.7, -0.7], snug = false, arrive, lifted = false, loose = false, home = 0, artRef, under, className = '' }: Props) {
+export function Peel({ src, alt = '', eager = false, tilt = 0, corner = [0.7, -0.7], snug = false, arrive, lifted = false, loose = false, home = 0, onDrop, artRef, under, className = '' }: Props) {
   const reduce = useReducedMotion() ?? false;
   const [, measured] = useState(0);
   const meas = cache.get(src);
@@ -125,8 +127,8 @@ export function Peel({ src, alt = '', eager = false, tilt = 0, corner = [0.7, -0
   const hands = useRef<Hands | null>(null);
   const arrived = useRef(false);
   // What the running engine reads each time: the latest props, without restarting it.
-  const live = useRef({ src, tilt, corner, lifted });
-  live.current = { src, tilt, corner, lifted };
+  const live = useRef({ src, tilt, corner, lifted, onDrop });
+  live.current = { src, tilt, corner, lifted, onDrop };
   const wants = !reduce && arrive !== undefined;
 
   const read = useCallback(() => {
@@ -335,11 +337,27 @@ export function Peel({ src, alt = '', eager = false, tilt = 0, corner = [0.7, -0
       }
       wake();
     };
-    const up = () => {
+    const up = (e: PointerEvent) => {
       const h = held;
       if (!h) return;
       held = null;
       if (h.off) {
+        if (e.type === 'pointerup' && live.current.onDrop?.(e.clientX, e.clientY)) {
+          S.x.v = 0;
+          S.x.t = 0;
+          S.y.v = 0;
+          S.y.t = 0;
+          tilted = live.current.tilt;
+          S.r.v = tilted;
+          S.r.t = tilted;
+          S.z.v = 1;
+          S.z.t = 1;
+          hover = false;
+          pressed = false;
+          bd.removeAttribute('data-up');
+          hands.current?.arrive();
+          return;
+        }
         // Home when it is let go close to it; else pressed down where it is, never far off its desk.
         const near = Math.hypot(S.x.t, S.y.t) < 36;
         const desk = (el.closest('[data-desk]') ?? document.documentElement).getBoundingClientRect();

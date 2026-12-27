@@ -8,14 +8,13 @@ import { Tape } from '../journal/Tape.tsx';
 
 // A hand-placed sheet: stickers sit on one grid, each a degree or two off straight.
 const TILTS = [-2, 1, -1, 2, 1];
-// Five pieces on a six-column grid: three small ones, then the two long ones. On a phone the small ones
-// pair up, the third sits centered under them and each long one takes a row.
+// Five pieces on a six-column grid: three small ones, then the two long ones, packed 3 + 2 on phones too.
 const CELLS = [
-  'col-span-3 sm:col-span-2',
-  'col-span-3 sm:col-span-2',
-  'col-span-4 col-start-2 sm:col-span-2 sm:col-start-auto',
-  'col-span-6 sm:col-span-3',
-  'col-span-6 sm:col-span-3',
+  'col-span-2',
+  'col-span-2',
+  'col-span-2',
+  'col-span-3',
+  'col-span-3',
 ];
 
 function Piece({ product, order, tilt, className }: { product: Product; order: number; tilt: number; className: string }) {
@@ -33,9 +32,9 @@ function Piece({ product, order, tilt, className }: { product: Product; order: n
 export function StickerSheet({ slugs, label, className = '' }: { slugs: string[]; label: string; className?: string }) {
   const items = slugs.map((s) => getProduct(s)).filter((p): p is Product => Boolean(p));
   return (
-    <div className={`paper pages relative px-[clamp(1.25rem,6vw,5rem)] pb-[clamp(1.75rem,5vw,4rem)] pt-[clamp(2rem,5vw,4rem)] ${className}`}>
+    <div className={`paper pages relative px-4 pb-5 pt-6 sm:px-[clamp(1.25rem,6vw,5rem)] sm:pb-[clamp(1.75rem,5vw,4rem)] sm:pt-[clamp(2rem,5vw,4rem)] ${className}`}>
       <Tape print="candy" className="absolute -top-3 right-[12%] h-6 w-28 rotate-2" />
-      <ul aria-label={label} className="grid grid-cols-6 gap-x-[clamp(1rem,4vw,3.5rem)] gap-y-[clamp(1.25rem,3.5vw,3rem)]">
+      <ul aria-label={label} className="grid grid-cols-6 gap-x-3 gap-y-4 sm:gap-x-[clamp(1rem,4vw,3.5rem)] sm:gap-y-[clamp(1.25rem,3.5vw,3rem)]">
         {items.map((p, i) => (
           <Piece key={p.slug} product={p} order={i} tilt={TILTS[i % TILTS.length]} className={CELLS[i % CELLS.length]} />
         ))}

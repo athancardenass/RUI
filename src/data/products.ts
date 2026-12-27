@@ -1,4 +1,5 @@
 import type { Product, ProductDetail, ProductImage } from '../types/catalog.ts';
+import { formatPrice } from '../lib/format.ts';
 
 /**
  * RÜI product catalog. The stickers are real: the owner's drawings, names and prices.
@@ -17,9 +18,19 @@ const shot = (slug: string, file: string, alt: string, ext = 'svg'): ProductImag
 });
 const cutout = (slug: string, ext = 'svg') => `/images/products/${slug}/cutout.${ext}`;
 
+/** Single-sticker bundle tiers: quantity -> total price in whole currency units. */
+export const STICKER_TIERS = { 1: 25, 2: 45, 3: 65 } as const satisfies Record<number, number>;
+
 /** Shared by every die-cut sticker, so the bundle price is edited once. */
 const STICKER_DETAILS: ProductDetail[] = [
-  { label: 'Bundle', value: '2 for ₱45 · 3 for ₱65' },
+  {
+    label: 'Bundle',
+    value: Object.entries(STICKER_TIERS)
+      .filter(([qty]) => Number(qty) > 1)
+      .sort(([a], [b]) => Number(a) - Number(b))
+      .map(([qty, price]) => `${qty} for ${formatPrice(price)}`)
+      .join(' · '),
+  },
 ];
 
 export const products: Product[] = [

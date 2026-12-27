@@ -1,4 +1,5 @@
-// Order messages and social links. Pure functions: no config or DOM access, so they are easy to test.
+// Order messages and social links. Pure functions without DOM access, so they are easy to test.
+import { formatPrice } from './format.ts';
 
 export type OrderIntent = 'order' | 'preorder' | 'restock';
 export type Platform = 'messenger' | 'instagram' | 'facebook';
@@ -8,7 +9,19 @@ export interface OrderLine {
   sku: string;
   /** The chosen variation, e.g. { label: 'Colorway', value: 'Sage' }. */
   option?: { label: string; value: string };
+  /** Quantity of this line (shown when above 1). */
+  qty?: number;
+  /** Line price in pesos before any bundle saving. */
+  price?: number;
+  /** True when the price is the lowest across differing variants. */
+  from?: boolean;
   url: string;
+}
+
+export interface OrderTotals {
+  saving?: number;
+  total?: number;
+  from?: boolean;
 }
 
 export interface SocialHandles {
@@ -33,14 +46,28 @@ const ASK: Record<OrderIntent, [string, string]> = {
   restock: ['Will this be back in stock?', 'Will these be back in stock?'],
 };
 
-export function buildOrderMessage(lines: OrderLine[], intent: OrderIntent, greeting: string): string {
+export function buildOrderMessage(lines: OrderLine[], intent: OrderIntent, greeting: string, totals?: OrderTotals): string {
   const many = lines.length > 1;
-  const items = lines.map((l, i) =>
-    [`${many ? `${i + 1}. ` : ''}${l.name} (No. ${l.sku})`, l.option ? `${l.option.label}: ${l.option.value}` : '', l.url]
+  const priced = intent !== 'restock';
+  const items = lines.map((l, i) => {
+    const prefix = many ? `${i + 1}. ` : '';
+    const qty = l.qty && l.qty > 1 ? ` × ${l.qty}` : '';
+    const cost = priced && l.price !== undefined ? `, ${l.from ? 'from ' : ''}${formatPrice(l.price)}` : '';
+    return [`${prefix}${l.name}${qty} (No. ${l.sku})${cost}`, l.option ? `${l.option.label}: ${l.option.value}` : '', many ? '' : l.url]
       .filter(Boolean)
-      .join('\n'),
-  );
-  return [`${greeting} ${ASK[intent][many ? 1 : 0]}`, ...items].join('\n');
+      .join('\n');
+  });
+
+  const footer: string[] = [];
+  if (priced && totals) {
+    const saving = totals.saving ?? 0;
+    if (saving > 0) footer.push(`Bundle: −${formatPrice(saving)}`);
+    if (totals.total !== undefined && (many || saving > 0)) {
+      footer.push(`Total: ${totals.from ? 'from ' : ''}${formatPrice(totals.total)}`);
+    }
+  }
+
+  return [`${greeting} ${ASK[intent][many ? 1 : 0]}`, ...items, ...footer].join('\n');
 }
 
 /**

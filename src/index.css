@@ -153,6 +153,9 @@
     scrollbar-color: var(--color-ink) var(--liner);
     -webkit-text-size-adjust: 100%;
   }
+  html[data-order-bar] {
+    scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+  }
   body {
     margin: 0;
     background-color: var(--liner);
@@ -691,7 +694,8 @@
   /* A loose sticker takes the pointer with its own shape only: not with the empty corners of its box, nor with the
      place it left. */
   .peel-loose,
-  a:has(> .peel-loose) {
+  a:has(> .peel-loose),
+  button:has(> .peel-loose) {
     pointer-events: none;
   }
   /* A little larger than the picture, because the outline runs through the middle of the edge. */

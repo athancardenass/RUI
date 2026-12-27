@@ -21,10 +21,10 @@ npm run art        # regenerate the sample artwork (only while using sample art)
 
 | Page | Path | What it does |
 | --- | --- | --- |
-| Home | `/` | An open journal: its stickers can be pulled off and stuck anywhere, its bookmarks turn the page to each shelf. Then new pieces, collections and how to order |
+| Home | `/` | An open journal: its stickers can be pulled off and stuck anywhere, its bookmarks turn the page to each shelf. Then the interactive sticker envelope ("Pick three"), new pieces, collections and how to order |
 | Shop | `/shop`, `/shop/<category>` | Shelf tabs, a sticker-label search, a sticker-sheet sort, in stock only, collection filter (`?collection=`) |
 | Product | `/products/<slug>` | Photos, variations (`?v=`), price, availability, order slip, wishlist, related pieces |
-| Wishlist | `/wishlist` | Saved pieces, kept in the browser, and one message to order all of them |
+| Wishlist | `/wishlist` | Saved pieces with quantities (1–20), automatic sticker bundle pricing and one message to order all orderable items (or ask for restock if all are sold out) |
 | About | `/about` | The five stickers and one line about the shop (sample copy) |
 | Contact | `/contact` | The three chat apps and three short notes: order, pay, delivery |
 
@@ -32,14 +32,14 @@ Search, sort and filters live in the URL, so any result can be shared as a link.
 
 ## How ordering works
 
-1. The customer picks a variation on a product page. The order slip writes a message with the product name, item number, variation and a link back to that exact variation.
+1. The customer picks a variation on a product page, sets quantities on the wishlist, or packs up to three stickers into the home page's sticker envelope. The order slip writes a message with product names, quantities (`× qty`), item numbers, prices in pesos, any sticker bundle discount (`2 for ₱45 · 3 for ₱65`, designs mixed), and total. Single-item messages keep a link back to that piece (truncated visually on one line in the slip, copied in full); multi-item messages omit links. On phones, a fixed order strip keeps the total and Messenger button within reach while the slip's button is below the viewport.
 2. They tap a platform:
    - **Messenger** opens `https://m.me/<page>?text=<message>`, the link format Meta documents for prefilled messages. The message is also copied to the clipboard.
    - **Instagram** opens `https://ig.me/m/<username>` (Meta's DM link). Instagram has no documented way to prefill a message, so the site copies it to the clipboard and tells the customer to paste it.
    - **Facebook** opens the Page. The message is copied for the customer to paste into Message.
 3. The owner confirms stock, total, payment and delivery in the chat.
 
-Sold-out pieces turn the slip into a restock question; pre-order pieces into a pre-order message. The wishlist page sends every saved piece in one message.
+Sold-out pieces turn a product slip into a restock question (with no prices or totals); on the wishlist, sold-out pieces are omitted from order lines and totals unless every saved piece is sold out, in which case all of them are asked about as a restock. Pre-order pieces turn into a pre-order message.
 
 ## Project structure
 

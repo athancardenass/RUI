@@ -50,16 +50,18 @@ function ProductView({ product, variantId, onVariant }: { product: Product; vari
   const related = relatedProducts(product, 4);
   const intent: OrderIntent = availability === 'sold-out' ? 'restock' : availability === 'preorder' ? 'preorder' : 'order';
 
+  const price = priceOf(product, variant);
   const lines = useMemo<OrderLine[]>(
     () => [
       {
         name: product.name,
         sku: product.sku,
         option: variant ? { label: product.variantLabel ?? 'Option', value: variant.name } : undefined,
+        price,
         url: productUrl(window.location.origin, product.slug, variant?.id),
       },
     ],
-    [product, variant],
+    [product, variant, price],
   );
 
   const schema = {
@@ -110,11 +112,19 @@ function ProductView({ product, variantId, onVariant }: { product: Product; vari
             </div>
             <p className="mt-4 max-w-[52ch] text-lead">{product.summary}</p>
             {/* The details as one line of handwriting: the values only, the labels are for screen readers. */}
-            <dl className="mt-3 flex flex-wrap font-hand text-xl [&>div+div]:before:mx-2 [&>div+div]:before:content-['·']">
+            <dl className="mt-2 flex flex-wrap items-center font-hand text-xl [&>div+div]:before:mx-2 [&>div+div]:before:content-['·']">
               {product.details.map((d) => (
-                <div key={d.label} className="flex">
+                <div key={d.label} className="flex items-center">
                   <dt className="sr-only">{d.label}</dt>
-                  <dd>{d.value}</dd>
+                  <dd>
+                    {isSticker(product) && d.label === 'Bundle' ? (
+                      <Link to="/#envelope" viewTransition className="text-link inline-flex min-h-11 items-center font-normal">
+                        {d.value}
+                      </Link>
+                    ) : (
+                      d.value
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>

@@ -15,7 +15,7 @@ import { Arrow } from '../journal/Scribble.tsx';
 import { SpineRings, TopRings } from '../journal/Rings.tsx';
 
 // A page turn eases in and out, so the reader sees the page lift, travel and land.
-const TURN = [0.65, 0, 0.35, 1] as const;
+export const TURN = [0.65, 0, 0.35, 1] as const;
 
 interface Placed {
   product: Product;

@@ -14,6 +14,7 @@ Everything below is a placeholder or sample in the preview build. Replace each i
 ## 2. Catalog (required)
 
 - [x] Stickers: five real designs, with the owner's drawings, names and prices (2026-12-22).
+- [ ] Stickers: confirm with the owner that different designs can be mixed in the `2 for ₱45` and `3 for ₱65` deals.
 - [ ] Stickers: add size and material to `STICKER_DETAILS` in `src/data/products.ts`, and confirm the Star Egg name and stock.
 - [ ] `src/data/products.ts`: real products, names, one-line summaries, details and item numbers. Every entry marked `sample: true` is sample data.
 - [ ] Real prices. All current prices on the `sample: true` entries are invented placeholders.

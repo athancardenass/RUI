@@ -36,8 +36,8 @@ A small studio's catalog where every product page ends in a ready-to-send order 
 
 - Pages: Home, Shop, Product Details, Wishlist, About, Contact.
 - Catalog: Stickers (the brief said sticker sheets; the shop sells single die-cut stickers), Washi Tapes, Keychains, Other stationery. Must grow to more categories and products from one data file.
-- Search, category filter, sort, availability indicators, variations, related products, featured products.
-- Wishlist stored in the browser (localStorage), per device, no account.
+- Search, category filter, sort, availability indicators, variations, related products, featured products, sticker bundle pricing (`2 for ₱45 · 3 for ₱65`, derived from `STICKER_TIERS`) and an interactive home sticker envelope picker (`Pick three`).
+- Wishlist stored in the browser (localStorage), per device, no account, with per-piece quantities (`1–20`), bundle totals and sold-out filtering.
 - Ordering links (verified against Meta docs, 2026-11-11):
   - Messenger `https://m.me/<page>?text=<message>` supports a prefilled message.
   - Instagram `https://ig.me/m/<username>` opens a DM but has no documented prefill, so the site copies the message to the clipboard first.

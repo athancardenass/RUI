@@ -38,15 +38,15 @@ export default function ContactPage() {
       <PageBanner title="Say hi" />
 
       <section aria-label="Message us" className="page">
-        <ul className="grid gap-5 sm:grid-cols-3 sm:gap-6">
+        <ul className="grid gap-3 sm:grid-cols-3 sm:gap-6">
           {channels.map((c) => {
             const Icon = PLATFORM_ICON[c.key];
             return (
               <li key={c.key}>
-                <a href={c.href} target="_blank" rel="noopener noreferrer" className={`btn w-full flex-col gap-2 py-8 sm:min-h-48 ${c.primary ? 'btn-primary' : ''}`}>
-                  <Icon width={34} height={34} />
-                  <span className="font-display text-[1.625rem] leading-tight">{PLATFORM_NAME[c.key]}</span>
-                  {handle(c.key) && <span className="text-base font-normal">{handle(c.key)}</span>}
+                <a href={c.href} target="_blank" rel="noopener noreferrer" className={`btn min-h-16 w-full justify-start gap-3.5 px-5 py-3 sm:min-h-48 sm:flex-col sm:justify-center sm:gap-2 sm:py-8 ${c.primary ? 'btn-primary' : ''}`}>
+                  <Icon className="size-6 shrink-0 sm:size-[34px]" />
+                  <span className="font-display text-[1.375rem] leading-tight sm:text-[1.625rem]">{PLATFORM_NAME[c.key]}</span>
+                  {handle(c.key) && <span className="ml-auto text-sm font-normal sm:ml-0 sm:text-base">{handle(c.key)}</span>}
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
@@ -87,18 +87,20 @@ export default function ContactPage() {
         <h2 id="good-title" className="sr-only">
           Good to know
         </h2>
-        <div className="paper pages relative px-[clamp(1.25rem,4vw,3.5rem)] py-[clamp(2rem,4vw,3.5rem)]">
+        <div className="paper pages relative px-4 py-6 sm:px-[clamp(1.25rem,4vw,3.5rem)] sm:py-[clamp(2rem,4vw,3.5rem)]">
           <Tape print="stripes" className="absolute -top-3.5 left-[calc(34%-4rem)] h-7 w-32 -rotate-3 max-sm:hidden" />
-          <ul className="grid gap-8 sm:grid-cols-3 sm:gap-[clamp(1.25rem,3vw,2.5rem)]">
+          <ul className="grid gap-5 sm:grid-cols-3 sm:gap-[clamp(1.25rem,3vw,2.5rem)]">
             {NOTES.map(({ icon: Icon, title, line, tone, tilt, print }, i) => (
               <li key={title}>
                 <Stick delay={i * 0.08} tilt={tilt} className="relative">
-                  <div className={`flex flex-col justify-center gap-3 rounded-md p-7 sm:aspect-square tone-${tone}`}>
-                    <Icon size={44} strokeWidth={1.75} aria-hidden="true" />
-                    <h3 className="mt-2 font-display text-[clamp(1.75rem,1.2vw+1.25rem,2.25rem)] leading-tight">{title}</h3>
-                    <p className="max-w-[18ch] text-lg">{line}</p>
+                  <div className={`flex items-center gap-4 rounded-md px-5 py-4 sm:aspect-square sm:flex-col sm:items-stretch sm:justify-center sm:gap-3 sm:p-7 tone-${tone}`}>
+                    <Icon strokeWidth={1.75} aria-hidden="true" className="size-8 shrink-0 sm:size-11" />
+                    <div className="min-w-0">
+                      <h3 className="text-title sm:mt-2 sm:text-[clamp(1.75rem,1.2vw+1.25rem,2.25rem)]">{title}</h3>
+                      <p className="mt-0.5 text-base sm:mt-3 sm:max-w-[18ch] sm:text-lg">{line}</p>
+                    </div>
                   </div>
-                  <Tape print={print} delay={0.3 + i * 0.08} className="absolute -top-2.5 left-1/2 h-5 w-[44%] -translate-x-1/2 -rotate-3" />
+                  <Tape print={print} delay={0.3 + i * 0.08} className="absolute -top-2.5 left-1/2 h-5 w-24 -translate-x-1/2 -rotate-3 sm:w-[44%]" />
                 </Stick>
               </li>
             ))}

@@ -1,62 +1,111 @@
-import { Fragment, useEffect, useId, useMemo, useState } from 'react';
+import { Fragment, useEffect, useId, useRef, useState } from 'react';
 import { AnimatePresence, m } from 'motion/react';
 import { Copy } from 'lucide-react';
 import { site } from '../../config/site.ts';
-import { buildOrderMessage, orderLinks, type OrderIntent, type OrderLine, type Platform, type PlatformLink } from '../../lib/order.ts';
-import { copyText } from '../../lib/clipboard.ts';
+import type { OrderIntent, OrderLine } from '../../lib/order.ts';
+import { formatPrice } from '../../lib/format.ts';
+import { useMediaQuery } from '../../hooks/useMediaQuery.ts';
 import { PLATFORM_ICON, PLATFORM_NAME } from '../ui/BrandIcons.tsx';
 import { Tape } from '../journal/Tape.tsx';
+import { PLATFORMS, useOrderSlip } from './useOrderSlip.ts';
+
+export interface SlipTotals {
+  subtotal: number;
+  saving: number;
+  total: number;
+  from?: boolean;
+}
 
 interface Props {
   lines: OrderLine[];
   intent: OrderIntent;
-}
-
-const PLATFORMS: Platform[] = ['messenger', 'instagram', 'facebook'];
-
-const NO_COPY = 'Couldn’t copy. Select the message and copy it.';
-
-function statusFor(link: PlatformLink, copied: boolean): string {
-  if (!copied) return NO_COPY;
-  if (!link.connected) return `Copied. Our ${PLATFORM_NAME[link.platform]} isn’t connected yet.`;
-  if (link.prefilled) return 'Opening Messenger. It’s filled in.';
-  if (link.platform === 'facebook') return 'Copied. On our Page, tap Message and paste.';
-  return 'Copied. Paste it in the chat.';
+  /** Shown in the slip header and used for the Bundle/Total message lines when present. */
+  totals?: SlipTotals;
 }
 
 const TITLE: Record<OrderIntent, string> = { order: 'Order', preorder: 'Pre-order', restock: 'Ask for a restock' };
+const URL_LINE = /^https?:\/\//;
 
-/** The order note, taped to the desk: the chat apps, the message in the hand, and the small print. */
-export function OrderSlip({ lines, intent }: Props) {
+/** The order note, taped to the desk: the chat apps, the message in the hand, the small print and a mobile bar when below the fold. */
+export function OrderSlip({ lines, intent, totals }: Props) {
   const id = useId();
-  const message = useMemo(() => buildOrderMessage(lines, intent, site.orderGreeting), [lines, intent]);
-  const links = useMemo(() => orderLinks(site.social, message), [message]);
-  const [status, setStatus] = useState('');
+  const { message, links, status, stamp, offline, copy } = useOrderSlip(lines, intent, totals);
   const options = new Set(lines.flatMap((l) => (l.option ? [`${l.option.label}: ${l.option.value}`] : [])));
-  const offline = PLATFORMS.some((p) => !links[p].connected);
+  const lg = useMediaQuery('(min-width: 64rem)');
+  const messengerRef = useRef<HTMLAnchorElement>(null);
+  const [belowFold, setBelowFold] = useState(false);
 
-  // The stamp lands on the note when the message is copied, and lifts when the message changes or after a while.
-  const [stamp, setStamp] = useState(0);
-  useEffect(() => setStamp(0), [message]);
+  const showBar = !lg && belowFold && lines.length > 0;
+  const priced = intent !== 'restock';
+  const pieceCount = lines.reduce((sum, l) => sum + (l.qty ?? 1), 0);
+  const lineSum = lines.reduce((sum, l) => sum + (l.price ?? 0), 0);
+  const barTotal = totals?.total ?? lineSum;
+  const barFrom = totals?.from ?? lines.some((l) => l.from);
+
+  // Track whether the slip's Messenger button sits below the viewport on phones; stays gone once scrolled past.
   useEffect(() => {
-    if (!stamp) return;
-    const t = window.setTimeout(() => setStamp(0), 3200);
-    return () => window.clearTimeout(t);
-  }, [stamp]);
+    if (lg) {
+      setBelowFold(false);
+      return;
+    }
+    const el = messengerRef.current;
+    if (!el) return;
 
-  async function copy(link?: PlatformLink) {
-    const ok = await copyText(message);
-    setStatus(link ? statusFor(link, ok) : ok ? 'Copied.' : NO_COPY);
-    if (ok) setStamp((n) => n + 1);
-  }
+    const check = () => {
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 && r.height === 0) {
+        setBelowFold(false);
+        return;
+      }
+      setBelowFold(r.top >= window.innerHeight - 4);
+    };
+
+    check();
+    const io = new IntersectionObserver(check, { threshold: 0 });
+    io.observe(el);
+    const ro = new ResizeObserver(check);
+    ro.observe(document.body);
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check, { passive: true });
+    return () => {
+      io.disconnect();
+      ro.disconnect();
+      window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
+    };
+  }, [lg, lines.length, message]);
+
+  // Keep focused elements clear of the fixed bottom bar while it is visible.
+  useEffect(() => {
+    document.documentElement.toggleAttribute('data-order-bar', showBar);
+    return () => document.documentElement.removeAttribute('data-order-bar');
+  }, [showBar]);
+
+  const MessengerIcon = PLATFORM_ICON.messenger;
 
   return (
     <section aria-labelledby={`${id}-title`}>
       <div className="stock @container relative px-5 py-6 sm:px-7 sm:py-7">
         <Tape print="candy" className="absolute -top-3 left-8 h-6 w-24 -rotate-3" />
-        <h2 id={`${id}-title`} className="font-display text-[1.75rem] leading-tight">
-          {TITLE[intent]}
-        </h2>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+          <h2 id={`${id}-title`} className="font-display text-[1.75rem] leading-tight">
+            {TITLE[intent]}
+          </h2>
+          {priced && totals && totals.total > 0 && (
+            <p className="flex items-baseline gap-2">
+              <span className="num text-xl font-semibold">
+                <span className="sr-only">Total </span>
+                {totals.from ? `From ${formatPrice(totals.total)}` : formatPrice(totals.total)}
+              </span>
+              {totals.saving > 0 && (
+                <del className="num text-base text-ink-2">
+                  <span className="sr-only">Before bundle </span>
+                  {totals.from ? `From ${formatPrice(totals.subtotal)}` : formatPrice(totals.subtotal)}
+                </del>
+              )}
+            </p>
+          )}
+        </div>
 
         {/* Sized by the slip's own width: Messenger full width, the other two side by side when they fit. */}
         <ul className="mt-5 grid gap-3 @min-[20rem]:grid-cols-2">
@@ -66,6 +115,7 @@ export function OrderSlip({ lines, intent }: Props) {
             return (
               <li key={p} className={p === 'messenger' ? '@min-[20rem]:col-span-2' : ''}>
                 <a
+                  ref={p === 'messenger' ? messengerRef : undefined}
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -107,6 +157,10 @@ export function OrderSlip({ lines, intent }: Props) {
                   </AnimatePresence>
                   {'\n'}
                 </Fragment>
+              ) : URL_LINE.test(line) ? (
+                <span key={i} className="block truncate">
+                  {line}
+                </span>
               ) : (
                 <span key={i}>
                   {line}
@@ -142,6 +196,37 @@ export function OrderSlip({ lines, intent }: Props) {
           {site.demoMode && offline && <p>Preview: the chats aren’t connected yet.</p>}
         </div>
       </div>
+
+      {/* Fixed bottom bar on phones while the real Messenger button is still below the viewport. */}
+      {showBar && (
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-rule bg-ivory text-ink shadow-card lg:hidden">
+          <div className="page flex items-center justify-between gap-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+            <div className="min-w-0">
+              {priced && barTotal > 0 ? (
+                <p className="flex flex-wrap items-baseline gap-x-2">
+                  <span className="num text-lg font-semibold leading-tight">
+                    {barFrom ? `From ${formatPrice(barTotal)}` : formatPrice(barTotal)}
+                  </span>
+                  {pieceCount > 1 && <span className="num text-sm text-ink-2">{pieceCount} pieces</span>}
+                </p>
+              ) : (
+                <p className="font-display text-lg leading-tight">{TITLE[intent]}</p>
+              )}
+            </div>
+            <a
+              href={links.messenger.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => void copy(links.messenger)}
+              className="btn btn-primary shrink-0"
+            >
+              <MessengerIcon />
+              {PLATFORM_NAME.messenger}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
