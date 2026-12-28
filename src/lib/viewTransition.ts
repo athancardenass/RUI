@@ -1,5 +1,4 @@
 import type { Product } from '../types/catalog.ts';
-import { isSticker } from './catalog.ts';
 
 // A tapped sticker grows into the same sticker on its own page: both carry the "product-photo" name while the
 // page changes. One element at a time may carry it, or the browser skips the transition.
@@ -16,13 +15,13 @@ function name(el: HTMLElement | null) {
   el.classList.add(CLASS);
 }
 
-/** Called right before the page changes. Any other product's page opens with a photo, so there the page only turns. */
-export function claimPhotoTransition(el: HTMLElement | null, product: Product) {
-  flying = el !== null && isSticker(product);
+/** Called right before the page changes to a sticker's page. */
+export function claimPhotoTransition(el: HTMLElement | null, _product?: Product) {
+  flying = el !== null;
   name(flying ? el : null);
 }
 
-/** The sticker on the product page: takes the name when one is on its way, and gives it back once it lies there, so it turns away with its page later. */
+/** The sticker on the product page: takes the name when one is on its way, then releases it. */
 export function landPhotoTransition(el: HTMLElement | null) {
   if (!el || !flying) return;
   flying = false;

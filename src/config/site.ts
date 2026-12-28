@@ -8,16 +8,15 @@ export const site = {
   name: 'RÜI',
   /** Plain-ASCII spelling, used where the umlaut may not survive (file names, handles). */
   asciiName: 'RUI',
-  tagline: 'Little paper things for dreamy days.',
-  description:
-    'RÜI is a stationery and lifestyle shop: stickers, washi tapes, keychains and paper goods. Browse the catalog, save favorites and order in a message.',
+  tagline: 'Die-cut stickers',
+  description: 'RÜI die-cut stickers. Browse the stickers, pick three for ₱65, save favorites and order in a message.',
 
   /** PLACEHOLDER: the live domain, no trailing slash. Used in the sitemap and canonical links. */
   url: 'https://rui-shop.example',
 
   /**
-   * Preview mode. While true the site shows a "sample" notice, marks mock
-   * products and asks search engines not to index it. Set to false at launch.
+   * Preview mode. While true, social links point to platform homepages when empty
+   * and search engines are asked not to index the preview domain. Set to false at launch.
    */
   demoMode: true,
 
@@ -48,7 +47,7 @@ export const site = {
   /** First line of every order message. */
   orderGreeting: 'Hi RÜI!',
 
-  /** Announcement bar text once demoMode is off. Leave empty to hide the bar. */
+  /** Announcement bar text when set. Leave empty to hide the bar. */
   announcement: '',
 } as const;
 

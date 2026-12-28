@@ -1,12 +1,10 @@
-import { Fragment, useEffect, useId, useRef, useState } from 'react';
-import { AnimatePresence, m } from 'motion/react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Copy } from 'lucide-react';
 import { site } from '../../config/site.ts';
 import type { OrderIntent, OrderLine } from '../../lib/order.ts';
 import { formatPrice } from '../../lib/format.ts';
 import { useMediaQuery } from '../../hooks/useMediaQuery.ts';
 import { PLATFORM_ICON, PLATFORM_NAME } from '../ui/BrandIcons.tsx';
-import { Tape } from '../journal/Tape.tsx';
 import { PLATFORMS, useOrderSlip } from './useOrderSlip.ts';
 
 export interface SlipTotals {
@@ -19,18 +17,16 @@ export interface SlipTotals {
 interface Props {
   lines: OrderLine[];
   intent: OrderIntent;
-  /** Shown in the slip header and used for the Bundle/Total message lines when present. */
   totals?: SlipTotals;
 }
 
-const TITLE: Record<OrderIntent, string> = { order: 'Order', preorder: 'Pre-order', restock: 'Ask for a restock' };
+const TITLE: Record<OrderIntent, string> = { order: 'Order', preorder: 'Pre-order', restock: 'Restock' };
 const URL_LINE = /^https?:\/\//;
 
-/** The order note, taped to the desk: the chat apps, the message in the hand, the small print and a mobile bar when below the fold. */
+/** Plain ivory order block: chat buttons, Onest message preview, Copy and fixed phone bar when below the fold. */
 export function OrderSlip({ lines, intent, totals }: Props) {
   const id = useId();
   const { message, links, status, stamp, offline, copy } = useOrderSlip(lines, intent, totals);
-  const options = new Set(lines.flatMap((l) => (l.option ? [`${l.option.label}: ${l.option.value}`] : [])));
   const lg = useMediaQuery('(min-width: 64rem)');
   const messengerRef = useRef<HTMLAnchorElement>(null);
   const [belowFold, setBelowFold] = useState(false);
@@ -40,9 +36,7 @@ export function OrderSlip({ lines, intent, totals }: Props) {
   const pieceCount = lines.reduce((sum, l) => sum + (l.qty ?? 1), 0);
   const lineSum = lines.reduce((sum, l) => sum + (l.price ?? 0), 0);
   const barTotal = totals?.total ?? lineSum;
-  const barFrom = totals?.from ?? lines.some((l) => l.from);
 
-  // Track whether the slip's Messenger button sits below the viewport on phones; stays gone once scrolled past.
   useEffect(() => {
     if (lg) {
       setBelowFold(false);
@@ -75,7 +69,6 @@ export function OrderSlip({ lines, intent, totals }: Props) {
     };
   }, [lg, lines.length, message]);
 
-  // Keep focused elements clear of the fixed bottom bar while it is visible.
   useEffect(() => {
     document.documentElement.toggleAttribute('data-order-bar', showBar);
     return () => document.documentElement.removeAttribute('data-order-bar');
@@ -86,28 +79,26 @@ export function OrderSlip({ lines, intent, totals }: Props) {
   return (
     <section aria-labelledby={`${id}-title`}>
       <div className="stock @container relative px-5 py-6 sm:px-7 sm:py-7">
-        <Tape print="candy" className="absolute -top-3 left-8 h-6 w-24 -rotate-3" />
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
           <h2 id={`${id}-title`} className="font-display text-[1.75rem] leading-tight">
             {TITLE[intent]}
           </h2>
           {priced && totals && totals.total > 0 && (
             <p className="flex items-baseline gap-2">
-              <span className="num text-xl font-semibold">
+              <span className="num text-xl font-bold">
                 <span className="sr-only">Total </span>
-                {totals.from ? `From ${formatPrice(totals.total)}` : formatPrice(totals.total)}
+                {formatPrice(totals.total)}
               </span>
               {totals.saving > 0 && (
                 <del className="num text-base text-ink-2">
                   <span className="sr-only">Before bundle </span>
-                  {totals.from ? `From ${formatPrice(totals.subtotal)}` : formatPrice(totals.subtotal)}
+                  {formatPrice(totals.subtotal)}
                 </del>
               )}
             </p>
           )}
         </div>
 
-        {/* Sized by the slip's own width: Messenger full width, the other two side by side when they fit. */}
         <ul className="mt-5 grid gap-3 @min-[20rem]:grid-cols-2">
           {PLATFORMS.map((p) => {
             const link = links[p];
@@ -131,34 +122,17 @@ export function OrderSlip({ lines, intent, totals }: Props) {
           })}
         </ul>
 
-        {/* The fold in the note. */}
-        <div aria-hidden="true" className="my-5 border-t-2 border-dashed border-rule" />
+        <div aria-hidden="true" className="my-5 border-t border-rule" />
 
         <figure className="relative">
           <div
             tabIndex={0}
             aria-label="Order message"
-            className="ruled max-h-[15.75rem] overflow-auto px-1 pb-7 font-hand text-[1.125rem] whitespace-pre-wrap break-words"
+            className="max-h-56 overflow-auto rounded-xl bg-butter/30 px-3.5 py-3 pb-7 font-sans text-[0.9375rem] font-medium leading-relaxed whitespace-pre-wrap break-words"
           >
             {message.split('\n').map((line, i) =>
-              options.has(line) ? (
-                <Fragment key={i}>
-                  <AnimatePresence mode="wait" initial={false}>
-                    <m.mark
-                      key={line}
-                      initial={{ opacity: 0.2, scale: 1.1, rotate: -2 }}
-                      animate={{ opacity: 1, scale: [1.1, 0.96, 1], rotate: [-2, 0.5, 0] }}
-                      exit={{ opacity: 0.2 }}
-                      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                      className="-mx-1 inline-block rounded-md bg-butter px-1 text-ink"
-                    >
-                      {line}
-                    </m.mark>
-                  </AnimatePresence>
-                  {'\n'}
-                </Fragment>
-              ) : URL_LINE.test(line) ? (
-                <span key={i} className="block truncate">
+              URL_LINE.test(line) ? (
+                <span key={i} className="block truncate text-ink-2">
                   {line}
                 </span>
               ) : (
@@ -169,9 +143,8 @@ export function OrderSlip({ lines, intent, totals }: Props) {
               ),
             )}
           </div>
-          {/* Hangs off the note's last rule, over the blank line kept for it, so it covers no line of the message. */}
           {stamp > 0 && (
-            <span key={stamp} aria-hidden="true" className="stamp-ink pointer-events-none absolute -bottom-3 right-3 px-3 py-1.5">
+            <span key={stamp} aria-hidden="true" className="stamp-ink pointer-events-none absolute -bottom-3 right-3 bg-ivory px-3 py-1.5">
               Copied
             </span>
           )}
@@ -182,11 +155,10 @@ export function OrderSlip({ lines, intent, totals }: Props) {
             <Copy size={18} aria-hidden="true" />
             Copy
           </button>
-          {/* Said once to a screen reader; sighted readers have the stamp for "Copied". */}
           <p role="status" aria-live="polite" className="sr-only">
             {status}
           </p>
-          <p aria-hidden="true" className="min-w-0 text-sm font-semibold">
+          <p aria-hidden="true" className="min-w-0 text-sm font-bold">
             {status.replace(/^Copied\.\s*/, '')}
           </p>
         </div>
@@ -197,17 +169,14 @@ export function OrderSlip({ lines, intent, totals }: Props) {
         </div>
       </div>
 
-      {/* Fixed bottom bar on phones while the real Messenger button is still below the viewport. */}
       {showBar && (
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-rule bg-ivory text-ink shadow-card lg:hidden">
           <div className="page flex items-center justify-between gap-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
             <div className="min-w-0">
               {priced && barTotal > 0 ? (
                 <p className="flex flex-wrap items-baseline gap-x-2">
-                  <span className="num text-lg font-semibold leading-tight">
-                    {barFrom ? `From ${formatPrice(barTotal)}` : formatPrice(barTotal)}
-                  </span>
-                  {pieceCount > 1 && <span className="num text-sm text-ink-2">{pieceCount} pieces</span>}
+                  <span className="num text-lg font-bold leading-tight">{formatPrice(barTotal)}</span>
+                  {pieceCount > 1 && <span className="num text-sm text-ink-2">{pieceCount} stickers</span>}
                 </p>
               ) : (
                 <p className="font-display text-lg leading-tight">{TITLE[intent]}</p>

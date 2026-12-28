@@ -7,14 +7,9 @@ import { Header } from './Header.tsx';
 import { Footer } from './Footer.tsx';
 import { Announcer } from '../ui/Announcer.tsx';
 
-// The order of the pages, home first. A page change turns back when the next page lies before the open one.
-const ORDER = ['/shop', '/products', '/about', '/contact', '/wishlist'];
-const place = (path: string) => ORDER.findIndex((p) => path.startsWith(p));
-
-function NoticeBar() {
-  const text = site.demoMode ? 'Preview: only the stickers are real.' : site.announcement;
-  if (!text) return null;
-  return <p className="bg-butter px-4 py-2 text-center text-sm font-semibold">{text}</p>;
+function AnnouncementBar() {
+  if (!site.announcement) return null;
+  return <p className="bg-butter px-4 py-2 text-center text-sm font-bold text-ink">{site.announcement}</p>;
 }
 
 /** Thin bar while a lazy page chunk loads. */
@@ -40,17 +35,11 @@ function RouteProgress() {
 export function RootLayout() {
   const { pathname } = useLocation();
   const first = useRef(true);
-  const before = useRef(pathname);
 
-  // The page's liner color lives on <html>, so the overscroll and the hang hole match it, and so does the way the page turns.
   useLayoutEffect(() => {
-    const html = document.documentElement;
-    html.dataset.liner = linerFor(pathname);
-    html.toggleAttribute('data-back', place(pathname) < place(before.current));
-    before.current = pathname;
+    document.documentElement.dataset.liner = linerFor(pathname);
   }, [pathname]);
 
-  // After a route change, move focus to the new page so screen readers start there.
   useEffect(() => {
     if (first.current) {
       first.current = false;
@@ -72,11 +61,11 @@ export function RootLayout() {
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-5 focus:py-3 focus:font-semibold focus:text-ivory"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-5 focus:py-3 focus:font-bold focus:text-ivory"
       >
         Skip to content
       </a>
-      <NoticeBar />
+      <AnnouncementBar />
       <RouteProgress />
       <Header />
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
@@ -84,7 +73,8 @@ export function RootLayout() {
       </main>
       <Footer />
       <Announcer />
-      <ScrollRestoration />
+      {/* The first page of a visit always has the key 'default', so key it by path or pages share one position. */}
+      <ScrollRestoration getKey={(l) => (l.key === 'default' ? l.pathname : l.key)} />
     </>
   );
 }

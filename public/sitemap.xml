@@ -1,32 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://rui-shop.example/</loc></url>
-  <url><loc>https://rui-shop.example/shop</loc></url>
-  <url><loc>https://rui-shop.example/shop/stickers</loc></url>
-  <url><loc>https://rui-shop.example/shop/washi-tapes</loc></url>
-  <url><loc>https://rui-shop.example/shop/keychains</loc></url>
-  <url><loc>https://rui-shop.example/shop/stationery</loc></url>
   <url><loc>https://rui-shop.example/products/apple-cat-sticker</loc></url>
-  <url><loc>https://rui-shop.example/products/cat-drated-sticker</loc></url>
   <url><loc>https://rui-shop.example/products/flower-frog-sticker</loc></url>
-  <url><loc>https://rui-shop.example/products/ducky-sticker</loc></url>
   <url><loc>https://rui-shop.example/products/star-egg-sticker</loc></url>
-  <url><loc>https://rui-shop.example/products/clover-field-washi-tape</loc></url>
-  <url><loc>https://rui-shop.example/products/peach-orchard-washi-tape</loc></url>
-  <url><loc>https://rui-shop.example/products/starlight-washi-tape</loc></url>
-  <url><loc>https://rui-shop.example/products/gingham-picnic-washi-tape</loc></url>
-  <url><loc>https://rui-shop.example/products/pressed-petals-washi-set</loc></url>
-  <url><loc>https://rui-shop.example/products/sleepy-moon-keychain</loc></url>
-  <url><loc>https://rui-shop.example/products/little-peach-keychain</loc></url>
-  <url><loc>https://rui-shop.example/products/meadow-butterfly-keychain</loc></url>
-  <url><loc>https://rui-shop.example/products/cloud-puff-keychain</loc></url>
-  <url><loc>https://rui-shop.example/products/meadow-walk-notebook</loc></url>
-  <url><loc>https://rui-shop.example/products/fruit-stand-memo-pad</loc></url>
-  <url><loc>https://rui-shop.example/products/star-chart-bookmarks</loc></url>
-  <url><loc>https://rui-shop.example/products/sunny-days-sticky-notes</loc></url>
-  <url><loc>https://rui-shop.example/products/pen-pal-letter-set</loc></url>
-  <url><loc>https://rui-shop.example/products/clover-gel-pen</loc></url>
-  <url><loc>https://rui-shop.example/products/meadow-pencil-pouch</loc></url>
+  <url><loc>https://rui-shop.example/products/cat-drated-sticker</loc></url>
+  <url><loc>https://rui-shop.example/products/ducky-sticker</loc></url>
   <url><loc>https://rui-shop.example/about</loc></url>
   <url><loc>https://rui-shop.example/contact</loc></url>
 </urlset>

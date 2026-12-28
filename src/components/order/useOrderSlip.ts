@@ -16,7 +16,7 @@ function statusFor(link: PlatformLink, copied: boolean): string {
   return 'Copied. Paste it in the chat.';
 }
 
-/** Shared order message, social links, clipboard copy and status state for OrderSlip and StickerEnvelope. */
+/** Shared order message, social links, clipboard copy and status state for OrderSlip and PickThree. */
 export function useOrderSlip(lines: OrderLine[], intent: OrderIntent, totals?: OrderTotals) {
   const message = useMemo(() => buildOrderMessage(lines, intent, site.orderGreeting, totals), [lines, intent, totals]);
   const links = useMemo(() => orderLinks(site.social, message), [message]);

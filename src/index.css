@@ -1,18 +1,3 @@
-/* Hallmark · shape: the open journal · genre: playful · theme: custom · redesign: full · job: buy · idea: "The shop is an open journal on a desk: pieces are stickers put down on its pages, and washi tape holds the notes." · vibe: "handmade, papery, calm, product-first"
- * paper: the desk, sage #C1D3A7 with butter, peach and periwinkle by shelf, under ivory dot-grid pages · accent: ink #22293A type and the primary sticker, a butter highlighter · display: Erode · hand: Shantell Sans · body: Switzer · hero: a ring-bound spread, the ink headline on the left page with a duck sticker asleep on it, four real stickers put down over a strip of washi on the right, bookmarks on the fore edge · nav: an ivory header strip · footer: the back cover, ink, one row · imagery: the product only, the owner's five stickers and sample renders as die-cuts · signature: a sticker peels, comes off and sticks where it is let go; a bookmark turns the page
- * axes: mid/serif-warm/chromatic-green · posture: full-palette (field: the desk color of each page; stock: ivory paper; ink: type, the primary sticker and the back cover; signal: butter) · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E5 S5 R4 V5 · weakest: R, the journal's parts could repeat down the page, so each one has a single job: the book's pages hold the shelves, a scrapbook page holds the new pieces, a divider page shows how to order in three pictures */
-/* Hallmark · waive 80 · RÜI has no product photography yet and the owner turned down scenery, stock photos and generated art · the five stickers are the owner's drawings, the other products are labeled sample renders, all shown as die-cut stickers put down on journal pages */
-/* Hallmark · waive 3 · the order note's chat links are buttons with brand marks in a two-column grid · Messenger, Instagram and Facebook each open a chat with the message copied, so they stay real controls, not tiles */
-/* Hallmark · waive 44c · custom run, inner pages open with a title on the desk · the home hero fills its screen with the open journal; inner pages go from their title straight to their shelf, product or story */
-/* Hallmark · waive 49b · product names wrap to two lines at most at 320px · each name is the product's real name, kept whole above its price */
-/* Hallmark · waive 59 · inner pages keep their title 64 to 96px above the content · the shelf, product or story belongs to the title above it, while the home pages sit about 100px apart or change paper */
-/* Hallmark · waive 71 · product names sit 12px under their sticker · the name captions the sticker above it like a label written under it, with the price right after */
-/* Hallmark · waive 77 · the shop, product and wishlist pages run title, page or product, then footer · they are working pages where the products are the mass, not landing strips that need more sections */
-/* Hallmark · waive 78 · Contact's chat app names and the empty wishlist title render at title size · those are item and state titles, and each section head on those pages stays at section size */
-/* Hallmark · answered F4 · the ivory sticker is the secondary button beside one ink primary per group, the journal's own control pair */
-/* Hallmark · dropped scene-desk.svg, #inuse-title, #cat-title, sky.svg, cloud-1.svg, cloud-2.svg, cloud-3.svg, cloud-empty.svg, meadow.svg, moon.svg, butterfly-periwinkle.svg, sprig-peach.svg, sprig-sage.svg, wash-peach.svg, wash-butter.svg, wash-periwinkle.svg, wash-sage.svg, #nf-title · the journal's first spread now shows the pieces in use, so the drawn desk scene and its section went; the shelves moved from their own section onto the book's bookmarks, as the owner asked; the watercolor drawings were retired earlier as AI-made */
-/* Hallmark · dismissed 28a · the flagged lazy images all sit below the fold (the new pieces, collection swatches, the ordering cards, gallery thumbnails, the About page); the first spread's pieces and the lead product image load eagerly with fetchpriority high */
 @import 'tailwindcss';
 
 /* ------------------------------------------------------------------
@@ -26,7 +11,7 @@
   --color-sage: #c1d3a7;
   --color-peach: #ffb79f;
   --color-ivory: #fffbf2;
-  /* Ink: the one non-palette color. Type, the binding rings, the primary sticker and the back cover. */
+  /* Ink: the one non-palette color. Type, primary actions and the footer. */
   --color-ink: #22293a;
   /* Hairlines on ivory stock. */
   --color-rule: color-mix(in oklab, #22293a 16%, #fffbf2);
@@ -34,26 +19,21 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  --font-display: 'Erode', ui-serif, Georgia, serif;
-  --font-sans: 'Switzer', ui-sans-serif, system-ui, sans-serif;
-  /* The hand: notes and counts, as if penned on the page. */
-  --font-hand: 'Shantell Sans', 'Segoe Print', 'Bradley Hand', cursive;
+  --font-display: 'Bagel Fat One', 'Nunito', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Onest', 'Nunito', ui-sans-serif, system-ui, sans-serif;
 
-  --text-display: clamp(2.75rem, 4.6vw + 0.6rem, 5.5rem);
-  --text-display--line-height: 1;
-  --text-page: clamp(2.5rem, 3.6vw + 1.1rem, 4.75rem);
-  --text-page--line-height: 1.04;
-  --text-section: clamp(2.25rem, 2.6vw + 1rem, 3.75rem);
-  --text-section--line-height: 1.04;
-  --text-title: clamp(1.25rem, 0.6vw + 1rem, 1.625rem);
-  --text-title--line-height: 1.15;
+  --text-page: clamp(2.75rem, 4.4vw + 1rem, 5rem);
+  --text-page--line-height: 0.98;
+  --text-section: clamp(2.5rem, 3.8vw + 1rem, 4.5rem);
+  --text-section--line-height: 0.96;
+  --text-title: clamp(1.375rem, 0.8vw + 1rem, 1.875rem);
+  --text-title--line-height: 1.1;
   --text-lead: clamp(1.0625rem, 0.35vw + 0.95rem, 1.3125rem);
   --text-lead--line-height: 1.5;
 
   --spacing-section: clamp(4rem, 7vw, 7rem);
   --spacing-gutter: clamp(1rem, 4vw, 4rem);
 
-  --radius-page: 28px;
   --radius-card: 24px;
   --radius-sticker: 18px;
   --radius-input: 14px;
@@ -64,22 +44,13 @@
   --shadow-peel: 0 2px 2px rgb(34 41 58 / 0.1), 0 18px 24px -12px rgb(34 41 58 / 0.48);
   --shadow-press: 0 1px 1px rgb(34 41 58 / 0.16);
   --shadow-card: 0 1px 1px rgb(34 41 58 / 0.08), 0 14px 28px -18px rgb(34 41 58 / 0.5);
-  --shadow-hole: inset 0 2px 3px rgb(34 41 58 / 0.32);
   --shadow-tag: 0 3px 6px -3px rgb(34 41 58 / 0.4);
   --shadow-chip: 0 4px 8px -6px rgb(34 41 58 / 0.45);
-  /* The folded corner of a label, lifting off the page. */
-  --shadow-fold: -2px 2px 3px -1px rgb(34 41 58 / 0.3);
-  /* A journal page lying on the pages under it: two more sheets show along its bottom edge. */
-  --shadow-pages:
-    0 5px 0 -1px var(--color-ivory), 0 5px 0 0 rgb(34 41 58 / 0.16), 0 10px 0 -3px var(--color-ivory), 0 10px 0 -2px rgb(34 41 58 / 0.13),
-    0 28px 36px -24px rgb(34 41 58 / 0.55);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-/* Liner-dependent tokens resolve where they are used, so a band can switch its paper. */
 @theme inline {
   --color-liner: var(--liner);
   --color-ink-2: var(--ink-2);
@@ -92,41 +63,20 @@
   --dur-micro: 120ms;
   --dur-short: 220ms;
   --dur-long: 420ms;
-  --space-3xs: 2px;
-  --space-2xs: 4px;
-  --space-xs: 8px;
-  --space-sm: 12px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 40px;
-  --space-2xl: 64px;
-  --space-3xl: 96px;
-  --space-4xl: 144px;
-  --z-raised: 10;
-  --z-sticky-nav: 300;
-  --z-modal: 400;
   /* Drop shadows that follow a sticker's die-cut edge: resting, and carried in the hand. */
-  --filter-sticker: drop-shadow(0 1px 1px rgb(34 41 58 / 0.16)) drop-shadow(0 6px 7px rgb(34 41 58 / 0.18));
+  --filter-sticker: drop-shadow(0 1px 1px rgb(34 41 58 / 0.16)) drop-shadow(0 8px 9px rgb(34 41 58 / 0.2));
   --filter-peel: drop-shadow(0 2px 2px rgb(34 41 58 / 0.12)) drop-shadow(0 22px 18px rgb(34 41 58 / 0.3));
-  /* The peeled corner's own shade on the front. */
   --filter-flap: drop-shadow(0 2px 3px rgb(34 41 58 / 0.38));
-  /* Washi tape lies almost flat: a hairline of shadow along its torn edge. */
-  --filter-tape: drop-shadow(0 1px 1px rgb(34 41 58 / 0.2));
-  /* The wash that lightens a colored tab under the pointer. */
-  --lighten: color-mix(in oklab, var(--color-ivory) 35%, transparent);
 }
 
-/* The liner: the desk the journal lies on, one color per page. Set on <html> per page, or on a divider page. */
 :root,
 [data-liner] {
-  --liner: var(--color-sage);
+  --liner: var(--color-butter);
   --ink-2: color-mix(in oklab, var(--color-ink) 80%, var(--color-ivory));
   --cut: color-mix(in oklab, var(--color-ink) 22%, var(--liner));
-  /* The highlighter's color: ivory on a colored desk, butter on ivory paper. */
-  --swipe: var(--color-ivory);
 }
-[data-liner='butter'] {
-  --liner: var(--color-butter);
+[data-liner='sage'] {
+  --liner: var(--color-sage);
 }
 [data-liner='peach'] {
   --liner: var(--color-peach);
@@ -136,10 +86,8 @@
   --liner: var(--color-periwinkle);
   --ink-2: var(--color-ink);
 }
-/* Ivory paper. */
 [data-liner='ivory'] {
   --liner: var(--color-ivory);
-  --swipe: var(--color-butter);
 }
 
 @layer base {
@@ -148,9 +96,8 @@
     overflow-x: clip;
   }
   html {
-    background-color: var(--liner);
-    scroll-padding-top: calc(var(--header-h) + --spacing(6));
-    scrollbar-color: var(--color-ink) var(--liner);
+    background-color: var(--color-ivory);
+    scroll-padding-top: var(--header-h);
     -webkit-text-size-adjust: 100%;
   }
   html[data-order-bar] {
@@ -161,13 +108,13 @@
     background-color: var(--liner);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    font-weight: 500;
     font-size: 1rem;
-    line-height: 1.6;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     caret-color: var(--color-ink);
     font-synthesis: none;
   }
-  /* On a short page the back cover still lies at the bottom of the screen. */
   #root {
     display: flex;
     min-height: 100svh;
@@ -177,16 +124,12 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 600;
+    font-weight: 400;
     letter-spacing: -0.01em;
     line-height: 1.04;
     text-wrap: balance;
     overflow-wrap: break-word;
     min-width: 0;
-  }
-  /* Product names: balancing leaves an empty last line under a highlighted link (Chrome). */
-  h3 {
-    text-wrap: pretty;
   }
   p {
     text-wrap: pretty;
@@ -202,13 +145,9 @@
   .on-ink :focus-visible {
     outline-color: var(--color-ivory);
   }
-  /* On the ink back cover the highlighter is a wash of ivory, so ivory type stays readable over it. */
-  .on-ink {
-    --swipe: color-mix(in oklab, var(--color-ivory) 24%, transparent);
-  }
   a {
     text-underline-offset: 0.2em;
-    text-decoration-thickness: 1px;
+    text-decoration-thickness: 1.5px;
   }
   img {
     max-width: 100%;
@@ -223,16 +162,11 @@
   }
   button:not(:disabled),
   [role='button'],
-  summary,
-  label[for],
-  select {
+  label[for] {
     cursor: pointer;
   }
   [hidden] {
     display: none !important;
-  }
-  input[type='search']::-webkit-search-cancel-button {
-    appearance: none;
   }
   @media (prefers-reduced-motion: reduce) {
     *,
@@ -267,7 +201,7 @@
     border-radius: var(--radius-sticker);
     background-color: var(--color-ivory);
     color: var(--color-ink);
-    font-weight: 600;
+    font-weight: 700;
     font-size: 1rem;
     line-height: 1.15;
     text-align: center;
@@ -297,7 +231,6 @@
   .btn:focus-visible {
     outline-offset: 6px;
   }
-  /* The primary sticker: ink, die-cut with an ivory border. One per group. */
   .btn-primary {
     background-color: var(--color-ink);
     color: var(--color-ivory);
@@ -315,12 +248,6 @@
       0 0 0 3px var(--color-ivory),
       var(--shadow-press);
   }
-  .btn-sm {
-    min-height: 2.75rem;
-    padding-inline: --spacing(4);
-    font-size: 0.9375rem;
-    border-radius: var(--radius-input);
-  }
   .btn[aria-disabled='true'],
   .btn:disabled {
     cursor: not-allowed;
@@ -331,7 +258,6 @@
     flex: none;
   }
 
-  /* Round icon button on the header card and on stock. */
   .icon-btn {
     display: inline-grid;
     place-items: center;
@@ -358,255 +284,51 @@
 
   .text-link {
     color: inherit;
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: underline;
-    text-decoration-color: color-mix(in oklab, currentColor 38%, transparent);
+    text-decoration-color: color-mix(in oklab, currentColor 42%, transparent);
     text-decoration-thickness: 2px;
     text-underline-offset: 0.25em;
+    transition: text-decoration-color var(--dur-short) var(--ease-out);
   }
-  .text-link:hover {
+  .text-link:hover,
+  .text-link:focus-visible {
     text-decoration-color: currentColor;
   }
-  .text-link:active {
-    text-decoration-color: var(--color-butter);
-  }
 
-  /* Ivory card stock: the header card, backing cards and dialogs. */
+  /* Plain ivory stock block: the order slip. */
   .stock {
-    --swipe: var(--color-butter);
     background-color: var(--color-ivory);
     color: var(--color-ink);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
   }
 
-  /* Journal paper: ivory stock printed with a bullet journal's dot grid. Softened ink and cut lines
-     are mixed for ivory here, whatever desk the page lies on. */
-  .paper {
-    --ink-2: color-mix(in oklab, var(--color-ink) 80%, var(--color-ivory));
-    --cut: color-mix(in oklab, var(--color-ink) 22%, var(--color-ivory));
-    --swipe: var(--color-butter);
-    background-color: var(--color-ivory);
-    background-image: radial-gradient(circle, var(--color-rule) 1.1px, transparent 1.4px);
-    background-size: 1.25rem 1.25rem;
-    color: var(--color-ink);
-  }
-  /* A page of the journal: its corner radius and the sheets lying under it. */
-  .pages {
-    border-radius: var(--radius-page);
-    box-shadow: var(--shadow-pages);
-  }
-
-  /* Washi tape: a printed strip with torn ends. The print classes carry the pattern; --t scales it for wide strips. */
-  .tape-strip {
-    filter: var(--filter-tape);
-  }
-  .tape {
-    --t: 1;
-    display: block;
-    height: 100%;
-    opacity: 0.95;
-    clip-path: polygon(0 0, 100% 0, calc(100% - 3px) 25%, 100% 50%, calc(100% - 3px) 75%, 100% 100%, 0 100%, 3px 75%, 0 50%, 3px 25%);
-  }
-  .tape-lg {
-    --t: 1.6;
-  }
-  .tape-stripes {
-    background-image: repeating-linear-gradient(135deg, var(--color-peach) 0 calc(0.5rem * var(--t)), var(--color-ivory) calc(0.5rem * var(--t)) calc(1rem * var(--t)));
-  }
-  .tape-candy {
-    background-image: repeating-linear-gradient(90deg, var(--color-peach) 0 calc(0.45rem * var(--t)), var(--color-butter) calc(0.45rem * var(--t)) calc(0.9rem * var(--t)));
-  }
-  .tape-dots {
-    background-color: var(--color-periwinkle);
-    background-image: radial-gradient(circle, var(--color-ivory) 20%, transparent 23%);
-    background-size: calc(0.75rem * var(--t)) calc(0.75rem * var(--t));
-  }
-  .tape-check {
-    background-color: var(--color-sage);
-    background-image:
-      linear-gradient(90deg, color-mix(in oklab, var(--color-ivory) 55%, transparent) 50%, transparent 50%),
-      linear-gradient(color-mix(in oklab, var(--color-ivory) 55%, transparent) 50%, transparent 50%);
-    background-size: calc(0.9rem * var(--t)) calc(0.9rem * var(--t));
-  }
-
-  /* Bookmarks on the journal, one per shelf in the shelf's color; each one turns the page. Between lg
-     and xl they hang from the spread's bottom edge, tucked up under it; otherwise they are planner tabs
-     on the fore edge (the open book's from xl, the sketchpad's below lg), lettered down the tab. The
-     paper lightens under the pointer; the open page's bookmark is pulled out, with an ivory die-cut
-     edge, and is pressed like a rubber stamp as it is chosen. */
-  .book-tab {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 3rem;
-    padding: var(--space-sm) var(--space-md) var(--space-2xs);
-    border: 2px solid var(--color-ivory);
-    border-top-width: 0;
-    border-radius: 0 0 0.875rem 0.875rem;
-    color: var(--color-ink);
-    font-weight: 600;
-    font-size: 0.875rem;
-    line-height: 1;
-    white-space: nowrap;
-    box-shadow: var(--shadow-sticker);
-    transform: translateY(-7px);
-    transition: background-image var(--dur-short) var(--ease-out);
-  }
-  .book-tab:hover,
-  .folder-tab:hover {
-    background-image: linear-gradient(var(--lighten), var(--lighten));
-  }
-  .book-tab[aria-selected='true'] {
-    transform: none;
-    box-shadow:
-      0 0 0 2px var(--color-ivory),
-      var(--shadow-sticker);
-    animation: stamp 380ms var(--ease-out);
-  }
-  .book-tab:focus-visible {
-    outline-offset: -5px;
-  }
-  @media (width < 64rem), (width >= 80rem) {
-    .book-tab {
-      width: 2.875rem;
-      min-height: 0;
-      margin-left: calc(var(--space-sm) * -1);
-      padding: var(--space-sm) 0 var(--space-sm) var(--space-sm);
-      border-top-width: 2px;
-      border-left-width: 0;
-      border-radius: 0 0.875rem 0.875rem 0;
-      writing-mode: vertical-rl;
-      font-size: 0.8125rem;
-      transform: none;
+  /* Hero letters land heavily with a small squash, once on load. */
+  @keyframes letter-land {
+    0% {
+      transform: translateY(-0.18em) scale(0.96, 1.07);
     }
-    .book-tab[aria-selected='true'] {
-      transform: translateX(10px);
+    58% {
+      transform: translateY(0) scale(1.045, 0.93);
+    }
+    80% {
+      transform: translateY(-0.01em) scale(0.99, 1.015);
+    }
+    100% {
+      transform: translateY(0) scale(1, 1);
+    }
+  }
+  .hero-letter {
+    transform-origin: 50% 100%;
+    animation: letter-land 460ms var(--ease-out) both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-letter {
+      animation: none;
     }
   }
 
-  /* Divider tabs along the top of a page. The rest wait a little lower in their colors, their feet
-     tucked behind the page; the open one comes in front of the page's top edge and joins it, being the
-     page's own paper, stamped down as it is chosen. Each has an ivory die-cut edge so it reads on any
-     desk, and lightens under the pointer. The strip never clips them: the page (z 1) sits between the
-     waiting tabs and the open one (z 2). */
-  .folder-tab {
-    position: relative;
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    gap: --spacing(2);
-    min-height: 3rem;
-    padding-inline: clamp(0.625rem, 1.6vw, var(--space-md));
-    border: 2px solid var(--color-ivory);
-    border-bottom: 0;
-    border-radius: 0.875rem 0.875rem 0 0;
-    background-color: var(--tab, var(--color-ivory));
-    color: var(--color-ink);
-    font-weight: 600;
-    font-size: 0.9375rem;
-    line-height: 1.2;
-    white-space: nowrap;
-    text-decoration: none;
-    transform: translateY(8px);
-    transition: background-image var(--dur-short) var(--ease-out);
-  }
-  .folder-tab[aria-selected='true'],
-  .folder-tab[aria-current='page'] {
-    z-index: 2;
-    transform: translateY(2px);
-    background-color: var(--color-ivory);
-    animation: stamp 380ms var(--ease-out);
-  }
-  .paper .folder-tab {
-    border-color: var(--cut);
-  }
-  .folder-tab:focus-visible {
-    outline-offset: -5px;
-  }
-
-  /* Ribbon bookmarks: on a phone or a portrait tablet the shelves are ribbon markers peeking out of
-     the top of the page, lettered down the ribbon, with a notched end. Their feet tuck behind the page;
-     the open shelf's ribbon is pulled out further and stamped as it is chosen; the ribbon lightens
-     under the pointer. The shadow sits on the list item, so it follows the notch. */
-  .ribbon {
-    /* Lettered top to bottom: in this writing mode the flex main axis runs down the ribbon. */
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    width: 2.75rem;
-    height: 10.5rem;
-    padding-top: 1.125rem;
-    border: 0;
-    clip-path: polygon(0 0, 50% 0.75rem, 100% 0, 100% 100%, 0 100%);
-    /* The ivory die-cut edge, drawn inside so the notch keeps it too. */
-    box-shadow: inset 0 0 0 2px var(--color-ivory);
-    color: var(--color-ink);
-    font-weight: 600;
-    font-size: 0.75rem;
-    line-height: 1;
-    white-space: nowrap;
-    text-decoration: none;
-    writing-mode: vertical-rl;
-    translate: 0 0.875rem;
-    transition: background-image var(--dur-short) var(--ease-out);
-  }
-  .ribbon:hover {
-    background-image: linear-gradient(var(--lighten), var(--lighten));
-  }
-  .ribbon[aria-selected='true'],
-  .ribbon[aria-current='page'] {
-    translate: 0 0;
-    animation: stamp 380ms var(--ease-out);
-  }
-  .ribbon:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: -6px;
-  }
-  /* The first page's ribbon is ink, so it shows on ivory paper. */
-  .ribbon-ink {
-    background-color: var(--color-ink);
-    color: var(--color-ivory);
-  }
-  .ribbon-ink:focus-visible {
-    outline-color: var(--color-ivory);
-  }
-
-  /* The highlighter: on hover or focus a stroke of color runs over the whole text, left to right and
-     line by line. It is ivory on a colored desk and butter on ivory paper (--swipe). Text links carry it
-     too; the page you are on stays highlighted. */
-  .swipe,
-  .text-link {
-    margin-inline: -0.16em;
-    padding-inline: 0.16em;
-    border-radius: 0.16em;
-    background-image: linear-gradient(var(--swipe), var(--swipe));
-    background-repeat: no-repeat;
-    background-position: 0 50%;
-    background-size: 0% var(--swipe-h, 1.5em);
-    transition:
-      background-size var(--dur-long) var(--ease-out),
-      text-decoration-color var(--dur-short) var(--ease-out);
-  }
-  .swipe:hover,
-  .swipe:focus-visible,
-  .text-link:hover,
-  .text-link:focus-visible,
-  a:hover > .swipe,
-  a:focus-visible > .swipe,
-  .group:hover .swipe,
-  .group:focus-visible .swipe,
-  [aria-current='page'] > .swipe {
-    background-size: 100% var(--swipe-h, 1.5em);
-  }
-  /* The stroke under the headline draws itself once, on arrival. */
-  .swipe-draw {
-    --swipe: var(--color-butter);
-    --swipe-h: 0.78em;
-    background-position: 0 74%;
-    animation: swipe-draw 700ms var(--ease-out) 500ms both;
-  }
-  /* A rubber stamp: pressed down hard, a small rock, then it lifts clean. */
   @keyframes stamp {
     0% {
       scale: 1.08;
@@ -621,36 +343,8 @@
       rotate: 0deg;
     }
   }
-  @keyframes swipe-draw {
-    from {
-      background-size: 0% var(--swipe-h, 1.5em);
-    }
-    to {
-      background-size: 100% var(--swipe-h, 1.5em);
-    }
-  }
 
-  /* Ruled lines for a note in the hand: one line of writing sits on each rule, and they scroll with it. */
-  .ruled {
-    line-height: 1.75rem;
-    background-image: linear-gradient(transparent calc(100% - 1px), var(--color-rule) calc(100% - 1px));
-    background-size: 100% 1.75rem;
-    background-attachment: local;
-  }
-
-  /* A box ticked by hand: the mark is drawn when its checkbox is checked (the path carries pathLength="1"). */
-  .tick-mark {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    transition: stroke-dashoffset var(--dur-short) var(--ease-out);
-  }
-  input:checked ~ svg .tick-mark {
-    stroke-dashoffset: 0;
-  }
-
-  /* Product stickers (Peel): the die-cut art rests on the page and a corner comes up under the pointer, on
-     focus and on a press; a loose one is pulled off and pressed down elsewhere. The cell is a square (or as
-     tall as the art), the picture inside is sized so the art fills it, and every frame is drawn from script. */
+  /* Product stickers (Peel). */
   .peel-cell {
     position: relative;
     display: block;
@@ -659,7 +353,6 @@
     pointer-events: none;
     -webkit-user-drag: none;
   }
-  /* A sticker that can be pulled keeps vertical swipes for the page and takes sideways pulls itself. */
   .peel-loose {
     touch-action: pan-y;
     cursor: grab;
@@ -675,7 +368,6 @@
     filter: var(--filter-sticker);
     transition: filter var(--dur-long) var(--ease-out);
   }
-  /* It is shown once its picture is loaded and read, so nothing is put down before it is there. */
   .peel-body {
     position: absolute;
     inset: 0;
@@ -691,14 +383,11 @@
     filter: var(--filter-peel);
     transition-duration: 140ms, var(--dur-short);
   }
-  /* A loose sticker takes the pointer with its own shape only: not with the empty corners of its box, nor with the
-     place it left. */
   .peel-loose,
   a:has(> .peel-loose),
   button:has(> .peel-loose) {
     pointer-events: none;
   }
-  /* A little larger than the picture, because the outline runs through the middle of the edge. */
   .peel-hit {
     position: absolute;
     inset: -2%;
@@ -716,7 +405,6 @@
     height: 100%;
     max-width: none;
   }
-  /* The peeled part: the back of the paper, in the shape of the art. It shows only while a corner is up. */
   .peel-shade {
     position: absolute;
     inset: 0;
@@ -735,8 +423,6 @@
     -webkit-mask: var(--art) 0 0 / 100% 100% no-repeat;
     mask: var(--art) 0 0 / 100% 100% no-repeat;
   }
-
-  /* What a pulled-off sticker leaves on the page: its outline in the cut color, and its name and price in the hand. */
   .peel-under {
     position: absolute;
     inset: 0;
@@ -760,30 +446,25 @@
     display: grid;
     place-content: center;
     padding: 6%;
-    font-family: var(--font-hand);
-    font-size: clamp(1rem, 1.5vw, 1.25rem);
-    line-height: 1.25;
+    font-family: var(--font-display);
+    font-size: clamp(0.875rem, 1.4vw, 1.25rem);
+    line-height: 1.15;
     text-align: center;
     color: var(--ink-2);
   }
 
-  /* A sticker carried through the air, as the duck is in the ordering story. */
-  .peel-flying .sticker {
-    filter: var(--filter-peel);
-  }
-
-  /* The sleeping duck breathes: its bottom edge stays put. */
+  /* The sleeping duck breathes: its bottom edge stays put, starting after its arrival slap. */
   .breathe {
     transform-origin: 50% 100%;
-    animation: breathe 3.4s ease-in-out infinite;
+    animation: breathe 3.4s ease-in-out 1.35s infinite;
   }
   @keyframes breathe {
     50% {
-      scale: 1 1.03;
+      scale: 1 1.035;
     }
   }
 
-  /* A rubber stamp lands on the note: an ink outline, a little off straight. It uses the stamp keyframes. */
+  /* Copied stamp on the order slip. */
   .stamp-ink {
     transform: rotate(-8deg);
     border: 3px solid var(--color-ink);
@@ -791,13 +472,12 @@
     box-shadow: inset 0 0 0 1px var(--color-ink);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-weight: 600;
-    font-size: 1.25rem;
+    font-weight: 700;
+    font-size: 1.125rem;
     line-height: 1;
     animation: stamp 380ms var(--ease-out) both;
   }
 
-  /* Label stickers: availability and sample marks, with an ivory die-cut edge. */
   .tag {
     display: inline-flex;
     align-items: center;
@@ -805,7 +485,7 @@
     padding: --spacing(1) --spacing(2.5);
     border-radius: var(--radius-label);
     font-size: 0.8125rem;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.2;
     color: var(--color-ink);
     white-space: nowrap;
@@ -814,193 +494,6 @@
       var(--shadow-tag);
   }
 
-  /* Chips: paper labels for a choice; the chosen one is inked. */
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: --spacing(2);
-    min-height: 2.75rem;
-    padding-inline: --spacing(4);
-    border: 0;
-    border-radius: 0.625rem;
-    background-color: var(--color-ivory);
-    color: var(--color-ink);
-    font-weight: 600;
-    font-size: 0.9375rem;
-    line-height: 1.2;
-    white-space: nowrap;
-    text-decoration: none;
-    box-shadow:
-      inset 0 0 0 1px var(--color-rule),
-      var(--shadow-chip);
-    transition:
-      background-color var(--dur-short) var(--ease-out),
-      color var(--dur-short) var(--ease-out),
-      scale var(--dur-micro) var(--ease-out);
-  }
-  .chip:hover {
-    background-color: color-mix(in oklab, var(--color-butter) 55%, var(--color-ivory));
-  }
-  .chip:active {
-    scale: 0.96;
-  }
-  /* A chip that wraps a visually hidden native radio shows its focus ring. */
-  .chip:has(input:focus-visible) {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 2px;
-  }
-  .chip[aria-selected='true'],
-  .chip[aria-pressed='true'],
-  .chip[aria-current='page'],
-  .chip:has(input:checked) {
-    animation: stamp 380ms var(--ease-out);
-    background-color: var(--color-ink);
-    color: var(--color-ivory);
-    box-shadow:
-      0 0 0 2px var(--color-ivory),
-      var(--shadow-chip);
-  }
-  .chip:disabled,
-  .chip[aria-disabled='true'] {
-    cursor: not-allowed;
-    opacity: 0.55;
-  }
-
-  /* The search field as a sticker label: butter, outlined in ink, with the ivory die-cut edge every
-     sticker has. It lifts a little under the pointer. The magnifier sits inside, on the left. */
-  .label-field {
-    position: relative;
-    color: var(--color-ink);
-  }
-  .label-field > svg {
-    position: absolute;
-    top: 50%;
-    left: var(--space-md);
-    translate: 0 -50%;
-    pointer-events: none;
-  }
-  .label-field input {
-    width: 100%;
-    height: 3.25rem;
-    padding-inline: 2.875rem var(--space-md);
-    border: 1.5px solid var(--ink-2);
-    border-radius: 0.875rem;
-    background-color: var(--color-butter);
-    font-size: 1.0625rem;
-    text-overflow: ellipsis;
-    box-shadow:
-      0 0 0 3px var(--color-ivory),
-      var(--shadow-sticker);
-    transition:
-      box-shadow var(--dur-short) var(--ease-out),
-      border-color var(--dur-short) var(--ease-out);
-  }
-  .label-field input:hover {
-    border-color: var(--color-ink);
-    box-shadow:
-      0 0 0 3px var(--color-ivory),
-      var(--shadow-peel);
-  }
-  .label-field input:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 5px;
-    border-color: var(--color-ink);
-  }
-  .label-field input::placeholder {
-    color: var(--ink-2);
-    opacity: 1;
-  }
-
-  /* A choice as an unpeeled sticker: an ivory label with a kiss-cut outline and a folded corner
-     that says peel me. Its options open as a small sheet of kiss-cut stickers; the one under the
-     pointer or the arrow keys lifts, the chosen one is butter with the ivory die-cut edge. */
-  .sort-label {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    width: 100%;
-    min-height: 3.25rem;
-    padding-inline: var(--space-md) 2.25rem;
-    border: 1.5px dashed var(--ink-2);
-    border-radius: 0.875rem;
-    background-color: var(--color-ivory);
-    color: var(--color-ink);
-    font-size: 1.0625rem;
-    text-align: left;
-    transition:
-      border-color var(--dur-short) var(--ease-out),
-      transform var(--dur-short) var(--ease-out);
-  }
-  .sort-label::after {
-    content: '';
-    position: absolute;
-    top: -1.5px;
-    right: -1.5px;
-    width: 1.375rem;
-    height: 1.375rem;
-    border-radius: 0 0.875rem 0 0.375rem;
-    background: linear-gradient(225deg, var(--color-ivory) 50%, var(--color-butter) 50%);
-    box-shadow: var(--shadow-fold);
-    transition: transform var(--dur-short) var(--ease-out);
-    transform-origin: 100% 0;
-  }
-  .sort-label:hover {
-    border-color: var(--color-ink);
-  }
-  .sort-label:hover::after,
-  .sort-label[aria-expanded='true']::after {
-    transform: scale(1.35);
-  }
-  .sort-label:active {
-    transform: translateY(1px);
-  }
-  .sort-sheet {
-    position: absolute;
-    z-index: var(--z-raised);
-    top: calc(100% + var(--space-sm));
-    right: 0;
-    display: grid;
-    gap: var(--space-xs);
-    min-width: 100%;
-    width: max-content;
-    padding: var(--space-md);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-peel);
-    transform-origin: 80% 0;
-  }
-  .sort-sheet:focus-visible {
-    outline: 2px solid transparent;
-  }
-  .sort-option {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-md);
-    min-height: 2.75rem;
-    padding-inline: var(--space-md);
-    border: 1.5px dashed var(--cut);
-    border-radius: 0.625rem;
-    background-color: var(--color-ivory);
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color var(--dur-short) var(--ease-out);
-  }
-  .sort-option[data-active] {
-    border-style: solid;
-    border-color: var(--color-ink);
-  }
-  .sort-sheet:focus-visible .sort-option[data-active] {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 3px;
-  }
-  .sort-option[aria-selected='true'] {
-    border-color: transparent;
-    background-color: var(--color-butter);
-    box-shadow:
-      0 0 0 3px var(--color-ivory),
-      var(--shadow-sticker);
-  }
   .tone-butter {
     background-color: var(--color-butter);
   }
@@ -1017,51 +510,14 @@
     background-color: var(--color-ivory);
   }
 
-  .scroll-rail {
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-ink) transparent;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
-  }
-  .scroll-rail > * {
-    scroll-snap-align: start;
-  }
-
   .num {
     font-variant-numeric: tabular-nums;
   }
 }
 
-/* A page change turns the page: the old one swings away over its left edge, the new one lies ready under it.
-   Back to a page that lies before the open one, that page swings in over it. The header is its own layer and
-   stays put; a tapped sticker grows into its place above both. */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-::view-transition-old(root) {
-  z-index: 1;
-  transform-origin: 0 50%;
-  animation: page-away 520ms var(--ease-in-out) both;
-}
-[data-back]::view-transition-old(root) {
-  animation: none;
-}
-[data-back]::view-transition-new(root) {
-  z-index: 2;
-  transform-origin: 0 50%;
-  animation: page-away 520ms var(--ease-in-out) reverse both;
-}
-@keyframes page-away {
-  to {
-    transform: perspective(160vw) rotateY(-96deg);
-    filter: brightness(0.9);
-  }
-}
 ::view-transition-group(product-photo) {
   z-index: 2;
-  animation-duration: 520ms;
+  animation-duration: 420ms;
   animation-timing-function: var(--ease-out);
 }
 @media (prefers-reduced-motion: reduce) {

@@ -7,8 +7,6 @@ import { STICKER_TIERS } from '../src/data/products.ts';
 const ducky = getProduct('ducky-sticker')!;
 const appleCat = getProduct('apple-cat-sticker')!;
 const frog = getProduct('flower-frog-sticker')!;
-const washi = getProduct('clover-field-washi-tape')!;
-const moon = getProduct('sleepy-moon-keychain')!;
 
 test('STICKER_TIERS derives sticker details text', () => {
   assert.deepEqual(STICKER_TIERS, { 1: 25, 2: 45, 3: 65 });
@@ -42,18 +40,6 @@ test('bundleTotals mixes sticker designs across quantities', () => {
       { product: frog, qty: 1 },
     ]),
     { subtotal: 125, saving: 15, total: 110 },
-  );
-});
-
-test('bundleTotals leaves non-stickers at price × quantity and uses lowest variant price', () => {
-  assert.deepEqual(bundleTotals([{ product: washi, qty: 2 }]), { subtotal: 240, saving: 0, total: 240 });
-  // sleepy-moon-keychain has Clear (180) and Glitter (200): uses lowest (180).
-  assert.deepEqual(
-    bundleTotals([
-      { product: moon, qty: 2 },
-      { product: ducky, qty: 3 },
-    ]),
-    { subtotal: 435, saving: 10, total: 425 },
   );
 });
 

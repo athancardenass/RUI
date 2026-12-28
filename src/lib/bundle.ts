@@ -1,9 +1,8 @@
 import type { Product } from '../types/catalog.ts';
 import { STICKER_TIERS } from '../data/products.ts';
-import { isSticker, priceRange } from './catalog.ts';
 
 export interface BundleLine {
-  product: Pick<Product, 'category' | 'price' | 'variants'>;
+  product: Pick<Product, 'price'>;
   qty: number;
 }
 
@@ -33,31 +32,19 @@ export function stickerBundlePrice(count: number): number {
   return dp[n];
 }
 
-/**
- * Subtotal, bundle saving and total for `{ product, qty }` lines.
- * Bundle tiers apply to category `stickers` only; other products use lowest variant price × qty.
- */
+/** Subtotal, bundle saving and total for `{ product, qty }` sticker lines. */
 export function bundleTotals(lines: readonly BundleLine[]): BundleTotals {
-  let stickerCount = 0;
-  let stickerSubtotal = 0;
-  let otherSubtotal = 0;
+  let count = 0;
+  let subtotal = 0;
 
   for (const line of lines) {
     const qty = Number.isFinite(line.qty) ? Math.max(0, Math.floor(line.qty)) : 0;
     if (qty === 0) continue;
-    const unit = priceRange(line.product as Product).min;
-    const lineSubtotal = unit * qty;
-    if (isSticker(line.product as Product)) {
-      stickerCount += qty;
-      stickerSubtotal += lineSubtotal;
-    } else {
-      otherSubtotal += lineSubtotal;
-    }
+    count += qty;
+    subtotal += line.product.price * qty;
   }
 
-  const stickerTotal = Math.min(stickerSubtotal, stickerBundlePrice(stickerCount));
-  const subtotal = stickerSubtotal + otherSubtotal;
-  const saving = stickerSubtotal - stickerTotal;
-  const total = subtotal - saving;
+  const total = Math.min(subtotal, stickerBundlePrice(count));
+  const saving = subtotal - total;
   return { subtotal, saving, total };
 }

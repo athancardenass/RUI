@@ -504,7 +504,7 @@ export function Peel({ src, alt = '', eager = false, tilt = 0, corner = [0.7, -0
 
   const box = { left: `${pic.left}%`, top: `${pic.top}%`, width: `${pic.width}%`, height: `${pic.height}%`, ['--art' as string]: `url("${src}")` };
   return (
-    <span ref={root} className={`peel-cell ${loose && !reduce ? 'peel-loose' : ''} ${className}`} style={{ aspectRatio: aspect }}>
+    <span ref={root} className={`peel-cell ${loose && !reduce ? 'peel-loose' : ''} ${className}`} style={{ aspectRatio: aspect, ['--peel-ar' as string]: aspect }}>
       {under && (
         <span aria-hidden="true" className="peel-under" style={{ transform: `rotate(${tilt}deg)` }}>
           <span className="peel-ghost" style={box} />
@@ -519,7 +519,7 @@ export function Peel({ src, alt = '', eager = false, tilt = 0, corner = [0.7, -0
             alt={alt}
             loading={eager ? 'eager' : 'lazy'}
             fetchPriority={eager ? 'high' : undefined}
-            decoding="async"
+            decoding={eager ? 'sync' : 'async'}
             draggable={false}
             onLoad={read}
           />

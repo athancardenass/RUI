@@ -54,3 +54,20 @@ test('sanitizeWishlist safely handles malformed payloads and prototype keys', ()
   assert.equal(clampQty(-10), 1);
   assert.equal(clampQty(Infinity), 1);
 });
+
+test('sanitizeWishlist silently drops ids of removed non-sticker products while keeping stickers', () => {
+  const savedBeforeUpdate = {
+    slugs: ['clover-field-washi-tape', 'ducky-sticker', 'sleepy-moon-keychain', 'meadow-walk-notebook', 'star-egg-sticker'],
+    qty: {
+      'clover-field-washi-tape': 2,
+      'ducky-sticker': 3,
+      'sleepy-moon-keychain': 1,
+      'meadow-walk-notebook': 4,
+      'star-egg-sticker': 2,
+    },
+  };
+  assert.deepEqual(sanitizeWishlist(savedBeforeUpdate), {
+    slugs: ['ducky-sticker', 'star-egg-sticker'],
+    qty: { 'ducky-sticker': 3, 'star-egg-sticker': 2 },
+  });
+});
